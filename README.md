@@ -2,7 +2,7 @@
 
 Project Phoenix is an effort to develop a modernized 32-bit Windows 2000 through customizations built on top of existing unofficial patches and service packs.
 
-The idea is to extend Windows 2000 rather than replace it. Phoenix builds on the work of BlackWingCat and the Windows 2000 community, adding original compatibility libraries, system utilities, development tools and, eventually, a Honey Badger desktop environment.
+This is a non-commercial hobby project by a retired software developer. The idea is to extend Windows 2000 rather than replace it. Phoenix builds on the work of BlackWingCat and the Windows 2000 community, adding original compatibility libraries, system utilities, development tools and, eventually, a Honey Badger desktop environment.
 
 ## Current progress
 
@@ -22,8 +22,18 @@ The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and
    `python3 tools/build_media.py --inputs inputs --output build/phoenix.iso`
 4. Attach the ISO and follow the [installation guide](docs/INSTALL.md).
 
-Phoenix is experimental. It does not make Windows 2000 a supported or secure modern operating system. Keep the test environment offline. No Windows installation media, keys, Microsoft binaries, third-party patch binaries or prebuilt guest disks are distributed.
+## A word of caution
+
+Phoenix is experimental, unfinished and intended for hobbyists. Compatibility is not guaranteed, and updates may cause instability or data loss. Use an offline VM or expendable test machine, keep backups, and do not use it for production systems or sensitive data. Windows 2000 remains unsupported and insecure by modern standards.
+
+Bring your own licensed copy of Windows 2000. No Windows installation media, keys, Microsoft binaries, third-party patch binaries or prebuilt guest disks are distributed. Third-party materials remain subject to their own terms.
 
 [Installation](docs/INSTALL.md) | [Qualification results](docs/python-qualification.md) | [Third-party notices](docs/THIRD-PARTY.md) | [Development roadmap](https://github.com/James-HoneyBadger/HB_Project_Phoenix/blob/research/extreme-nt5/docs/EXTREME-NT5-ROADMAP.md)
 
-Thanks to BlackWingCat, the Windows 2000 preservation community and the CPython project. Phoenix is not affiliated with Microsoft or those projects.
+## Acknowledgments
+
+Credit where it is due. Phoenix would not be possible without the years of work put into unofficial updates, extended kernels, service packs and preservation by the Windows 2000 community.
+
+Special thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/) for the extended kernel, [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/) for Windows 2000 update and preservation work, and everyone behind the unofficial service packs, update rollups and compatibility projects that have kept NT 5.0 useful long after official support ended. Thanks also to the CPython project and the maintainers of historical software archives.
+
+Phoenix builds on that work; it does not claim it as its own. The [required inputs](inputs/README.md) identify the third-party packages used in the current experiments. Phoenix is independent and is not affiliated with Microsoft or the projects acknowledged here.
