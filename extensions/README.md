@@ -21,3 +21,16 @@ The first test erroneously treated only WAIT_OBJECT_0 as a successful WaitForMul
 https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitformultipleobjects
 
 No application has yet been ported to this custom ABI. Future adapters require semantic tests and explicit application integration.
+
+## Phoenix monotonic clock and API inventory
+PHXCLOCK.DLL exposes PhoenixClockRead(ticks, frequency), returning process-local elapsed performance-counter ticks and ticks per second. Samples are serialized and clamped against backward movement. It is not a wall clock, GetTickCount64 or GetSystemTimePreciseAsFileTime replacement. Counter jumps forward and accuracy on old hardware, suspend/resume and SMP still need qualification. No fallback is claimed if QPC is unavailable. CLKTEST.EXE verifies six properties, including four concurrent threads with 10,000 reads each. Both SP4 + Rollup 1 and BWC 3.0e passed; both guests have one vCPU.
+
+![Clock test on Rollup 1](../docs/screenshots/phoenix-clock-rollup.png)
+![Clock test on extended kernel](../docs/screenshots/phoenix-clock-extended.png)
+
+PHXAPI.EXE samples 20 selected system exports using system-directory DLL paths. The results are runtime availability checks only: a minus may indicate missing DLL, loader failure or missing export; a plus does not establish behavior or semantic correctness. Stock SP4 + Rollup 1 resolved 1/20, BWC 3.0e resolved 17/20. The three unresolved symbols on BWC are WaitOnAddress, WakeByAddressSingle and GetSystemTimePreciseAsFileTime. This small intentionally selected set does not measure general Win32 compatibility.
+
+![Rollup inventory](../docs/screenshots/phoenix-api-rollup.png)
+![Extended kernel inventory](../docs/screenshots/phoenix-api-extended.png)
+
+Next: an independently reviewed Windows-compatible address wait adapter (arbitrary supported widths and explicit application integration), measured clock behavior, SMP tests, and application import analysis. Do not claim the custom PHX APIs are automatic replacements for missing Windows exports.
