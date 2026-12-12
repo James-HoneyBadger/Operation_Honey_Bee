@@ -19,3 +19,7 @@ This is a preliminary research release, not an OS distribution or supported secu
 [Qualification evidence](docs/python-qualification.md) | [Installation](docs/INSTALL.md) | [Third-party notices](docs/THIRD-PARTY.md)
 
 Thanks to BlackWingCat, the Windows 2000 preservation community and the CPython project. Phoenix is not affiliated with Microsoft or those projects.
+
+## Experimental native extensions
+
+[Extreme NT 5.0 roadmap](docs/EXTREME-NT5-ROADMAP.md) | [Native synchronization prototype](extensions/README.md)
