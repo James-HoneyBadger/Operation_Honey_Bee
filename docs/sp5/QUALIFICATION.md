@@ -66,3 +66,40 @@ completion. Restart requested; installed-version verification pending.
 
 Evidence: [BITS service](evidence/sp5-bits-service.png),
 [DNS completion](evidence/sp5-dns-complete.png).
+
+## IE6 and native prerequisite smoke test
+
+The independent offline guest booted after KB951748 v2, and Add/Remove
+Programs listed the rollup, KB842773, KB951748-V2 and MSI 3.1.
+The offline IE6 SP1 setup completed, restarted, finished its browsing,
+Internet and system services initialization, and returned to the desktop.
+
+A newly built native PE32 NT 5.0 probe ran from separate read-only media.
+All nine tests passed:
+
+| Probe | Observed result |
+|---|---|
+| OS version | NT 5.0 build 2195 SP4 |
+| MSI library | 3.1.4000.2435 |
+| BITS library | 6.6.2600.1596 |
+| BITS service query | state 1 (stopped); startup tested separately earlier |
+| DNS library | 5.0.2195.7280 |
+| IE browser library | 6.0.2800.1106 |
+| Temporary file I/O | PASS write, flush, read, delete |
+| Thread lifecycle | PASS |
+| Child process | PASS exit code 42 |
+
+SP5 smoke RESULT 9/9. Build used i686 MinGW-w64 with static libgcc
+and NT 5.0 PE version fields; imports ADVAPI32, KERNEL32, msvcrt and
+VERSION. Test ISO SHA-256:
+125f944aba948a3c82ac85dd5ce82f13a57c740dc86cb62569248db7079569ab
+
+See tests/sp5 for source and build instructions. The installation disc
+was restored after the test. No network connection, transfer, exact
+authenticity verification, power-loss test or extended kernel test
+performed. BITS was stopped at the time of the read-only service query,
+which is not a failure. Full SP5 qualification remains open.
+
+Evidence: [registered updates](evidence/sp5-prereqs-registered.png),
+[IE6 setup completion](evidence/sp5-ie6-complete.png),
+[native smoke test](evidence/sp5-smoke-result.png).
