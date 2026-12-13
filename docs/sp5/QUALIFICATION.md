@@ -209,3 +209,39 @@ hash discrepancy and clean-media reconstruction remain open.
 
 Evidence: [recovered desktop](evidence/sp5-recovery-boot.png),
 [recovered native probes](evidence/sp5-recovery-result.png).
+
+## CleanQA machine evidence, December 13, 2026
+
+SP5 remains in qualification. Two offline KVM guests on separate overlays
+of the same read-only SP4 image completed the documented QFE workaround
+and v3.0e installation. Both showed a first-boot missing ngen.exe dialog.
+A needed a diagnostic reset during the long first startup. B continued
+without a reset. Neither repeated the dialog on the next normal boot.
+Both passed native 9/9 and app-local Python 6/6 after reboot.
+
+| Check | Result | Observation |
+| --- | --- | --- |
+| A boot series | Pass | 20 boots, 10 cold. Each boot passed native 9/9 and Python 6/6. |
+| B endurance | In progress | At 22:50:49 UTC, 10 successful samples over 2,704.6 seconds. Largest interval 300.61 seconds. |
+| Inventory | Partial | Each guest reported 2,120 files, zero read errors and 79 loaded entries. Loaded sets matched. Two dump aliases remain unresolved on both guests. |
+| Disposable checkpoint recovery | Pass for tested path | QFE and kernel interruption restores matched the baseline probe text. Four image checks and rollback base SHA-256 verification passed. |
+| In-place repair or uninstall | Unverified | Checkpoint recovery measures restoration from an intact base. |
+
+System32 kernel32.dll matched the uniprocessor copy on both guests.
+The staging file C:\\kernel\\kernel32.dll differed despite matching versions.
+Resolve that discrepancy and account for dump_wmilib.sys and dump_atapi.sys
+before claiming complete inventory parity. Reproduce and resolve the
+first-boot prompt before claiming unattended installation.
+
+The B run started at 22:05:45 UTC. Run verdict.py against the live log
+after completion. Require the final completion records, at least 86,400
+seconds on both clocks, successive gaps below 360 seconds, and both test
+suites passing every cycle. The earlier machine.zip snapshot covers only
+part of this run. Keep binaries and guest disks local.
+
+Evidence in the Dell qualification directory includes boots.jsonl,
+A-boot01.jsonl through A-boot20.jsonl, B-soak.jsonl, comparison.log,
+interruption.log, kernel-interruption.log, restore.log and verdict.py.
+
+- machine.zip SHA-256 `adbdaafa85a07aba4a97262c1fad25561342bfed1fa6f844fa173c6be9620e04`
+- inventory.csv SHA-256 `a787187c0a60f79532ea50adabbd4c354b054cf23d0b7f84f502bdfce3d1c6c6`
