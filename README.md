@@ -1,6 +1,6 @@
-# HB Project Phoenix
+# Operation Honey Bee
 
-Project Phoenix is an effort to develop a modernized 32-bit Windows 2000 through customizations built on top of existing unofficial patches and service packs.
+Operation Honey Bee coordinates the Phoenix engineering effort, an attempt to develop a modernized 32-bit Windows 2000 through customizations built on top of existing unofficial patches and service packs.
 
 This is a non-commercial hobby project by a retired software developer. The idea is to extend Windows 2000 rather than replace it. Phoenix builds on the work of BlackWingCat and the Windows 2000 community, adding original compatibility libraries, system utilities, development tools and, eventually, a Honey Badger desktop environment.
 
@@ -10,7 +10,9 @@ The first milestone was running unmodified 32-bit CPython 3.7.9 on Windows 2000 
 
 ![Python qualification](docs/screenshots/python-ucrt-result.png)
 
-Original Phoenix synchronization and clock libraries, along with an API inspector, are being developed and tested on the [research branch](https://github.com/James-HoneyBadger/HB_Project_Phoenix/tree/research/extreme-nt5).
+Original Phoenix synchronization and clock libraries, along with an API inspector, are being developed and tested on the [research branch](https://github.com/James-HoneyBadger/Operation_Honey_Bee/tree/research/extreme-nt5).
+
+SP5 baseline qualification is underway on a separate [research branch](https://github.com/James-HoneyBadger/Operation_Honey_Bee/tree/research/sp5-baseline). See the [milestone roadmap and qualification gates](docs/ROADMAP.md).
 
 The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and Mellivora applications side by side, with a shared Burrows desktop. Physical PC installation is a goal; current qualification is in virtual machines.
 
@@ -28,7 +30,7 @@ Phoenix is experimental, unfinished and intended for hobbyists. Compatibility is
 
 Bring your own licensed copy of Windows 2000. No Windows installation media, keys, Microsoft binaries, third-party patch binaries or prebuilt guest disks are distributed. Third-party materials remain subject to their own terms.
 
-[Installation](docs/INSTALL.md) | [Qualification results](docs/python-qualification.md) | [Third-party notices](docs/THIRD-PARTY.md) | [Development roadmap](https://github.com/James-HoneyBadger/HB_Project_Phoenix/blob/research/extreme-nt5/docs/EXTREME-NT5-ROADMAP.md)
+[Installation](docs/INSTALL.md) | [Qualification results](docs/python-qualification.md) | [Third-party notices](docs/THIRD-PARTY.md) | [Milestone roadmap](docs/ROADMAP.md) | [Historical research roadmap](https://github.com/James-HoneyBadger/Operation_Honey_Bee/blob/research/extreme-nt5/docs/EXTREME-NT5-ROADMAP.md)
 
 ## Acknowledgments
 
