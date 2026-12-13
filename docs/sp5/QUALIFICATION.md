@@ -55,3 +55,14 @@ The guest still has no network interface. No changes to other guests.
 
 Evidence: [MSI version](evidence/sp5-msi-version.png),
 [BITS completion](evidence/sp5-bits-complete.png).
+
+## BITS and DNS follow-up
+
+Phoenix-QA-010 returned to its desktop after the BITS restart. The
+command `net start bits` reported successful service startup. This
+verifies local service startup, not a network transfer or exact file
+version. The KB951748 v2 DNS hotfix then reported successful wizard
+completion. Restart requested; installed-version verification pending.
+
+Evidence: [BITS service](evidence/sp5-bits-service.png),
+[DNS completion](evidence/sp5-dns-complete.png).
