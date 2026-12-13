@@ -103,3 +103,26 @@ which is not a failure. Full SP5 qualification remains open.
 Evidence: [registered updates](evidence/sp5-prereqs-registered.png),
 [IE6 setup completion](evidence/sp5-ie6-complete.png),
 [native smoke test](evidence/sp5-smoke-result.png).
+
+## Extended kernel prerequisite recovery, 2026-12-13
+
+The vendor setup was resumed through the roots, IE6 QFE and customized
+MSI prerequisite dialogs. The original QFE extraction argument
+`/EXTRACT:.IE6` created a directory named `.IE6`, whereas the following
+vendor commands expected `IE6`. The guest reported missing paths.
+Customized MSI setup then requested reboot, and the guest returned
+to its desktop.
+
+In C:\KERNEL\update\.IE6\update, the expected original QFE INF
+and update.exe were present. Preserved updatebr.inf as updatebr.bak,
+copied update_w2k_RTMQFE.inf to update.inf, and ran the vendor-prescribed
+update.exe /passive /norestart using the actual extraction directory.
+The wizard progressed through backup, installation and cleanup.
+After clean reboot, rerunning the original vendor setup advanced
+directly to Extended Kernel Options, without repeating prerequisite
+prompts. Retained displayed default options. Exact installed file
+versions remain to be recorded; no third-party files were changed
+on the host or committed to the repository.
+
+Evidence: [extracted file inspection](evidence/sp5-qfe-path.png),
+[corrected execution](evidence/sp5-qfe-corrected.png).
