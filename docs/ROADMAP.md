@@ -4,16 +4,18 @@ Operation Honey Bee coordinates the experimental continuation of the 32-bit Wind
 
 | Milestone | Scope | Current disposition |
 | --- | --- | --- |
-| SP5 | Reproducible compatibility baseline using separately obtained updates | Prerequisite smoke tests completed in an offline guest; full qualification open |
-| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | Development preview; feature freeze and qualification |
-| SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research, not an SP6 dependency |
+| SP5 | Reproducible compatibility baseline using separately obtained updates | Prerequisite tests and extended kernel first boot recorded; full qualification open |
+| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | R6 developer preview; qualification and automated build checks |
+| SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes |
 | SP8 | Communications, storage and cryptographic infrastructure | Planned; establish interfaces and feasibility first |
 | SP9 | Deeper kernel, scheduling, memory and isolation research | Feasibility-gated; no commitment to modifying proprietary internals |
 | SP10 | Integration of the qualified native platform and application environment | Long-term objective; depends on earlier gates |
 
+See [current campaign status](STATUS.md) for the latest recorded evidence. SP5 is the immediate focus; later workstreams are preserved.
+
 ## Order of work
 
-1. Finish the SP5 baseline with independently reproduced offline installations, pinned inputs, exact version checks, reboot and rollback evidence. See the [SP5 qualification record](https://github.com/James-HoneyBadger/Operation_Honey_Bee/blob/research/sp5-baseline/docs/sp5/QUALIFICATION.md).
+1. Finish the SP5 baseline with independently reproduced offline installations, pinned inputs, exact version checks, reboot and rollback evidence. See the [SP5 qualification record](sp5/QUALIFICATION.md).
 2. Qualify SP6 without adding features. Keep original installation media and previous guest checkpoints intact.
 3. Advance SP7 in separate research environments. Qualify individual tools before combining them; do not treat obsolete browser experiments as suitable for public web use.
 4. Define SP8 interface, resource, failure and compatibility requirements before implementation. Evaluate dependencies and licenses.

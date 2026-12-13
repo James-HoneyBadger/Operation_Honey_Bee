@@ -1,0 +1,74 @@
+# Operation Honey Bee — campaign status
+
+Updated 2026-12-13. This is the canonical public milestone index.
+Operation Honey Bee coordinates Phoenix/OS, not a Microsoft service pack.
+Current operational priority: finish SP5. Later workstreams are retained,
+not abandoned. Qualified media must remain immutable.
+
+## Repository boundaries
+
+- This repository: public compatibility research, staged installation
+  recipe, SP5 test source and evidence, original historical native
+  prototypes, roadmap and milestone status.
+- Phoenix/OS: separate private engineering repository. SP6 runtime,
+  SDK, kernel experiments, security work, CI and SP7 prototypes remain
+  there pending licensing and release review. This public index is a
+  milestone summary, not a publication of that private source or media.
+- The existing 0.1.0-alpha.1 tag is an historical Python compatibility
+  preview. No new service pack release is implied by consolidation.
+- No project-wide reuse license has been selected. See THIRD-PARTY.md.
+
+## Milestone register
+
+| Milestone | Recorded progress | Remaining qualification / development |
+| --- | --- | --- |
+| SP5 | Nine prerequisite smoke tests; corrected IE6 QFE path; v3.0e installation and registration after first reboot | Second clean boot, exact versions, independent Python tests, rollback, pristine SP4 reference |
+| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 2 GiB UP guest; simulated recovery; hosted build CI | Real interruption, boot series, 24-hour endurance, security/licensing, pristine reference |
+| SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
+| SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
+| SP9 | Inherited process-local dispatch, arena memory, kernel telemetry and restricted process experiments | Kernel-level feasibility, memory and scheduling changes, isolation and measured scaling |
+| SP10 | Integration roadmap | Qualified SDK, servicing, applications, desktop and recovery integration |
+
+## SP5 — public records
+
+[Qualification and evidence](sp5/QUALIFICATION.md) and
+[native smoke test](../tests/sp5/README.md). Historical reference
+image SHA-256 mismatch is unresolved; a structurally valid qcow2 does
+not prove the original guest is unchanged. The earlier six Python
+tests were run in a different guest, not the new qualification guest.
+The first boot after extended kernel installation showed a missing
+.NET ngen.exe dialog, documented rather than concealed.
+
+## SP6 — engineering qualification summary
+
+Recorded cumulative regression suite executions: 193/193, with 42
+service and 42 kernel lifecycle cycles. Resource exercise: 800 measured
+rounds across two guests, 3,200 component lifecycle exercises.
+The independent deployment and repeated regression evidence are in
+the private engineering repository. Four simulated recovery groups
+passed, including partial staging preservation and rejection of a
+damaged saved payload. These are not real power-loss or automatic
+recovery tests. The hosted CI validates cross-builds, 23 manifest
+entries, 28 NT 5.0 PE32 binaries and separate sandbox packaging;
+it does not execute guest tests.
+
+Original R6 remains a developer preview, not a released service pack.
+The engineering QA changes were merged and main build checks passed
+on 2026-12-13. Source and raw engineering evidence remain private.
+
+## SP7–SP10 — limitations
+
+SP7 HTML5 results used a separate obsolete browser, not an integrated
+new HTML engine. JavaScript is for trusted terminating scripts only.
+Lua and the selected utilities have only smoke-test evidence. Python
+and Perl extraction were not independently qualified in SP7.
+SP8 and SP9 capabilities are inherited prototypes and proposed
+architecture, not completed generations. SP10 is integration planning.
+
+## Qualification policy
+
+See [roadmap](ROADMAP.md). Preserve original installers and reference
+disks, record source revision and hashes, test in isolated guests,
+separate smoke tests from release gates, and retain evidence of
+failures. No public web exposure, production use or sensitive data.
+No distribution of proprietary inputs or guest disks.

@@ -126,3 +126,20 @@ on the host or committed to the repository.
 
 Evidence: [extracted file inspection](evidence/sp5-qfe-path.png),
 [corrected execution](evidence/sp5-qfe-corrected.png).
+
+## Extended kernel installation and first reboot
+
+The vendor wizard reported successful completion of v3.0e
+(KB935839/Mixed). On the first restart the known missing .NET ngen.exe
+RunOnce dialog appeared, as in the original Lazarus experiment.
+Dismissed the dialog without installing .NET. The desktop loaded.
+Add/Remove Programs then listed Extended Kernel Project v3.0e,
+KB2817183, KB842773, KB951748-V2, MSI 3.1 and Rollup 1.
+
+Evidence: [completed wizard](evidence/sp5-kernel-install-complete.png),
+[first boot issue](evidence/sp5-kernel-firstboot-issue.png),
+[registered updates](evidence/sp5-kernel-registered.png).
+
+A second clean boot, exact installed-version checks, independent Python
+tests, rollback and pristine reference reconstruction remain required
+for full SP5 qualification. See the current [campaign status](../STATUS.md).
