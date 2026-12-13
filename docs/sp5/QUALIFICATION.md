@@ -44,3 +44,14 @@ Do not distribute proprietary installation media, keys, or third-party binaries.
    launches. Complete source/license and provenance review before release.
 
 No SP5 release approved. SP6 and SP7 remain separate workstreams.
+
+## MSI and BITS follow-up
+
+Phoenix-QA-010 returned to its desktop after the MSI reboot. Running
+msiexec /? displayed Windows Installer 3.01.4000.1823. The BITS 2.0
+KB842773 wizard then reported successful completion; restart requested.
+BITS service/version and post-reboot behavior remain to be verified.
+The guest still has no network interface. No changes to other guests.
+
+Evidence: [MSI version](evidence/sp5-msi-version.png),
+[BITS completion](evidence/sp5-bits-complete.png).
