@@ -22,7 +22,7 @@ not abandoned. Qualified media must remain immutable.
 
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
-| SP5 | Nine prerequisite smoke tests; corrected IE6 QFE path; v3.0e registered; second clean boot; independent Python 6/6 twice | Exact versions, rollback, pristine SP4 reference |
+| SP5 | Nine prerequisite smoke tests; corrected IE6 QFE path; v3.0e registered; second clean boot; independent Python 6/6 twice | Selected versions and checkpoint recovery verified; pristine SP4 reconstruction, broader rollback and final release gates open |
 | SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 2 GiB UP guest; simulated recovery; hosted build CI | Real interruption, boot series, 24-hour endurance, security/licensing, pristine reference |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
 | SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |

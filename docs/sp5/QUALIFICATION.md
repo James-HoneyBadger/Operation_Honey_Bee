@@ -189,3 +189,23 @@ and passed qemu-img check. This checkpoint is distinct from the earlier
 SP4 reference with an unresolved historical hash mismatch.
 
 Evidence: [post-kernel regression](evidence/sp5-postkernel-smoke.png).
+
+## Checkpoint recovery rehearsal
+
+The pre-kernel checkpoint was booted in a separate offline
+Phoenix-SP5-RecoveryQA guest using a fresh writable qcow2 overlay.
+The desktop loaded and all nine native probes passed. The MSI, BITS,
+DNS and IE library versions matched the earlier pre-kernel inventory.
+The recovered guest shut down cleanly; qemu-img check found no errors
+in the overlay. The original checkpoint SHA-256 matched again after
+the rehearsal. The previous polling command reported exit 1 despite
+the explicit checksum OK and structural check results; these individual
+results were inspected, not inferred from the process exit code.
+
+This demonstrates bootable checkpoint recovery without modifying the
+working extended-kernel guest. It is not a vendor uninstaller test or
+a complete rollback from every failure mode. The original SP4 reference
+hash discrepancy and clean-media reconstruction remain open.
+
+Evidence: [recovered desktop](evidence/sp5-recovery-boot.png),
+[recovered native probes](evidence/sp5-recovery-result.png).
