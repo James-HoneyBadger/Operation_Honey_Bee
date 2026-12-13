@@ -1,0 +1,46 @@
+# SP5 compatibility qualification
+
+Operation Honey Bee uses SP5 as a project milestone, not as the name of
+Microsoft's official service pack or the community's Unofficial SP5.1.
+
+## Selected path
+
+Licensed English Windows 2000 Professional SP4 -> KB891861 v2 ->
+Windows Installer 3.1 v2 -> BITS 2.0 -> KB951748 v2 -> IE6 SP1 ->
+BlackWingCat v3.0e using the vendor prerequisite procedure ->
+application-local CPython 3.7.9 and its pinned dependencies.
+
+Do not combine this path with USP5.1 or UURollup without separate testing.
+Do not distribute proprietary installation media, keys, or third-party binaries.
+
+## Qualification record, 2026-12-12
+
+- All eight archived inputs matched the existing SHA-256 manifest.
+- The original installation ISO matched its recorded local hash.
+- The reference disk passed qcow2 structural inspection, but failed its
+  historic byte-for-byte SHA-256 check. Preserve the original manifest
+  and disk. A valid qcow2 structure is not proof of an unchanged guest.
+- The second laboratory guest (Phoenix-QA-010, offline) resumed its MSI
+  stage and displayed successful completion of KB893803 v2. Reboot
+  initiated; further installed-version checks are required.
+- Lazarus-Stage1 is a separate historical application-compatibility
+  environment. Its current configuration includes networking; it is
+  not the offline qualification reference. No changes made to that guest.
+- Python 3.7.9 previously passed six smoke tests on Lazarus; a complete
+  independent installation and post-reboot test remain outstanding.
+
+## Required gates
+
+1. Establish a fresh licensed SP4 installation with no NIC, record a
+   clean shutdown hash and retain the base image unmodified.
+2. Use separate writable copies or overlays. Hash the offline base and
+   check its image structure before and after the experiment.
+3. At each stage record the exact package, exit status, installed
+   version, reboot result, and checkpoint. Vendor prompts may require
+   interactive review; a zero installer exit does not prove installation.
+4. Confirm two independent completed installations, exact component
+   versions, rollback, and the six Python functional tests after reboot.
+5. Record compatibility failures separately from successful application
+   launches. Complete source/license and provenance review before release.
+
+No SP5 release approved. SP6 and SP7 remain separate workstreams.
