@@ -10,9 +10,9 @@ The first milestone was running unmodified 32-bit CPython 3.7.9 on Windows 2000 
 
 ![Python qualification](docs/screenshots/python-ucrt-result.png)
 
-Original Phoenix synchronization and clock libraries, along with an API inspector, are being developed and tested on the [research branch](https://github.com/James-HoneyBadger/Operation_Honey_Bee/tree/research/extreme-nt5).
+All public compatibility work is now coordinated here. The [campaign status](docs/STATUS.md) records SP5–SP10 progress, limitations and next qualification gates. The [SP5 qualification record](docs/sp5/QUALIFICATION.md) contains the independent baseline tests and installation evidence.
 
-SP5 baseline qualification is underway on a separate [research branch](https://github.com/James-HoneyBadger/Operation_Honey_Bee/tree/research/sp5-baseline). See the [milestone roadmap and qualification gates](docs/ROADMAP.md).
+The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The newer Phoenix/OS runtime and engineering experiments remain in a separate private source repository pending release review.
 
 The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and Mellivora applications side by side, with a shared Burrows desktop. Physical PC installation is a goal; current qualification is in virtual machines.
 
@@ -30,7 +30,7 @@ Phoenix is experimental, unfinished and intended for hobbyists. Compatibility is
 
 Bring your own licensed copy of Windows 2000. No Windows installation media, keys, Microsoft binaries, third-party patch binaries or prebuilt guest disks are distributed. Third-party materials remain subject to their own terms.
 
-[Installation](docs/INSTALL.md) | [Qualification results](docs/python-qualification.md) | [Third-party notices](docs/THIRD-PARTY.md) | [Milestone roadmap](docs/ROADMAP.md) | [Historical research roadmap](https://github.com/James-HoneyBadger/Operation_Honey_Bee/blob/research/extreme-nt5/docs/EXTREME-NT5-ROADMAP.md)
+[Installation](docs/INSTALL.md) | [Qualification results](docs/python-qualification.md) | [Third-party notices](docs/THIRD-PARTY.md) | [Milestone roadmap](docs/ROADMAP.md) | [Historical research roadmap](docs/EXTREME-NT5-ROADMAP.md) | [Campaign status](docs/STATUS.md)
 
 ## Acknowledgments
 
