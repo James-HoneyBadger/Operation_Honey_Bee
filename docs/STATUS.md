@@ -22,7 +22,7 @@ not abandoned. Qualified media must remain immutable.
 
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
-| SP5 | Nine prerequisite smoke tests; corrected IE6 QFE path; v3.0e installation and registration after first reboot | Second clean boot, exact versions, independent Python tests, rollback, pristine SP4 reference |
+| SP5 | Nine prerequisite smoke tests; corrected IE6 QFE path; v3.0e installation and registration after first reboot; independent Python 6/6 | Second clean boot, repeat Python tests, exact versions, rollback, pristine SP4 reference |
 | SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 2 GiB UP guest; simulated recovery; hosted build CI | Real interruption, boot series, 24-hour endurance, security/licensing, pristine reference |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
 | SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
@@ -34,8 +34,8 @@ not abandoned. Qualified media must remain immutable.
 [Qualification and evidence](sp5/QUALIFICATION.md) and
 [native smoke test](../tests/sp5/README.md). Historical reference
 image SHA-256 mismatch is unresolved; a structurally valid qcow2 does
-not prove the original guest is unchanged. The earlier six Python
-tests were run in a different guest, not the new qualification guest.
+not prove the original guest is unchanged. The earlier six Python tests have now been independently reproduced
+in the new qualification guest. Post-reboot repetition remains pending.
 The first boot after extended kernel installation showed a missing
 .NET ngen.exe dialog, documented rather than concealed.
 

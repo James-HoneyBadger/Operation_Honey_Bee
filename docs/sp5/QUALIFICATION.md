@@ -143,3 +143,15 @@ Evidence: [completed wizard](evidence/sp5-kernel-install-complete.png),
 A second clean boot, exact installed-version checks, independent Python
 tests, rollback and pristine reference reconstruction remain required
 for full SP5 qualification. See the current [campaign status](../STATUS.md).
+
+## Independent Python 3.7.9 installation
+
+The consolidated offline installer was run in the newly extended
+kernel guest. Its application-local Python and UCRT files copied
+successfully. CPython reported 3.7.9, MSC v.1900, 32-bit Intel.
+All six tests passed: SQLite, hashlib, zlib, threading, Unicode files,
+and subprocesses. RESULT 6/6; exit 0.
+
+Evidence: [independent Python result](evidence/sp5-python-independent.png).
+A second boot and repeat test remain required, along with the remaining
+SP5 release gates. No network exposure or production use.
