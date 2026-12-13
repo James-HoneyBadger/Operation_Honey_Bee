@@ -155,3 +155,14 @@ and subprocesses. RESULT 6/6; exit 0.
 Evidence: [independent Python result](evidence/sp5-python-independent.png).
 A second boot and repeat test remain required, along with the remaining
 SP5 release gates. No network exposure or production use.
+
+## Second boot and repeated Python qualification
+
+A clean shutdown and restart returned the independent guest to its
+desktop without the earlier ngen.exe dialog. D:\INSTALL.BAT test
+again reported Python 3.7.9, RESULT 6/6 and exit 0. The guest remains
+offline. Exact version inventory, full rollback rehearsal and pristine
+reference reconstruction are still open.
+
+Evidence: [second clean boot](evidence/sp5-second-clean-boot.png),
+[repeat Python results](evidence/sp5-python-repeat.png).
