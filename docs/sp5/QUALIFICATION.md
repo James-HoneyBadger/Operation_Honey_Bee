@@ -166,3 +166,26 @@ reference reconstruction are still open.
 
 Evidence: [second clean boot](evidence/sp5-second-clean-boot.png),
 [repeat Python results](evidence/sp5-python-repeat.png).
+
+## Post-kernel native regression and recovery checkpoint
+
+The extended-kernel qualification guest passed the nine native probes
+again. Observed version inventory:
+
+| File | Before kernel | After kernel |
+| --- | --- | --- |
+| msi.dll | 3.1.4000.2435 | 3.1.4001.5843 |
+| qmgr.dll | 6.6.2600.1596 | 6.6.2600.1596 |
+| dnsapi.dll | 5.0.2195.7280 | 5.0.2195.7284 |
+| browseui.dll | 6.0.2800.1106 | 6.0.2800.2033 |
+
+NT version remains 5.0.2195 SP4; extended kernel registration is v3.0e.
+BITS service state 1 (stopped) is consistent with the read-only query.
+These are selected installed file versions, not full system inventory.
+
+The preserved pre-kernel qcow2 matched its historical SHA-256
+63871a65518bd034ee15ce2e7efe52d340757c45671fb37bc7366b4aa01df218
+and passed qemu-img check. This checkpoint is distinct from the earlier
+SP4 reference with an unresolved historical hash mismatch.
+
+Evidence: [post-kernel regression](evidence/sp5-postkernel-smoke.png).
