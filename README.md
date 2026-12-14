@@ -4,6 +4,11 @@ Operation Honey Bee coordinates the Phoenix engineering effort, an attempt to de
 
 This is a non-commercial hobby project by a retired software developer. The idea is to extend Windows 2000 rather than replace it. Phoenix builds on the work of BlackWingCat and the Windows 2000 community, adding original compatibility libraries, system utilities, development tools and, eventually, a Honey Badger desktop environment.
 
+> **Because it works.**
+>
+> — James Temple, Chief Heretic<br>
+> Honey Badger Universe LLC 🦡
+
 ## Current progress
 
 The first milestone was running unmodified 32-bit CPython 3.7.9 on Windows 2000 SP4 with BlackWingCat's extended kernel v3.0e. Six functional tests passed, including SQLite, threading and subprocesses.
@@ -15,6 +20,43 @@ All public compatibility work is now coordinated here. The [campaign status](doc
 The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The newer Phoenix/OS runtime and engineering experiments remain in a separate private source repository pending release review.
 
 The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and Mellivora applications side by side, with a shared Burrows desktop. Physical PC installation is a goal; current qualification is in virtual machines.
+
+## The Unholy Union of Windows and Unix(ish)
+
+**Windows on the desktop. Unix at the command line. Honey Badger under the hood.**
+
+Here's the test I want to pass. Open Bash on Windows 2000, edit a C program,
+build it with GCC and run the resulting Win32 executable. Then double-click
+the same file in Explorer.
+
+```bash
+cd /c/Projects/hello
+nano hello.c
+make > build.log 2>&1
+grep -i error build.log | less
+./hello.exe
+```
+
+That's the target workflow. So far, SP7 smoke tests cover seven utilities
+on the tools CD (`grep`, `sed`, `sort`, `wc`, `cat`, `ls` and `diff`).
+The SP5 installation doesn't include this toolset.
+
+### Planned standard installation
+
+- Install the utilities in `C:\GNU\bin` and append it to the system
+  `PATH`. Keep Windows commands such as `find` and `sort` first in CMD.
+  Let Bash prefer the Unix versions.
+- Include nano with a `pico` shortcut, plus less, which, awk, wget,
+  tar, gzip, zip and unzip.
+- Provide Bash alongside CMD, Make and a 32-bit GCC toolchain for native
+  Win32 programs. Include Python, Perl, Lua and JavaScript as each runtime
+  passes its compatibility tests.
+- Eventually, add a Honey Bee package manager.
+
+Before calling the tools built in, test a clean install and an upgrade.
+Eject the CD, reboot, check both shells, save a file with the editor
+and run the build above. Repeat after updates and verify that removing
+the tools preserves the user's existing PATH entries.
 
 ## Getting started
 
