@@ -41,11 +41,40 @@ That's the target workflow. So far, SP7 smoke tests cover seven utilities
 on the tools CD (`grep`, `sed`, `sort`, `wc`, `cat`, `ls` and `diff`).
 The SP5 installation doesn't include this toolset.
 
+### DOS and Unix commands, side by side
+
+**Why? HB said so.**
+
+The goal is the everyday command set of a typical Linux distribution.
+Keep `dir`, `copy`, `del`, `type`, `findstr` and existing batch files working.
+Add the full GNU Coreutils suite wherever Windows 2000 supports the
+operation, plus the familiar tools around it. The examples below are a
+starting point for compatibility testing.
+
+| Task | Unix commands planned |
+| --- | --- |
+| Files and directories | `ls cp mv rm mkdir rmdir touch ln pwd basename dirname realpath stat file tree` |
+| Search and pipelines | `find xargs locate grep sed awk cut paste tr sort uniq tee wc head tail strings` |
+| Reading and editing | `cat less more nano pico vi diff cmp patch dos2unix unix2dos` |
+| Disks and archives | `df du tar gzip gunzip bzip2 xz zip unzip` |
+| Shell and scripting | `bash sh env printenv which whereis alias history man printf test seq date sleep time watch` |
+| Processes and system information | `ps top kill nice uptime uname hostname whoami id free` |
+| Networking and transfers | `ping traceroute nslookup dig netstat curl wget ssh scp sftp rsync` |
+| Checksums and encoding | `cksum md5sum sha1sum sha256sum base64 od hexdump` |
+| Development | `make gcc g++ gdb ar as ld nm objdump strip git` |
+
+For commands tied to Linux internals, document the Windows behavior
+and any unsupported options. A permissions command such as `chmod`
+must report when it cannot apply the requested change.
+
 ### Planned standard installation
 
 - Install the utilities in `C:\GNU\bin` and append it to the system
   `PATH`. Keep Windows commands such as `find` and `sort` first in CMD.
-  Let Bash prefer the Unix versions.
+  Let Bash prefer the Unix versions. In CMD, provide explicit names
+  such as `gfind` and `gsort` for the Unix tools. For example, keep
+  `find "error" build.log` working and use `gfind . -name "*.c"` to
+  list C sources. Test both commands in an ordinary batch file.
 - Include nano with a `pico` shortcut, plus less, which, awk, wget,
   tar, gzip, zip and unzip.
 - Provide Bash alongside CMD, Make and a 32-bit GCC toolchain for native
