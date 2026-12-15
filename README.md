@@ -4,10 +4,6 @@
 
 **GNU Bash 3.1.23 and GCC 4.6.3 (prerelease) on Windows 2000 Professional SP4.** I compiled a 32-bit Win32 program from Bash and ran it on the Dell’s KVM guest. The program queried Windows for its version. You can see the same build number in the About dialog.
 
-![GNU nano 2.5.3 in Command Prompt with the Windows 2000 version dialog showing Build 2195, Service Pack 4](docs/screenshots/HoneyBee-Nano-Windows2000-SP4.png)
-
-**GNU nano 2.5.3 running on Windows 2000 Professional SP4.** I captured this on the Dell in a KVM guest with the extended kernel installed.
-
 Operation Honey Bee coordinates the Phoenix engineering effort, an attempt to develop a modernized 32-bit Windows 2000 through customizations built on top of existing unofficial patches and service packs.
 
 This is a non-commercial hobby project by a retired software developer. The idea is to extend Windows 2000 rather than replace it. Phoenix builds on the work of BlackWingCat and the Windows 2000 community, adding original compatibility libraries, system utilities, development tools and, eventually, a Honey Badger desktop environment.
@@ -36,6 +32,7 @@ The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and
 
 Here’s the build shown above. I used MSYS Bash and a 32-bit MinGW-w64 toolchain.
 The resulting executable also runs from CMD. I tested GNU Make separately.
+[GNU nano 2.5.3 also runs on Windows 2000 SP4 with the extended kernel](docs/screenshots/HoneyBee-Nano-Windows2000-SP4.png).
 
 ```bash
 cd /c/HBDev/demo
