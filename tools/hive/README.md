@@ -45,9 +45,10 @@ the test VM. Keep legacy software offline.
   Copy [hello.c](hello.c) to the demo folder. In MSYS Bash, run
   `cd /c/HBDev/demo && gcc hello.c -o honey.exe`.
 - The Cygwin root is `C:\HBCyg`. Provide `bin`, `home` and `tmp`.
-  Put [cyg.cmd](cyg.cmd) and [test.sh](test.sh) in that root.
+  Put [cyg.cmd](cyg.cmd), [cygchild.cmd](cygchild.cmd) and [test.sh](test.sh) in that root.
+  Invoke cyg.cmd only. The helper exits its own CMD process.
   The script uses Bash, uname, cygpath, mkdir, rm, rmdir, head,
-  cat, ls, grep, sed, sort, diff and wc. Keep LF endings in test.sh.
+  cat, ls, grep, sed, sort, diff wc, touch, cp, mv, sha256sum, cut, tr, uniq and tail. Keep LF endings in test.sh.
 - Run `C:\HBHive\HBENV.EXE test`. CMD runs honey.exe. MSYS reports
   the GCC target and runs the same program. Cygwin runs test.sh.
   A zero exit status means all three child processes succeeded.
@@ -97,5 +98,22 @@ The second run [reported Bash exit 0](../../docs/screenshots/HoneyBee-coreutils.
 The dialog in that screenshot appeared on the first attempt to run
 D:\run.cmd in an existing console. CMD reported a write to address zero
 at 0x77fcd79a. It remained visible during the successful retries.
-The cause is still open. Compare a fresh and a reused console with
-the same batch file after a clean boot.
+
+### Repeated CMD calls
+
+On the same guest, ten out of ten CMD processes hit an access violation
+(0xc0000005) during repeated nested calls to the old launcher with
+--version. A reduced batch file reproduced the exception with SETLOCAL,
+environment changes and EXIT /B alone. Explicit ENDLOCAL did not fix
+the nested test. The underlying Windows fault is still unidentified.
+
+The new launcher sets up the environment in a separate CMD process.
+The parent keeps its directory and environment. The child uses EXIT
+to return Bash's status. All ten repeat trials completed with zero.
+
+For a regression check, put check.cmd, fail.sh and test.sh at the root
+of drive D. Run D:\check.cmd three times from the same console.
+Expect both exit lines to show 37 and the check itself to return zero.
+[Installed launcher results](../../docs/screenshots/HoneyBee-cmd-retest.png).
+The original D:\run.cmd also passed in that console. This test did
+not repeat the original installation.
