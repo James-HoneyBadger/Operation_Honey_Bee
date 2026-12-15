@@ -20,6 +20,7 @@ This is a non-commercial hobby project by a retired software developer. The idea
 | --- | --- |
 | SP5 compatibility baseline | BlackWingCat extended kernel v3.0e installed; clean second boot; native compatibility probes 9/9 before and after the kernel update; CPython 3.7.9 functional tests 6/6 on two runs; offline checkpoint recovery verified. |
 | Native development tools | MSYS Bash 3.1.23, GCC 4.6.3 (prerelease), GNU Make and nano 2.5.3 demonstrated on Windows 2000 SP4. A native 32-bit Win32 executable was compiled and run from Bash. Seven additional GNU utilities passed earlier smoke tests. |
+| Desktop utilities | [Honey Bee Files, the shell launcher and HB/3090](tools/hive/) ran on the extended-kernel guest. These are optional add-ons. |
 | SP6 native runtime | Developer preview; 193/193 recorded regression suite executions across UP/SMP testing, with 800 measured resource-exercise rounds and four simulated recovery groups. |
 | SP7 language and web research | Trusted JavaScript prototype, Lua smoke tests and preliminary HTML5 reference testing in a separate browser. An integrated browser engine is not yet demonstrated. |
 | SP8-SP10 | Early communications, storage, cryptographic and kernel research; later platform integration remains planned. |
@@ -31,6 +32,25 @@ This is a non-commercial hobby project by a retired software developer. The idea
 The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The newer Phoenix/OS runtime and engineering experiments remain in a separate private source repository pending release review.
 
 The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and Mellivora applications side by side, with a shared Burrows desktop. Physical PC installation is a goal; current qualification is in virtual machines.
+
+## Honey Bee desktop tools
+
+I wanted a quick way to see what was filling the disk and to check
+that a copied file really matched the original. **Honey Bee Files**
+ranks the largest files, searches file contents, compares two files
+and verifies a new copy without overwriting an existing destination.
+
+![Honey Bee Files ranking eight files by size on Windows 2000](docs/screenshots/HoneyBee-desk-largest.png)
+
+The [Honey Bee Console](docs/screenshots/HoneyBee-panel.png) opens CMD,
+MSYS or Cygwin with a separate search path for each shell. HBVER reports
+the Windows build and runtime versions.
+
+For old times' sake, [HB/3090](docs/screenshots/HoneyBee-job3092.png)
+runs a simulated JES job alongside a real clock and memory display.
+The Complaint Department accepts input. F4 discards it.
+
+[Source, build instructions and test results](tools/hive/) · [File search screenshot](docs/screenshots/HoneyBee-desk-search.png)
 
 ## The Unholy Union of Windows and Unix(ish)
 
@@ -56,15 +76,14 @@ The original MSYS runtime grew out of [Cygwin](https://www.cygwin.com/).
 In the demo, MSYS gives Bash its Unix-like environment. MinGW-w64 builds
 `honey.exe` as a native Win32 program. You can close Bash and run it from CMD.
 
-I also want to try a historical 32-bit Cygwin distribution on a separate
-Windows 2000 VM snapshot. That test is still pending.
+I installed 32-bit Cygwin 1.7.17-1 with Bash 4.1.10 in its own directory
+on the Dell's Windows 2000 SP4 guest. The same machine still runs MSYS
+Bash and native CMD. [All three passed the launcher check](docs/screenshots/HoneyBee-panel-test.png).
 
-- Record the archive source, package versions, checksums and Windows patch level.
-- Keep Cygwin and MSYS in separate directories with separate shell paths.
-- Run the same seven utility tests under Cygwin. Check output and exit codes,
-  including a pipeline that reads a file from a Windows path containing spaces.
-- Record which programs need `cygwin1.dll` and check that existing CMD batch
-  files still work with the original Windows path.
+The Cygwin script tested `cat`, `ls`, `grep`, `sed`, `sort`, `diff` and
+`wc`, including a Windows path containing a space. One cmd.exe memory
+error during installation remains unexplained. The historical package
+index lacked a verified signature. [Test details and limitations](tools/hive/README.md#dell-kvm-results-december-14-2026).
 
 ### DOS and Unix commands, side by side
 
@@ -108,7 +127,7 @@ must report when it cannot apply the requested change.
 - Eventually, add a Honey Bee package manager.
 
 Before calling the tools built in, test a clean install and an upgrade.
-Eject the CD, reboot, check both shells, save a file with the editor
+Eject the CD, reboot, check all three shells, save a file with the editor
 and run the build above. Repeat after updates and verify that removing
 the tools preserves the user's existing PATH entries.
 

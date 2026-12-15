@@ -50,6 +50,11 @@ qualified bundled SP5 or SP7 toolset.
 Evidence: [Bash and GCC](screenshots/HoneyBee-Bash-GCC-Windows2000-SP4.png),
 [nano](screenshots/HoneyBee-Nano-Windows2000-SP4.png).
 
+The [desktop tools and test record](../tools/hive/) cover the separate
+Cygwin 1.7.17 installation, CMD/MSYS/Cygwin checks, verified file copies
+and HB/3090. The initial cmd.exe error is unresolved. A passing rerun
+does not qualify the toolset for inclusion in SP5.
+
 ## SP6 — engineering qualification summary
 
 Recorded cumulative regression suite executions: 193/193, with 42
