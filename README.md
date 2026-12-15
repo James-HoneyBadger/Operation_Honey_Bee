@@ -50,6 +50,22 @@ These tools were installed separately on the test VM. The earlier SP7 smoke test
 on the tools CD (`grep`, `sed`, `sort`, `wc`, `cat`, `ls` and `diff`).
 The SP5 installation doesn't include this toolset.
 
+### Where Cygwin fits
+
+The original MSYS runtime grew out of [Cygwin](https://www.cygwin.com/).
+In the demo, MSYS gives Bash its Unix-like environment. MinGW-w64 builds
+`honey.exe` as a native Win32 program. You can close Bash and run it from CMD.
+
+I also want to try a historical 32-bit Cygwin distribution on a separate
+Windows 2000 VM snapshot. That test is still pending.
+
+- Record the archive source, package versions, checksums and Windows patch level.
+- Keep Cygwin and MSYS in separate directories with separate shell paths.
+- Run the same seven utility tests under Cygwin. Check output and exit codes,
+  including a pipeline that reads a file from a Windows path containing spaces.
+- Record which programs need `cygwin1.dll` and check that existing CMD batch
+  files still work with the original Windows path.
+
 ### DOS and Unix commands, side by side
 
 **Why? HB said so.**
@@ -117,6 +133,8 @@ Bring your own licensed copy of Windows 2000. No Windows installation media, key
 Credit where it is due. Phoenix would not be possible without the years of work put into unofficial updates, extended kernels, service packs and preservation by the Windows 2000 community.
 
 Special thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/) for the extended kernel, [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/) for Windows 2000 update and preservation work, and everyone behind the unofficial service packs, update rollups and compatibility projects that have kept NT 5.0 useful long after official support ended. Thanks also to the CPython project and the maintainers of historical software archives.
+
+Thanks to the [Cygwin developers](https://www.cygwin.com/) for bringing a POSIX environment to Windows and to the MSYS maintainers for adapting that work for use with native Windows tools. The [GNU](https://www.gnu.org/) and [MinGW-w64](https://www.mingw-w64.org/) teams made the Bash and GCC demonstration possible.
 
 Phoenix builds on that work; it does not claim it as its own. The [required inputs](inputs/README.md) identify the third-party packages used in the current experiments. Phoenix is independent and is not affiliated with Microsoft or the projects acknowledged here.
 
