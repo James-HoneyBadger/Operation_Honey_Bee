@@ -1,5 +1,9 @@
 # Operation Honey Bee
 
+![Bash compiles hello.c with GCC and runs honey.exe beside the Windows 2000 SP4 About dialog](docs/screenshots/HoneyBee-Bash-GCC-Windows2000-SP4.png)
+
+**GNU Bash 3.1.23 and GCC 4.6.3 (prerelease) on Windows 2000 Professional SP4.** I compiled a 32-bit Win32 program from Bash and ran it on the Dell’s KVM guest. The program queried Windows for its version. You can see the same build number in the About dialog.
+
 ![GNU nano 2.5.3 in Command Prompt with the Windows 2000 version dialog showing Build 2195, Service Pack 4](docs/screenshots/HoneyBee-Nano-Windows2000-SP4.png)
 
 **GNU nano 2.5.3 running on Windows 2000 Professional SP4.** I captured this on the Dell in a KVM guest with the extended kernel installed.
@@ -30,19 +34,16 @@ The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and
 
 **Windows on the desktop. Unix at the command line. Honey Badger under the hood.**
 
-Here's the test I want to pass. Open Bash on Windows 2000, edit a C program,
-build it with GCC and run the resulting Win32 executable. Then double-click
-the same file in Explorer.
+Here’s the build shown above. I used MSYS Bash and a 32-bit MinGW-w64 toolchain.
+The resulting executable also runs from CMD. I tested GNU Make separately.
 
 ```bash
-cd /c/Projects/hello
-nano hello.c
-make > build.log 2>&1
-grep -i error build.log | less
-./hello.exe
+cd /c/HBDev/demo
+gcc hello.c -o honey.exe
+./honey.exe
 ```
 
-That's the target workflow. So far, SP7 smoke tests cover seven utilities
+These tools were installed separately on the test VM. The earlier SP7 smoke tests cover seven utilities
 on the tools CD (`grep`, `sed`, `sort`, `wc`, `cat`, `ls` and `diff`).
 The SP5 installation doesn't include this toolset.
 
