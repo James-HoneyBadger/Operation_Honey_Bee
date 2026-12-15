@@ -81,3 +81,21 @@ The Cygwin Time Machine snapshot was dated 2012-12-31 16:11:19
 the downloaded index. The index came over HTTP without a verified
 signature, so this does not establish authenticity. No archived packages,
 guest images or third-party binaries are included.
+
+### Dell KVM follow-up, December 15, 2026
+
+From a fresh CMD window, run the CD copy with
+`C:\HBCyg\cyg.cmd /cygdrive/d/test.sh` and check `echo %errorlevel%`
+on the next line. The script expects the lab installation under C:\HBCyg.
+
+The expanded script passed twice. It creates a directory with a space
+in its name, checks an empty file, copies and renames a file, and checks
+the SHA-256 of abc before and after appending a byte. It also extracts,
+uppercases, sorts and deduplicates names and checks the final line.
+The second run [reported Bash exit 0](../../docs/screenshots/HoneyBee-coreutils.png).
+
+The dialog in that screenshot appeared on the first attempt to run
+D:\run.cmd in an existing console. CMD reported a write to address zero
+at 0x77fcd79a. It remained visible during the successful retries.
+The cause is still open. Compare a fresh and a reused console with
+the same batch file after a clean boot.
