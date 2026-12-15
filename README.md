@@ -14,6 +14,16 @@ I started with Windows 2000 Professional SP4, community updates and BlackWingCat
 > — James Temple, Chief Heretic<br>
 > Honey Badger Universe LLC 🦡
 
+## GitHub over COM1
+
+I cloned [Time Warp 2000](https://github.com/HoneyBadgerUniverseLLC/Time_Warp_2000)
+from GitHub on a Windows 2000 VM with no network card. Git 1.7.9 ran
+on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
+
+![Git cloning Time Warp 2000 through COM1 on Windows 2000](docs/screenshots/Time_Warp_2000-live.png)
+
+[How it worked, with the C helper and Python relay](tools/hive/serial-clone/)
+
 ## Current progress (December 14, 2026)
 
 | Milestone | Recorded results |
