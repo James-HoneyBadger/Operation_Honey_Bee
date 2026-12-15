@@ -116,3 +116,7 @@ Credit where it is due. Phoenix would not be possible without the years of work 
 Special thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/) for the extended kernel, [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/) for Windows 2000 update and preservation work, and everyone behind the unofficial service packs, update rollups and compatibility projects that have kept NT 5.0 useful long after official support ended. Thanks also to the CPython project and the maintainers of historical software archives.
 
 Phoenix builds on that work; it does not claim it as its own. The [required inputs](inputs/README.md) identify the third-party packages used in the current experiments. Phoenix is independent and is not affiliated with Microsoft or the projects acknowledged here.
+
+## Complaint Department
+
+![The Operation Honey Bee complaint department in action](docs/images/complaint-department.png)
