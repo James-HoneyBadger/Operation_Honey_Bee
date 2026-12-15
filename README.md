@@ -14,13 +14,19 @@ This is a non-commercial hobby project by a retired software developer. The idea
 > — James Temple, Chief Heretic<br>
 > Honey Badger Universe LLC 🦡
 
-## Current progress
+## Current progress (December 14, 2026)
 
-The first milestone was running unmodified 32-bit CPython 3.7.9 on Windows 2000 SP4 with BlackWingCat's extended kernel v3.0e. Six functional tests passed, including SQLite, threading and subprocesses.
+| Milestone | Recorded results |
+| --- | --- |
+| SP5 compatibility baseline | BlackWingCat extended kernel v3.0e installed; clean second boot; native compatibility probes 9/9 before and after the kernel update; CPython 3.7.9 functional tests 6/6 on two runs; offline checkpoint recovery verified. |
+| Native development tools | MSYS Bash 3.1.23, GCC 4.6.3 (prerelease), GNU Make and nano 2.5.3 demonstrated on Windows 2000 SP4. A native 32-bit Win32 executable was compiled and run from Bash. Seven additional GNU utilities passed earlier smoke tests. |
+| SP6 native runtime | Developer preview; 193/193 recorded regression suite executions across UP/SMP testing, with 800 measured resource-exercise rounds and four simulated recovery groups. |
+| SP7 language and web research | Trusted JavaScript prototype, Lua smoke tests and preliminary HTML5 reference testing in a separate browser. An integrated browser engine is not yet demonstrated. |
+| SP8-SP10 | Early communications, storage, cryptographic and kernel research; later platform integration remains planned. |
 
-![Python qualification](docs/screenshots/python-ucrt-result.png)
+**Current priority: finish SP5 qualification.** Full installed-file inventory, pristine SP4 reconstruction (including the unresolved historical reference checksum), independent repeat installations, interrupted-install rollback, boot-series and endurance testing remain open. The GNU tools were installed separately and are not yet part of a qualified SP5 installation.
 
-All public compatibility work is now coordinated here. The [campaign status](docs/STATUS.md) records SP5–SP10 progress, limitations and next qualification gates. The [SP5 qualification record](docs/sp5/QUALIFICATION.md) contains the independent baseline tests and installation evidence.
+[SP5 qualification and screenshots](docs/sp5/QUALIFICATION.md) | [Python test evidence](docs/screenshots/python-ucrt-result.png) | [Campaign status](docs/STATUS.md) | [Milestone roadmap](docs/ROADMAP.md)
 
 The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The newer Phoenix/OS runtime and engineering experiments remain in a separate private source repository pending release review.
 

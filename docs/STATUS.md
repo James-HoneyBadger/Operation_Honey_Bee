@@ -1,6 +1,6 @@
 # Operation Honey Bee — campaign status
 
-Updated 2026-12-13. This is the canonical public milestone index.
+Updated 2026-12-14. This is the canonical public milestone index.
 Operation Honey Bee coordinates Phoenix/OS, not a Microsoft service pack.
 Current operational priority: finish SP5. Later workstreams are retained,
 not abandoned. Qualified media must remain immutable.
@@ -38,6 +38,17 @@ not prove the original guest is unchanged. The earlier six Python tests have now
 in the new qualification guest. Post-reboot repetition passed all six tests; the second boot had no ngen.exe dialog.
 The first boot after extended kernel installation showed a missing
 .NET ngen.exe dialog, documented rather than concealed.
+
+## Native development tools — December 14
+
+MSYS Bash 3.1.23 and GCC 4.6.3 (prerelease) compiled and ran a native
+32-bit Win32 program on the Dell KVM guest running Windows 2000 SP4.
+GNU Make was tested separately; GNU nano 2.5.3 was demonstrated in an
+extended-kernel guest. These are separate tool installations, not a
+qualified bundled SP5 or SP7 toolset.
+
+Evidence: [Bash and GCC](screenshots/HoneyBee-Bash-GCC-Windows2000-SP4.png),
+[nano](screenshots/HoneyBee-Nano-Windows2000-SP4.png).
 
 ## SP6 — engineering qualification summary
 
