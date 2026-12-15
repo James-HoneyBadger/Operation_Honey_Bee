@@ -85,6 +85,10 @@ The Cygwin script tested `cat`, `ls`, `grep`, `sed`, `sort`, `diff` and
 error during installation remains unexplained. The historical package
 index lacked a verified signature. [Test details and limitations](tools/hive/README.md#dell-kvm-results-december-14-2026).
 
+Git 1.7.9 now runs on the Windows 2000 guest. I committed a file, cloned the repository and restored it from a Git bundle. [Test and build notes](tools/hive/plus/)
+
+![Git on Windows 2000](docs/screenshots/HoneyBee-Git-Windows2000.png)
+
 ### DOS and Unix commands, side by side
 
 **Why? HB said so.**
