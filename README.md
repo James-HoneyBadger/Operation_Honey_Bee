@@ -8,7 +8,8 @@ Operation Honey Bee coordinates the Phoenix engineering effort, an attempt to de
 
 This is a non-commercial hobby project by a retired software developer. The idea is to extend Windows 2000 rather than replace it. Phoenix builds on the work of BlackWingCat and the Windows 2000 community, adding original compatibility libraries, system utilities, development tools and, eventually, a Honey Badger desktop environment.
 
-> **Because it works.**
+> **Because it works.**<br>
+> <img src="docs/complaints-comic-sans.png" width="348" alt="Complaints will be mapped to /dev/null.">
 >
 > — James Temple, Chief Heretic<br>
 > Honey Badger Universe LLC 🦡
