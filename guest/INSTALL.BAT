@@ -8,7 +8,7 @@ if "%1"=="ie6" goto ie6
 if "%1"=="kernel" goto kernel
 if "%1"=="python" goto python
 if "%1"=="test" goto test
-echo Phoenix 0.1.0 experimental installer
+echo Operation Honey Bee 0.1.0 experimental installer
 echo Run from an Administrator command prompt on English Windows 2000 SP4.
 echo One stage at a time. Read the guide and reboot/checkpoint between stages.
 echo INSTALL rollup ^| msi ^| bits ^| dns ^| ie6 ^| kernel ^| python ^| test

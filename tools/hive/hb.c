@@ -162,7 +162,7 @@ static LRESULT CALLBACK proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         TextOutA(dc, 17, 14, "Operation Honey Bee", 19);
         SelectObject(dc, normal);
         SetTextColor(dc, RGB(255, 255, 255));
-        TextOutA(dc, 345, 20, "PHOENIX   /   SYSOP   01", 24);
+        TextOutA(dc, 345, 20, "WINDOWS 2000 / SYSOP 01", 23);
         EndPaint(w, &ps);
         return 0;
     }

@@ -23,7 +23,7 @@ void WINAPI entry(void) {
     DWORD i,n=0,rc;
     BOOL ok;
     out=GetStdHandle(STD_OUTPUT_HANDLE);
-    say("PHOENIX monotonic clock 0.1\r\n");
+    say("Operation Honey Bee monotonic clock 0.1\r\n");
     check(!PhoenixClockRead(NULL,&r) && GetLastError()==ERROR_INVALID_PARAMETER,"null parameter");
     check(!PhoenixClockRead(&r,&r) && GetLastError()==ERROR_INVALID_PARAMETER,"aliased outputs");
     ok=PhoenixClockRead(&a,&r) && r>0 && a>=0;

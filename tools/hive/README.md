@@ -1,7 +1,7 @@
 # Honey Bee desktop tools
 
 These are standalone 32-bit programs for the Windows 2000 lab. The source
-lives here so you can build the utilities without the private Phoenix tree.
+lives here so you can build the utilities without the private development tree.
 The test machine ran Windows 2000 Professional SP4 with the extended kernel.
 
 ## Build and try them

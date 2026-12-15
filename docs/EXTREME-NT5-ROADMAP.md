@@ -1,4 +1,4 @@
-# Phoenix: Extreme NT 5.0 research roadmap
+# Operation Honey Bee: Extreme NT 5.0 research roadmap
 
 Mission: extend the real 32-bit x86 Windows 2000 environment as far as practical, preserving its desktop and identity. Do not convert it to a 64-bit Windows kernel or replace it with Wine or another OS. A modern host can build tools and provide explicitly labeled services. Native compatibility results and host-assisted results are distinct.
 
@@ -16,12 +16,12 @@ Mission: extend the real 32-bit x86 Windows 2000 environment as far as practical
 | 0.2 native compatibility SDK | PHXSYNC, monotonic clock, condition variables, file/Unicode API adapters; API availability/behavior scanner and import diagnostics | ABI contracts, native tests, SMP/timeout/handle-stress tests; no placeholder returns |
 | 0.3 runtime ladder | CPython 3.8-3.12+ as stretch targets, Tcl/Tk, SQLite, modern C/C++ toolchain and Rust cross-target feasibility | Test exact builds, package imports, GUI, persistence, subprocesses; document blocked APIs |
 | 0.4 application compatibility | VLC, LibreOffice, Money Sunset; progressively newer applications based on measured loader/runtime barriers | Launch plus document/media/workflow round trips and reboot repeats |
-| 0.5 native shell tools | Phoenix Control Center, offline package manager with verified manifests, uninstall/recovery, process inspector, search/checksums, terminal and file manager | Real Win32 desktop GUI, failure rollback, no external runtime required for core tools |
+| 0.5 native shell tools | Operation Honey Bee Control Center, offline package manager with verified manifests, uninstall/recovery, process inspector, search/checksums, terminal and file manager | Real Win32 desktop GUI, failure rollback, no external runtime required for core tools |
 | 0.6 HB integration | Restricted serial/virtual serial bridge to HB Link and host-side builds, Git and file exchange; Time Warp and HB BASIC | Allowlisted protocol, explicit user control, no general remote shell by default, no network in guest |
 | 0.7 driver lab | VirtIO storage/network only in isolated lab, display acceleration, USB/storage, ACPI, multicore, PAE memory limits | Versioned drivers, source/license review, verifier/recovery tests, data integrity and benchmark results; no unsupported security claims |
 | 0.8 workstation | Native IDE, database, media, document tools, classic desktop extensions | Practical workflow suite, installer, recovery and extended uptime |
 | 0.9 qualification | Physical hardware vs VM, different x86 CPU instruction sets, memory and SMP, filesystem durability | Repeated independently reproducible tests and documented limitations |
-| 1.0 | Integrated Phoenix environment | Stable installer, dependency inventory, verified rollback, qualification report and explicit unsupported security status |
+| 1.0 | Integrated Operation Honey Bee environment | Stable installer, dependency inventory, verified rollback, qualification report and explicit unsupported security status |
 
 ## Immediate implementation backlog
 1. Finish independent installation qualification without changing the reference guest.

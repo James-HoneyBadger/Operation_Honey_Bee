@@ -1,4 +1,4 @@
-# CPython 3.7.9 x86 - Phoenix qualification
+# CPython 3.7.9 x86 - Operation Honey Bee qualification
 2026-12-12. Dell OptiPlex 755, KVM guest Lazarus-Stage1 (historical VM name), Windows 2000 SP4 with BWC extended kernel v3.0e. No network interface.
 Original python-3.7.9-embed-win32.zip matches locally recorded SHA256 010cef379e1096cebf667e8f2c92a72dc455c927c7f7b8ca8e029975d81946bf. Not independent signature verification.
 Baseline: original package copied to C:\PY379; loader reports missing api-ms-win-crt-runtime-l1-1-0.dll; version and script exit 128.

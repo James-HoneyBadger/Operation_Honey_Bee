@@ -1,7 +1,7 @@
 # Operation Honey Bee — campaign status
 
 Updated 2026-12-14. This is the canonical public milestone index.
-Operation Honey Bee coordinates Phoenix/OS, not a Microsoft service pack.
+Operation Honey Bee is an independent Windows 2000 hobby project. SP5 through SP10 are internal milestones.
 Current operational priority: finish SP5. Later workstreams are retained,
 not abandoned. Qualified media must remain immutable.
 
@@ -10,9 +10,9 @@ not abandoned. Qualified media must remain immutable.
 - This repository: public compatibility research, staged installation
   recipe, SP5 test source and evidence, original historical native
   prototypes, roadmap and milestone status.
-- Phoenix/OS: separate private engineering repository. SP6 runtime,
-  SDK, kernel experiments, security work, CI and SP7 prototypes remain
-  there pending licensing and release review. This public index is a
+- The private Operation Honey Bee development tree holds the SP6 runtime,
+  SDK, kernel experiments, security work, CI and SP7 prototypes
+  pending licensing and release review. This public index is a
   milestone summary, not a publication of that private source or media.
 - The existing 0.1.0-alpha.1 tag is an historical Python compatibility
   preview. No new service pack release is implied by consolidation.

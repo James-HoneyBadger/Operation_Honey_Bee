@@ -48,7 +48,7 @@ void WINAPI entry(void) {
     HANDLE a,b,c;
     BOOL registered, one, all;
     output=GetStdHandle(STD_OUTPUT_HANDLE);
-    say("PHOENIX native synchronization 0.1\r\n");
+    say("Operation Honey Bee native synchronization 0.1\r\n");
     value=1;
     check(PhoenixWaitAddress32(&value,0,0),"changed predicate");
     value=0;

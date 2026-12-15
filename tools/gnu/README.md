@@ -1,6 +1,6 @@
 # GNU tools for Windows 2000
 
-This experimental installer uses the existing Phoenix tools media and
+This experimental installer uses the existing lab tools media and
 Python 3.7.9 on the offline SP5 test image. It is a separate add-on.
 No GNU binaries are distributed here.
 

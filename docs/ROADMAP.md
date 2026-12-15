@@ -1,6 +1,6 @@
 # Operation Honey Bee — milestone roadmap
 
-Operation Honey Bee coordinates the experimental continuation of the 32-bit Windows NT 5.0 environment. Phoenix is the engineering effort; Honey Bee tracks prerequisites, qualification and dependencies between milestones. SP5–SP10 are project milestone names, not official Microsoft service packs or the community's Unofficial SP5.1.
+Operation Honey Bee extends 32-bit Windows 2000 while preserving compatibility with existing applications. This roadmap tracks the work and the tests required at each milestone. SP5–SP10 are project milestone names, not official Microsoft service packs or the community's Unofficial SP5.1.
 
 | Milestone | Scope | Current disposition |
 | --- | --- | --- |

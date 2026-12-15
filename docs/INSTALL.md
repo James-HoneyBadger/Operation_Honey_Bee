@@ -1,4 +1,4 @@
-# Install and qualify Phoenix 0.1.0
+# Install and qualify Operation Honey Bee 0.1.0
 
 Use a disposable VM, not a production machine. Tested host: Dell OptiPlex 755 with Debian/KVM, i440fx, IDE disk/CD, Cirrus VGA, one vCPU, 1 GiB RAM, 12 GiB virtual disk, no NIC. Use a licensed English Windows 2000 Professional SP4 installation and create a powered-off backup. Do not combine this recipe with UURollup, USP5 or an alternate extended kernel.
 

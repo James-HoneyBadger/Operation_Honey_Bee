@@ -1,4 +1,4 @@
-# Phoenix native synchronization prototype
+# Operation Honey Bee native synchronization prototype
 
 Original, app-local PE32 DLL targeting NT 5.0. It has no CRT dependency and imports only KERNEL32. It is not a replacement for KERNEL32 and does not pretend to implement the complete Windows 8 WaitOnAddress contract.
 
@@ -22,7 +22,7 @@ https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitfor
 
 No application has yet been ported to this custom ABI. Future adapters require semantic tests and explicit application integration.
 
-## Phoenix monotonic clock and API inventory
+## Monotonic clock and API inventory
 PHXCLOCK.DLL exposes PhoenixClockRead(ticks, frequency), returning process-local elapsed performance-counter ticks and ticks per second. Samples are serialized and clamped against backward movement. It is not a wall clock, GetTickCount64 or GetSystemTimePreciseAsFileTime replacement. Counter jumps forward and accuracy on old hardware, suspend/resume and SMP still need qualification. No fallback is claimed if QPC is unavailable. CLKTEST.EXE verifies six properties, including four concurrent threads with 10,000 reads each. Both SP4 + Rollup 1 and BWC 3.0e passed; both guests have one vCPU.
 
 ![Clock test on Rollup 1](../docs/screenshots/phoenix-clock-rollup.png)
