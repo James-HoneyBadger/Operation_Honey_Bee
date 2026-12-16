@@ -1,0 +1,16 @@
+HBPkg 0.1 offline package test
+Python 3.7.9 win32
+PASS 1 install, list, verify
+PASS 2 installed program runs: Hello from Windows 2000 HBPkg!
+PASS 3 duplicate install refused
+PASS 4 modified file preserved
+PASS 5 unexpected file preserved
+PASS 6 clean removal
+PASS 7 bad checksum, no staged debris
+PASS 8 traversal rejected
+PASS 9 case-insensitive collision rejected
+PASS 10 DOS device name rejected
+PASS 11 unlisted archive file rejected
+PASS 12 clean reinstall
+PASS 13 command-line pack/install/list/verify/remove
+RESULT 13/13 PASS

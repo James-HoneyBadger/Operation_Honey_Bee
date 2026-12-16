@@ -138,7 +138,7 @@ must report when it cannot apply the requested change.
 - Provide Bash alongside CMD, Make and a 32-bit GCC toolchain for native
   Win32 programs. Include Python, Perl, Lua and JavaScript as each runtime
   passes its compatibility tests.
-- Eventually, add a Honey Bee package manager.
+- Experimental [HBPkg 0.1](tools/hbpkg/) installs, inventories, verifies and removes small offline packages; tested separately on Windows 2000 with Python 3.7.9. It is not included in SP5.
 
 Before calling the tools built in, test a clean install and an upgrade.
 Eject the CD, reboot, check all three shells, save a file with the editor
