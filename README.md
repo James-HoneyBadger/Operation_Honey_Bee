@@ -8,6 +8,8 @@ Operation Honey Bee is my experiment in seeing how far I can take 32-bit Windows
 
 I started with Windows 2000 Professional SP4, community updates and BlackWingCat’s extended kernel. I’m adding my own compatibility libraries and desktop utilities, along with tools I like using on Unix. If a new feature breaks an old Windows application, that’s a bug to investigate.
 
+This is the operating system research project, not the application portfolio. [HB Windows 2000](https://github.com/HoneyBadgerUniverseLLC/HB_Windows_2000) is the companion project for developing and porting native Windows 2000 applications, including Time Warp 2000 and TesseraGrid Classic. Operation Honey Bee works on the environment those applications run in: compatibility, runtime extensions, system utilities and development tools. The application portfolio retains its Windows 2000 SP4 baseline; Honey Bee is a separate experimental environment.
+
 > **Because it works.**<br>
 > <img src="docs/complaints-comic-sans.png" width="348" alt="Complaints will be mapped to /dev/null.">
 >
