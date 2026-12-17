@@ -37,7 +37,9 @@ on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 | SP7 language and web research | Trusted JavaScript prototype, Lua smoke tests and preliminary HTML5 reference testing in a separate browser. An integrated browser engine is not yet demonstrated. |
 | SP8-SP10 | Early communications, storage, cryptographic and kernel research; later platform integration remains planned. |
 
-**Current priority: finish SP5 qualification.** Full installed-file inventory, pristine SP4 reconstruction (including the unresolved historical reference checksum), independent repeat installations, interrupted-install rollback, boot-series and endurance testing remain open. The GNU tools were installed separately and are not yet part of a qualified SP5 installation.
+**Current priority: finish SP5 preparation.** Reconstruct a practical clean installation baseline (the historical reference checksum remains unresolved), check selected file versions, boot/reboot and verify rollback as warranted. The GNU tools were installed separately and are not yet part of a qualified SP5 installation.
+
+**Hobby-project QA:** targeted smoke tests and representative application checks; optional endurance testing is capped at two hours. Prior passing results are reused rather than repeating extensive test campaigns.
 
 [SP5 qualification and screenshots](docs/sp5/QUALIFICATION.md) | [Python test evidence](docs/screenshots/python-ucrt-result.png) | [Campaign status](docs/STATUS.md) | [Milestone roadmap](docs/ROADMAP.md)
 
