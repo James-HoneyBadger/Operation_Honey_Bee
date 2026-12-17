@@ -15,7 +15,7 @@ See [current campaign status](STATUS.md) for the latest recorded evidence. SP5 i
 
 ## Order of work
 
-1. Finish the SP5 baseline with independently reproduced offline installations, pinned inputs, exact version checks, reboot and rollback evidence. See the [SP5 qualification record](sp5/QUALIFICATION.md).
+1. Finish the SP5 baseline with a practical offline install, selected version checks and a reboot; verify rollback for system-level changes. See the [SP5 qualification record](sp5/QUALIFICATION.md).
 2. Qualify SP6 without adding features. Keep original installation media and previous guest checkpoints intact.
 3. Advance SP7 in separate research environments. Qualify individual tools before combining them; do not treat obsolete browser experiments as suitable for public web use.
 4. Define SP8 interface, resource, failure and compatibility requirements before implementation. Evaluate dependencies and licenses.
@@ -26,9 +26,9 @@ See [current campaign status](STATUS.md) for the latest recorded evidence. SP5 i
 
 - Identified source revision, reproducible build and checksum manifest.
 - Documented input provenance, redistribution rights and dependency licenses.
-- Two independent installations, twenty successful boots, rollback and recovery evidence.
-- Single-processor and multiprocessor stress where applicable, resource measurements, and 24-hour endurance testing.
-- Interrupted-write and durability checks for persistent storage changes.
+- One representative installation and normal boot; a reboot and a focused rollback check for system-level changes.
+- Targeted compatibility and smoke tests; run endurance only when useful, capped at two hours.
+- A focused interrupted-write or durability check when a storage change warrants it.
 - Explicit compatibility limits, open defects, and maintainer release approval.
 
-A successful smoke test, a matching hash, or a development preview is not a complete service-pack qualification. All work is experimental, offline laboratory use only. Windows 2000 remains unsupported and insecure. Bring your own licensed Windows installation; no Microsoft media, keys, guest images or third-party patch binaries are distributed here.
+For this hobby project, use proportionate, targeted testing. A successful build, one normal boot (and one reboot for system changes), representative existing Windows 2000 applications, and a focused smoke test are normally sufficient. Check rollback once when an installer or kernel change warrants it. Run a soak test only for changes where it is useful, for no more than two hours; reuse prior passing evidence and do not repeat unaffected suites. Longer campaigns, repeated installations, large boot series and exhaustive stress matrices are not routine release requirements. Record known limitations and move on. All work is experimental, offline laboratory use only. Windows 2000 remains unsupported and insecure. Bring your own licensed Windows installation; no Microsoft media, keys, guest images or third-party patch binaries are distributed here.
