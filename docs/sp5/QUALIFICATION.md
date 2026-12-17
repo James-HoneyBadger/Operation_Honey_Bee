@@ -209,3 +209,9 @@ hash discrepancy and clean-media reconstruction remain open.
 
 Evidence: [recovered desktop](evidence/sp5-recovery-boot.png),
 [recovered native probes](evidence/sp5-recovery-result.png).
+
+## Supplemental MacBook Pro QA-010 test — 2026-12-17
+
+The recovered QA-010 guest ran offline on the Intel MacBook Pro. All 186 recorded five-minute samples passed both the native smoke suite (9/9) and Python suite (6/6), for 2,790 individual passing checks. Guest elapsed time reached 15 hours 25 minutes. The guest was shut down cleanly at the maintainer's request; the original 24-hour campaign was discontinued, not failed. The original CleanQA A/B baselines and install ISO were not located on the Pro; this recovered QA-010 overlay is separate supplemental evidence, not a continuation of the original B guest.
+
+Future optional endurance checks are capped at two hours; do not repeat this completed evidence solely to satisfy a duration target. See the [practical hobby-project QA policy](../ROADMAP.md).
