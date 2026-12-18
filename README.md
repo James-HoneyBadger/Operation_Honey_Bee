@@ -26,7 +26,7 @@ on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 
 [How it worked, with the C helper and Python relay](tools/hive/serial-clone/)
 
-## Current progress (December 14, 2026)
+## Current progress (December 17, 2026)
 
 | Milestone | Recorded results |
 | --- | --- |
@@ -39,7 +39,9 @@ on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 
 **Current priority: finish SP5 preparation.** Reconstruct a practical clean installation baseline (the historical reference checksum remains unresolved), check selected file versions, boot/reboot and verify rollback as warranted. The GNU tools were installed separately and are not yet part of a qualified SP5 installation.
 
-**Hobby-project QA:** targeted smoke tests and representative application checks; optional endurance testing is capped at two hours. Prior passing results are reused rather than repeating extensive test campaigns.
+**December 17 platform update:** The Intel MacBook Pro running MX Linux is now the x86_64 laboratory host for recovered Windows 2000 guests. The previous Dell/Debian KVM results and screenshots remain valid historical evidence, not claims about the current host. The offline recovered Phoenix QA-010 guest completed 186 passing five-minute samples, with native probes 9/9 and Python checks 6/6 per sample (2,790 checks in total), over approximately 15 hours 25 minutes of guest elapsed time. It was shut down cleanly by request; the original CleanQA A/B disks were not recovered, and this does not qualify a new SP5 release. See the [canonical status](docs/STATUS.md) and [SP5 qualification log](docs/sp5/QUALIFICATION.md).
+
+**Hobby-project QA:** targeted smoke tests and representative application checks; optional future endurance testing is capped at two hours. Prior passing results are reused rather than repeating extensive test campaigns.
 
 [SP5 qualification and screenshots](docs/sp5/QUALIFICATION.md) | [Python test evidence](docs/screenshots/python-ucrt-result.png) | [Campaign status](docs/STATUS.md) | [Milestone roadmap](docs/ROADMAP.md)
 
@@ -107,7 +109,7 @@ Git 1.7.9 now runs on the Windows 2000 guest. I committed a file, cloned the rep
 
 **Why? HB said so.**
 
-The goal is the everyday command set of a typical Linux distribution.
+The goal is a practical Unix-like command set alongside native Windows commands.
 Keep `dir`, `copy`, `del`, `type`, `findstr` and existing batch files working.
 Add the full GNU Coreutils suite wherever Windows 2000 supports the
 operation, plus the familiar tools around it. The examples below are a
