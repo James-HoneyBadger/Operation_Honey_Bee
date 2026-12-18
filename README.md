@@ -180,3 +180,7 @@ The [required inputs](inputs/README.md) identify the third-party packages used i
 ## Complaint Department
 
 ![The Operation Honey Bee complaint department in action](docs/images/complaint-department.png)
+
+## Licensing
+
+Original public lab scripts and tests are MIT; original research documentation is CC BY 4.0, subject to the scoped exclusions. See [NOTICE.md](NOTICE.md).

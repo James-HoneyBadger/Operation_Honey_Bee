@@ -16,7 +16,7 @@ not abandoned. Qualified media must remain immutable.
   milestone summary, not a publication of that private source or media.
 - The existing 0.1.0-alpha.1 tag is an historical Python compatibility
   preview. No new service pack release is implied by consolidation.
-- No project-wide reuse license has been selected. See THIRD-PARTY.md.
+- Original public lab software and research documentation have scoped licenses; see [NOTICE.md](../NOTICE.md) and THIRD-PARTY.md. Inherited material remains under review.
 
 ## Milestone register
 

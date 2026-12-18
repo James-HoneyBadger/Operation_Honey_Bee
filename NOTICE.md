@@ -1,0 +1,5 @@
+# Licensing scope
+
+Original public lab scripts and tests in `guest/`, `tests/`, and `tools/` are available under [MIT](LICENSE-MIT), excluding `tools/hbtrace.c`, inherited or copied prototypes, separately licensed files, third-party code and acquired binaries. Original explanatory text in `README.md`, `RELEASE_NOTES.md`, `docs/` and `inputs/README.md` is available under [CC BY 4.0](LICENSE-CC-BY-4.0). Screenshots, logos, marks, external links and quoted third-party content are excluded. `extensions/` and the historical `tools/hbtrace.c` are excluded from this new grant pending provenance review. Private research remains private; Microsoft Windows, VC++ runtime files, community patch payloads and generated images are not licensed or distributed by this source grant.
+
+Existing grants, file-specific notices and third-party terms are retained. No project name, logo, third-party material, proprietary software, or external dependency is relicensed by this notice. This source grant is not a binary-distribution qualification.

@@ -4,4 +4,4 @@ Operation Honey Bee contains original lab scripts, test source, documentation an
 
 The builder extracts the exact VC++ 2015 package and supplies the matched UCRT/API-set files app-locally; no runtime installer execution on NT 5.0 and no system DLL replacement by the Python stage. The kernel stage is a separate third-party system modification.
 
-No project-wide reuse license has been selected yet; third-party terms remain separate.
+Original public lab scripts, tests, and documentation use a scoped MIT / CC BY 4.0 grant; see [NOTICE.md](../NOTICE.md). Inherited extensions, copied prototypes and any third-party material remain excluded pending provenance review.
