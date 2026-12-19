@@ -29,7 +29,7 @@ Do not distribute proprietary installation media, keys, or third-party binaries.
 - Python 3.7.9 previously passed six smoke tests on Lazarus; a complete
   independent installation and post-reboot test remain outstanding.
 
-## Required gates
+## Required gates (historical December 12 checklist)
 
 1. Establish a fresh licensed SP4 installation with no NIC, record a
    clean shutdown hash and retain the base image unmodified.
@@ -215,3 +215,35 @@ Evidence: [recovered desktop](evidence/sp5-recovery-boot.png),
 The recovered QA-010 guest ran offline on the Intel MacBook Pro. All 186 recorded five-minute samples passed both the native smoke suite (9/9) and Python suite (6/6), for 2,790 individual passing checks. Guest elapsed time reached 15 hours 25 minutes. The guest was shut down cleanly at the maintainer's request; the original 24-hour campaign was discontinued, not failed. The original CleanQA A/B baselines and install ISO were not located on the Pro; this recovered QA-010 overlay is separate supplemental evidence, not a continuation of the original B guest.
 
 Future optional endurance checks are capped at two hours; do not repeat this completed evidence solely to satisfy a duration target. See the [practical hobby-project QA policy](../ROADMAP.md).
+
+
+## Clean-install reconstruction, 2026-12-19
+
+A separate archived pristine SP4 disk matched its own recorded SHA-256 and passed read-only qcow2 structural inspection. The historical disputed reference image and missing original CleanQA A/B images were not recovered or silently requalified.
+
+Tested source revision: `7e0a42ae9e5629245d68a76f51eaf1cc9c6903cc`. All eight archived packages matched the existing pinned hashes. Preflight and synthetic tests passed (20/20 on macOS, 20/20 on Debian). The local installation ISO was rebuilt and its 328 filesystem nodes were read by xorriso. The ISO SHA-256 was `fdfb34cdd8ab1816c7b8d4e95505c928968b091065b513c4065361e35f8062ed`. This records this specific build, not guaranteed byte-identical ISO generation.
+
+Each stage used the guest wrapper in an offline KVM guest. Separate read-only checkpoint copies were saved after powered-off structural checks.
+
+| Stage | Observed result |
+| --- | --- |
+| Rollup KB891861 v2 | Wizard success; reboot; registered in Add/Remove Programs |
+| MSI KB893803 v2 | Wizard success; reboot; msiexec 3.01.4000.1823 |
+| BITS KB842773 | Wizard success; reboot; local service start successful |
+| DNS KB951748 v2 | Wizard success; reboot; registered |
+| IE6 SP1 | Offline initialization complete; native 9/9 |
+| Extended kernel v3.0e | Vendor .IE6 path defect reproduced; documented correction; registration; first and subsequent boots; native 9/9 |
+| Python 3.7.9 | Embedded CPython plus app-local UCRT; six checks passed; shutdown/reboot; repeat 6/6 exit 0 and native 9/9 |
+
+The focused recovery rehearsal booted a separate writable overlay from the sealed pre-kernel checkpoint. All nine native probes passed and returned the original selected component versions. Both guests shut down normally. The recovery overlay passed qcow2 check. The original pristine disk, installation ISO, and seven sealed stage checkpoints matched all nine checksum records after recovery.
+
+| Selected DLL | Before kernel / recovery | After kernel / final |
+| --- | --- | --- |
+| msi.dll | 3.1.4000.2435 | 3.1.4001.5843 |
+| qmgr.dll | 6.6.2600.1596 | 6.6.2600.1596 |
+| dnsapi.dll | 5.0.2195.7280 | 5.0.2195.7284 |
+| browseui.dll | 6.0.2800.1106 | 6.0.2800.2033 |
+
+Totals: 36/36 native probe executions (four nine-test runs, including recovery), 12/12 Python checks (two six-test runs). No network transfer was tested. The unidentified virtual-device wizard recurred and was dismissed; removing the optional virtual balloon device did not eliminate the prompt. No ngen.exe error was observed this time. The legacy Internet Connection Wizard was closed without configuring a connection. Checkpoint recovery is not a vendor uninstall or power-failure test; broad application and bare-metal compatibility remain unqualified.
+
+The current proportionate QA policy in [ROADMAP](../ROADMAP.md) applies. No additional endurance campaign is required solely for duration. The maintainer approved source-only SP5 release on December 19; independently verify input authenticity and retain third-party terms. Proprietary media and raw guest evidence remain local.

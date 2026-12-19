@@ -26,20 +26,22 @@ on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 
 [How it worked, with the C helper and Python relay](tools/hive/serial-clone/)
 
-## Current progress (December 17, 2026)
+## Current progress (December 19, 2026)
 
 | Milestone | Recorded results |
 | --- | --- |
-| SP5 compatibility baseline | BlackWingCat extended kernel v3.0e installed; clean second boot; native compatibility probes 9/9 before and after the kernel update; CPython 3.7.9 functional tests 6/6 on two runs; offline checkpoint recovery verified. |
+| SP5 compatibility baseline | Complete staged reinstall from a checksum-verified pristine SP4 baseline; extended kernel v3.0e registered; native probes 9/9 on four runs (including recovery); Python 3.7.9 tests 6/6 twice; final checkpoints verified. Source recipe approved for release. |
 | Native development tools | MSYS Bash 3.1.23, GCC 4.6.3 (prerelease), GNU Make and nano 2.5.3 demonstrated on Windows 2000 SP4. A native 32-bit Win32 executable was compiled and run from Bash. Seven additional GNU utilities passed earlier smoke tests. |
 | Desktop utilities | [Honey Bee Files, the shell launcher and HB/3090](tools/hive/) ran on the extended-kernel guest. These are optional add-ons. |
 | SP6 native runtime | Developer preview; 193/193 recorded regression suite executions across UP/SMP testing, with 800 measured resource-exercise rounds and four simulated recovery groups. |
 | SP7 language and web research | Trusted JavaScript prototype, Lua smoke tests and preliminary HTML5 reference testing in a separate browser. An integrated browser engine is not yet demonstrated. |
 | SP8-SP10 | Early communications, storage, cryptographic and kernel research; later platform integration remains planned. |
 
-**Current priority: finish SP5 preparation.** Reconstruct a practical clean installation baseline (the historical reference checksum remains unresolved), check selected file versions, boot/reboot and verify rollback as warranted. The GNU tools were installed separately and are not yet part of a qualified SP5 installation.
+**Current milestone: SP5 source release.** The December 19 clean-install rehearsal, reboot, selected version checks and focused checkpoint recovery passed. The historical reference checksum discrepancy remains unresolved for a distinct older disk. The GNU tools are not included in this SP5 recipe.
 
-**December 17 platform update:** The Intel MacBook Pro running MX Linux is now the x86_64 laboratory host for recovered Windows 2000 guests. The previous Dell/Debian KVM results and screenshots remain valid historical evidence, not claims about the current host. The offline recovered Phoenix QA-010 guest completed 186 passing five-minute samples, with native probes 9/9 and Python checks 6/6 per sample (2,790 checks in total), over approximately 15 hours 25 minutes of guest elapsed time. It was shut down cleanly by request; the original CleanQA A/B disks were not recovered, and this does not qualify a new SP5 release. See the [canonical status](docs/STATUS.md) and [SP5 qualification log](docs/sp5/QUALIFICATION.md).
+**December 17 platform update:** An Intel MacBook Pro running MX Linux became an x86_64 laboratory host for recovered Windows 2000 guests. The previous Dell/Debian KVM results and screenshots remain valid historical evidence, not claims about the current host. The offline recovered Phoenix QA-010 guest completed 186 passing five-minute samples, with native probes 9/9 and Python checks 6/6 per sample (2,790 checks in total), over approximately 15 hours 25 minutes of guest elapsed time. It was shut down cleanly by request; the original CleanQA A/B disks were not recovered, and this does not qualify a new SP5 release. See the [canonical status](docs/STATUS.md) and [SP5 qualification log](docs/sp5/QUALIFICATION.md).
+
+**December 19 reconstruction:** All eight archived inputs matched the original manifest; the local ISO was rebuilt and all 20 host tests passed on both macOS and Linux. An isolated Debian/KVM guest recreated all seven stages, including the documented vendor IE6 QFE extraction-path correction. The finished guest and recovery overlay shut down cleanly. All nine final disk/media checksum records matched. An unknown virtual hardware prompt remains a non-blocking lab limitation; the source release does not include bundled GNU tools. See the [reconstruction record](docs/sp5/QUALIFICATION.md#clean-install-reconstruction-2026-12-19).
 
 **Hobby-project QA:** targeted smoke tests and representative application checks; optional future endurance testing is capped at two hours. Prior passing results are reused rather than repeating extensive test campaigns.
 

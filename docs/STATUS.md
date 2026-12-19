@@ -1,8 +1,8 @@
 # Operation Honey Bee — campaign status
 
-Updated 2026-12-17. This is the canonical public milestone index.
+Updated 2026-12-19. This is the canonical public milestone index.
 Operation Honey Bee is an independent Windows 2000 hobby project. SP5 through SP10 are internal milestones.
-Current operational priority: finish SP5. Later workstreams are retained,
+Current operational priority: SP6 development on an isolated branch after the SP5 source release. Later workstreams are retained,
 not abandoned. Qualified media must remain immutable.
 
 ## Repository boundaries
@@ -22,7 +22,7 @@ not abandoned. Qualified media must remain immutable.
 
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
-| SP5 | Nine prerequisite smoke tests; corrected IE6 QFE path; v3.0e registered; second clean boot; independent Python 6/6 twice | Selected versions and checkpoint recovery verified; Practical clean-install reconstruction and focused rollback checks remain open |
+| SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Maintainer-approved source release; broader application compatibility and hardware prompts remain documented limitations |
 | SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 2 GiB UP guest; simulated recovery; hosted build CI | Targeted install, reboot and rollback checks as warranted; security/licensing |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
 | SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
@@ -38,6 +38,10 @@ not prove the original guest is unchanged. The earlier six Python tests have now
 in the new qualification guest. Post-reboot repetition passed all six tests; the second boot had no ngen.exe dialog.
 The first boot after extended kernel installation showed a missing
 .NET ngen.exe dialog, documented rather than concealed.
+
+## SP5 — independent reconstruction, December 19
+
+The offline Debian/KVM lab completed the full staged installation from a separate archived pristine SP4 disk whose recorded SHA-256 matched. All eight inputs matched the original manifest; host tests passed 20/20 on macOS and Linux. Native probes passed 36/36 across four runs (pre-kernel, post-kernel, final and recovery); Python passed 12/12 across installation and reboot. Both guests shut down cleanly; all nine final checksum records matched. See [the reconstruction record](sp5/QUALIFICATION.md#clean-install-reconstruction-2026-12-19). This is not an all-applications or bare-metal qualification, and the maintainer approved source-only release. The older disputed reference remains distinct and unchanged.
 
 ## Native development tools — December 14
 

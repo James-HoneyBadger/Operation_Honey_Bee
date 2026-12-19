@@ -4,18 +4,18 @@ Operation Honey Bee extends 32-bit Windows 2000 while preserving compatibility w
 
 | Milestone | Scope | Current disposition |
 | --- | --- | --- |
-| SP5 | Reproducible compatibility baseline using separately obtained updates | Prerequisite tests and extended kernel first boot recorded; full qualification open |
+| SP5 | Reproducible compatibility baseline using separately obtained updates | Complete staged guest rehearsal and checkpoint recovery passed; source release approved |
 | SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | R6 developer preview; qualification and automated build checks |
 | SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes |
 | SP8 | Communications, storage and cryptographic infrastructure | Planned; establish interfaces and feasibility first |
 | SP9 | Deeper kernel, scheduling, memory and isolation research | Feasibility-gated; no commitment to modifying proprietary internals |
 | SP10 | Integration of the qualified native platform and application environment | Long-term objective; depends on earlier gates |
 
-See [current campaign status](STATUS.md) for the latest recorded evidence. SP5 is the immediate focus; later workstreams are preserved.
+See [current campaign status](STATUS.md) for the latest recorded evidence. Continue SP6 separately without changing the tested SP5 baseline.
 
 ## Order of work
 
-1. Finish the SP5 baseline with a practical offline install, selected version checks and a reboot; verify rollback for system-level changes. See the [SP5 qualification record](sp5/QUALIFICATION.md).
+1. Preserve the tested SP5 offline baseline, selected versions, reboot and rollback evidence. The maintainer approved source-only release on December 19. See the [SP5 qualification record](sp5/QUALIFICATION.md).
 2. Qualify SP6 without adding features. Keep original installation media and previous guest checkpoints intact.
 3. Advance SP7 in separate research environments. Qualify individual tools before combining them; do not treat obsolete browser experiments as suitable for public web use.
 4. Define SP8 interface, resource, failure and compatibility requirements before implementation. Evaluate dependencies and licenses.
