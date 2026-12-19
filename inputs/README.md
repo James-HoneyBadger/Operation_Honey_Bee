@@ -13,3 +13,19 @@ Rename the exact downloaded files to the names in SHA256SUMS. The hashes are fro
 Download availability and independent signatures have not all been confirmed. The builder fails closed if any file differs. Do not distribute the locally generated disc.
 
 Optional: run `python3 tools/fetch_inputs.py` on the modern host to try three known HTTPS downloads. It refuses mismatched files; remaining packages require manual acquisition. Download availability is not guaranteed.
+
+## Offline preflight
+
+Before building the disc, run from the repository root:
+
+```sh
+python3 tools/sp5_preflight.py --inputs /path/to/local-inputs
+```
+
+The checker reports every expected file as matched, missing, mismatched or
+unreadable/unsafe, and reports whether the host has the required 7z and
+xorriso executables. It reads but does not modify inputs, build media, fetch
+files or boot guests. A nonzero exit means preparation is incomplete.
+Matching hashes do not establish authenticity; retain the original manifest
+and obtain exact inputs independently. Run the synthetic checks with
+`python3 tests/sp5/test_preflight.py -v`.
