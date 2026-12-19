@@ -55,11 +55,15 @@ def get_payload(redist, target):
                     return
         start += 4
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--inputs",type=Path,default=ROOT/"inputs")
     p.add_argument("--output",type=Path,default=ROOT/"build"/"phoenix.iso")
-    a = p.parse_args()
+    p.add_argument("--check-only", action="store_true", help="Inspect offline inputs without building media")
+    a = p.parse_args(argv)
+    if a.check_only:
+        from sp5_preflight import main as preflight_main
+        return preflight_main(["--inputs", str(a.inputs)])
     src = a.inputs.resolve()
     out = a.output.resolve()
     if out.exists():
@@ -92,4 +96,4 @@ def main():
         run("xorriso","-as","mkisofs","-J","-R","-V","PHOENIX_010","-o",out,disc)
     print("Local media:",out,"SHA256:",sha(out))
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())
