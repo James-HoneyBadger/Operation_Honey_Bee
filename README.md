@@ -1,14 +1,16 @@
-# Operation Honey Bee
+# Project Brassyn
+
+*Formerly Operation Honey Bee.*
 
 ![Bash compiles hello.c with GCC and runs honey.exe beside the Windows 2000 SP4 About dialog](docs/screenshots/HoneyBee-Bash-GCC-Windows2000-SP4.png)
 
 **GNU Bash 3.1.23 and GCC 4.6.3 (prerelease) on Windows 2000 Professional SP4.** I compiled a 32-bit Win32 program from Bash and ran it on the Dell’s KVM guest. The program queried Windows for its version. You can see the same build number in the About dialog.
 
-Operation Honey Bee is my experiment in seeing how far I can take 32-bit Windows 2000 while keeping its existing applications working. I’m a retired application developer, and I do this for fun.
+Project Brassyn is my experiment in seeing how far I can take 32-bit Windows 2000 while keeping its existing applications working. I’m a retired application developer, and I do this for fun.
 
 I started with Windows 2000 Professional SP4, community updates and BlackWingCat’s extended kernel. I’m adding my own compatibility libraries and desktop utilities, along with tools I like using on Unix. If a new feature breaks an old Windows application, that’s a bug to investigate.
 
-This is the operating system research project, not the application portfolio. [HB Windows 2000](https://github.com/HoneyBadgerUniverseLLC/HB_Windows_2000) is the companion project for developing and porting native Windows 2000 applications, including Time Warp 2000 and TesseraGrid Classic. Operation Honey Bee works on the environment those applications run in: compatibility, runtime extensions, system utilities and development tools. The application portfolio retains its Windows 2000 SP4 baseline; Honey Bee is a separate experimental environment.
+This is the operating system research project, not the application portfolio. [HB Windows 2000](https://github.com/HoneyBadgerUniverseLLC/HB_Windows_2000) is the companion project for developing and porting native Windows 2000 applications, including Time Warp 2000 and TesseraGrid Classic. Project Brassyn works on the environment those applications run in: compatibility, runtime extensions, system utilities and development tools. The application portfolio retains its Windows 2000 SP4 baseline; Project Brassyn is a separate experimental environment.
 
 > **Because it works.**<br>
 > <img src="docs/complaints-comic-sans.png" width="348" alt="Complaints will be mapped to /dev/null.">
@@ -47,7 +49,7 @@ on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 
 [SP5 qualification and screenshots](docs/sp5/QUALIFICATION.md) | [Python test evidence](docs/screenshots/python-ucrt-result.png) | [Campaign status](docs/STATUS.md) | [Milestone roadmap](docs/ROADMAP.md)
 
-The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The newer runtime and other Operation Honey Bee experiments remain in a separate private source repository pending release review.
+The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The newer runtime and other Project Brassyn experiments remain in a separate private source repository pending release review.
 
 The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and Mellivora applications side by side, with a shared Burrows desktop. Physical PC installation is a goal; current qualification is in virtual machines.
 
@@ -146,7 +148,7 @@ must report when it cannot apply the requested change.
 - Provide Bash alongside CMD, Make and a 32-bit GCC toolchain for native
   Win32 programs. Include Python, Perl, Lua and JavaScript as each runtime
   passes its compatibility tests.
-- Eventually, add a Honey Bee package manager.
+- Eventually, add a Project Brassyn package manager.
 
 Before calling the tools built in, test a clean install and an upgrade.
 Eject the CD, reboot, check all three shells, save a file with the editor
@@ -163,7 +165,7 @@ the tools preserves the user's existing PATH entries.
 
 ## A word of caution
 
-Operation Honey Bee is experimental, unfinished and intended for hobbyists. Compatibility is not guaranteed, and updates may cause instability or data loss. Use an offline VM or expendable test machine, keep backups, and do not use it for production systems or sensitive data. Windows 2000 remains unsupported and insecure by modern standards.
+Project Brassyn is experimental, unfinished and intended for hobbyists. Compatibility is not guaranteed, and updates may cause instability or data loss. Use an offline VM or expendable test machine, keep backups, and do not use it for production systems or sensitive data. Windows 2000 remains unsupported and insecure by modern standards.
 
 Bring your own licensed copy of Windows 2000. No Windows installation media, keys, Microsoft binaries, third-party patch binaries or prebuilt guest disks are distributed. Third-party materials remain subject to their own terms.
 
@@ -171,13 +173,13 @@ Bring your own licensed copy of Windows 2000. No Windows installation media, key
 
 ## Acknowledgments
 
-Operation Honey Bee depends on the years of work put into unofficial updates, extended kernels, service packs and preservation by the Windows 2000 community.
+Project Brassyn depends on the years of work put into unofficial updates, extended kernels, service packs and preservation by the Windows 2000 community.
 
 Special thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/) for the extended kernel, [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/) for Windows 2000 update and preservation work, and everyone behind the unofficial service packs, update rollups and compatibility projects that have kept NT 5.0 useful long after official support ended. Thanks also to the CPython project and the maintainers of historical software archives.
 
 Thanks to the [Cygwin developers](https://www.cygwin.com/) for bringing a POSIX environment to Windows and to the MSYS maintainers for adapting that work for use with native Windows tools. The [GNU](https://www.gnu.org/) and [MinGW-w64](https://www.mingw-w64.org/) teams made the Bash and GCC demonstration possible.
 
-The [required inputs](inputs/README.md) identify the third-party packages used in the current experiments. Operation Honey Bee is independent of Microsoft and the projects acknowledged here.
+The [required inputs](inputs/README.md) identify the third-party packages used in the current experiments. Project Brassyn is independent of Microsoft and the projects acknowledged here.
 
 ## Complaint Department
 
