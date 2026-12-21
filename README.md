@@ -1,6 +1,14 @@
 # Project Brassyn
 
-*Formerly Operation Honey Bee.*
+**Forged in the millennium.**
+
+*An independent Y2K-inspired Windows 2000 modernization experiment, formerly Operation Honey Bee.*
+
+What if the 32-bit Windows 2000 Professional platform had continued evolving long after 2000? Project Brassyn explores that alternative history through original compatibility libraries, native tools and carefully qualified extensions. Its identity takes inspiration from millennial computing and steampunk craftsmanship: solid machinery, familiar interfaces and practical engineering.
+
+[Roadmap](docs/ROADMAP.md) · [Current status](docs/STATUS.md) · [Installation](docs/INSTALL.md) · [Source releases](https://github.com/James-HoneyBadger/Project_Brassyn/releases)
+
+The rename is a continuation of the same project, not a fresh start. Historical source, release tags, screenshots, utility names and qualification records retain their original identifiers where needed for reproducibility.
 
 ![Bash compiles hello.c with GCC and runs honey.exe beside the Windows 2000 SP4 About dialog](docs/screenshots/HoneyBee-Bash-GCC-Windows2000-SP4.png)
 
@@ -27,6 +35,20 @@ on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 ![Git cloning Time Warp 2000 through COM1 on Windows 2000](docs/screenshots/Time_Warp_2000-live.png)
 
 [How it worked, with the C helper and Python relay](tools/hive/serial-clone/)
+
+## Road to SP10
+
+The SP labels below are Brassyn research milestones, not official Microsoft service packs. SP5 is the existing source-release baseline; subsequent milestones remain subject to their respective tests and release gates.
+
+| Milestone | Engineering objective |
+| --- | --- |
+| SP6 | Original Phoenix runtime, diagnostics, servicing and SDK infrastructure |
+| SP7 | Hardware and driver research, language tools and web/runtime experiments |
+| SP8 | Communications, storage and cryptographic infrastructure |
+| SP9 | Feasibility-gated kernel, scheduling, memory and isolation research |
+| SP10 | Integration of independently qualified native components and the application environment |
+
+The [full milestone roadmap](docs/ROADMAP.md) defines the scope, ordering and validation requirements. A working prototype or successful host compilation is not equivalent to qualification on an actual Windows 2000 guest.
 
 ## Current progress (December 19, 2026)
 
