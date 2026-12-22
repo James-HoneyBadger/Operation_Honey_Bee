@@ -22,7 +22,7 @@ SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brass
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
 | SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Released as v0.1.0; broader application compatibility and hardware prompts remain documented limitations |
-| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 2 GiB UP guest; simulated recovery; hosted build CI | Targeted install, reboot and rollback checks as warranted; security/licensing |
+| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds and 12/12 I/O contract checks; focused offline install/reboot/recovery | Hosted exact-candidate CI; inherited dependency provenance and source distribution review; representative application checks as warranted |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
 | SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
 | SP9 | Inherited process-local dispatch, arena memory, kernel telemetry and restricted process experiments | Kernel-level feasibility, memory and scheduling changes, isolation and measured scaling |
@@ -79,14 +79,18 @@ Original R6 remains a developer preview, not a released service pack.
 The engineering QA changes were merged and main build checks passed
 on 2026-12-13. Source and raw engineering evidence remain private.
 
+### December 19 focused R6 qualification (evidence reviewed December 22)
+
+The later focused qualification recorded a strict-warning NT 5.0 PE32 cross-build, 500 measured same-process resource lifecycle rounds (plus 20 warmups), stable observed handle counts, and 12/12 I/O contract checks including exact readback. A separate complete R6 media build passed its 23-entry manifest and 28-binary checks, including rejection of a deliberately corrupted fixture. An offline Windows 2000 SP5 uniprocessor guest passed installation, installed-runtime regression, deactivation/restoration, reboot integrity and three service and kernel lifecycle cycles. The guest shut down cleanly; the overlay structural check and original sealed baseline checksum matched. These are targeted results, not full system-update rollback, physical hardware or broad application qualification.
+
 ### Next qualification steps
 
-- Establish the exact R6 candidate and its existing build, manifest and guest-test evidence before changing it.
-- Close outstanding servicing, SDK, provenance and licensing issues on an isolated branch; keep SP5 unchanged.
-- Run focused offline Windows 2000 installation, reboot, representative application and recovery checks where candidate changes warrant them. Record actual results and remaining limitations.
-- Update this public status and the roadmap when evidence changes. Publish source only after maintainer approval and licensing review.
+- Bring the exact reviewed candidate through hosted build/package CI. Record the outcome separately from the December 19 guest evidence.
+- Original authored source scope has received a path-specific license review; inherited dependencies remain excluded and the approved subset alone does not reproduce a complete R6 build. Resolve remaining provenance/dependency issues before considering any source distribution.
+- Keep SP5 unchanged. Perform additional focused offline guest and representative application checks only where candidate changes warrant them, rather than repeating passing evidence.
+- Update this public status and the roadmap when evidence changes. Actual source publication still requires separate maintainer approval.
 
-No new guest-test passes or SP6 release are claimed by this December 22 status refresh.
+No new guest tests were run for this December 22 status refresh, and SP6 remains unreleased.
 
 ## SP7–SP10 — limitations
 
