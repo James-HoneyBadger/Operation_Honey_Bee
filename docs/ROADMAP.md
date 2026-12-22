@@ -7,11 +7,11 @@ Project Brassyn extends 32-bit Windows 2000 while preserving compatibility with 
 | Milestone | Scope | Current disposition |
 | --- | --- | --- |
 | SP5 | Reproducible compatibility baseline using separately obtained updates | Complete staged guest rehearsal and checkpoint recovery passed; [v0.1.0 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) published December 19 |
-| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | Active milestone: R6 developer preview; focused guest installation/reboot, 500 resource rounds, 22/22 expanded native I/O checks, reboot and representative application checks recorded; both reviewed QA candidates passed December 22 hosted CI; resolve source-scope review |
-| SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes and host-tested PE inventory; no guest integration claimed |
-| SP8 | Communications, storage and cryptographic infrastructure | Planned; establish interfaces and feasibility first |
-| SP9 | Deeper kernel, scheduling, memory and isolation research | Feasibility-gated; no commitment to modifying proprietary internals |
-| SP10 | Integration of the qualified native platform and application environment | Long-term objective; depends on earlier gates |
+| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | Active milestone: R6 developer preview; focused guest installation/reboot, 500 resource rounds, 22/22 expanded native I/O checks, reboot and representative application checks recorded; reviewed QA candidates passed hosted CI, including isolated 67-path source-only build and lab-fixture compilation; remaining native qualification and release approval separate |
+| SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes and 17/17 host-tested PE inventory; no guest integration claimed |
+| SP8 | Communications, storage and cryptographic infrastructure | Prototype review identified filesystem finalization/rollback and framing test gaps; establish interfaces and failure tests before integration |
+| SP9 | Deeper kernel, scheduling, memory and isolation research | Feasibility-gated; eliminate fixed-name probe side effects and require exact NT 5.0 identity; no commitment to modifying proprietary internals |
+| SP10 | Integration of the qualified native platform and application environment | Long-term objective; strengthen isolated integration fixtures and evidence gates; depends on earlier qualifications |
 
 See [current campaign status](STATUS.md) for the latest recorded evidence. Continue SP6 separately without changing the tested SP5 baseline.
 
