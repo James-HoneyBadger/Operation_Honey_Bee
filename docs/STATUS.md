@@ -22,7 +22,7 @@ SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brass
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
 | SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Released as v0.1.0; broader application compatibility and hardware prompts remain documented limitations |
-| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds and 12/12 I/O contract checks; focused offline install/reboot/recovery | Hosted exact-candidate CI; inherited dependency provenance and source distribution review; representative application checks as warranted |
+| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds and 12/12 I/O contract checks; focused offline install/reboot/recovery | December 22 hosted exact-candidate CI passed; inherited dependency provenance and source distribution review; representative application checks as warranted |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
 | SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
 | SP9 | Inherited process-local dispatch, arena memory, kernel telemetry and restricted process experiments | Kernel-level feasibility, memory and scheduling changes, isolation and measured scaling |
@@ -85,7 +85,7 @@ The later focused qualification recorded a strict-warning NT 5.0 PE32 cross-buil
 
 ### Next qualification steps
 
-- Bring the exact reviewed candidate through hosted build/package CI. Record the outcome separately from the December 19 guest evidence.
+- **December 22:** Hosted build/package CI passed for the exact reviewed candidate, including the R6 cross-build, package and PE-header validation, and separate sandbox packaging. This CI workflow does not execute the guest or the lab-only tests; the December 19 guest evidence above remains separate.
 - Original authored source scope has received a path-specific license review; inherited dependencies remain excluded and the approved subset alone does not reproduce a complete R6 build. Resolve remaining provenance/dependency issues before considering any source distribution.
 - Keep SP5 unchanged. Perform additional focused offline guest and representative application checks only where candidate changes warrant them, rather than repeating passing evidence.
 - Update this public status and the roadmap when evidence changes. Actual source publication still requires separate maintainer approval.
