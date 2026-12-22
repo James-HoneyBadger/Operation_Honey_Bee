@@ -7,8 +7,8 @@ Project Brassyn extends 32-bit Windows 2000 while preserving compatibility with 
 | Milestone | Scope | Current disposition |
 | --- | --- | --- |
 | SP5 | Reproducible compatibility baseline using separately obtained updates | Complete staged guest rehearsal and checkpoint recovery passed; [v0.1.0 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) published December 19 |
-| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | Active milestone: R6 developer preview; focused guest installation/reboot, 500 resource rounds and 12/12 I/O contract checks recorded; December 22 exact-candidate build/package CI passed; source-scope review remains |
-| SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes |
+| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | Active milestone: R6 developer preview; focused guest installation/reboot, 500 resource rounds, 22/22 expanded native I/O checks, reboot and representative application checks recorded; both reviewed QA candidates passed December 22 hosted CI; resolve source-scope review |
+| SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes and host-tested PE inventory; no guest integration claimed |
 | SP8 | Communications, storage and cryptographic infrastructure | Planned; establish interfaces and feasibility first |
 | SP9 | Deeper kernel, scheduling, memory and isolation research | Feasibility-gated; no commitment to modifying proprietary internals |
 | SP10 | Integration of the qualified native platform and application environment | Long-term objective; depends on earlier gates |

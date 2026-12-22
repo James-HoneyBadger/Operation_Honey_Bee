@@ -22,8 +22,8 @@ SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brass
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
 | SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Released as v0.1.0; broader application compatibility and hardware prompts remain documented limitations |
-| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds and 12/12 I/O contract checks; focused offline install/reboot/recovery | December 22 hosted exact-candidate CI passed; inherited dependency provenance and source distribution review; representative application checks as warranted |
-| SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
+| SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds, 12/12 then 22/22 I/O checks on a test-only successor; focused offline install/reboot/recovery and representative native applications | Earlier candidate and consolidated test-only successor passed hosted CI December 22; inherited dependency provenance and public source distribution review |
+| SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests, seven GNU utilities and 12/12 host tests for a separate PE inventory research prototype | Integrate research only after SP6 qualification; bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
 | SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
 | SP9 | Inherited process-local dispatch, arena memory, kernel telemetry and restricted process experiments | Kernel-level feasibility, memory and scheduling changes, isolation and measured scaling |
 | SP10 | Integration roadmap | Qualified SDK, servicing, applications, desktop and recovery integration |
@@ -83,14 +83,25 @@ on 2026-12-13. Source and raw engineering evidence remain private.
 
 The later focused qualification recorded a strict-warning NT 5.0 PE32 cross-build, 500 measured same-process resource lifecycle rounds (plus 20 warmups), stable observed handle counts, and 12/12 I/O contract checks including exact readback. A separate complete R6 media build passed its 23-entry manifest and 28-binary checks, including rejection of a deliberately corrupted fixture. An offline Windows 2000 SP5 uniprocessor guest passed installation, installed-runtime regression, deactivation/restoration, reboot integrity and three service and kernel lifecycle cycles. The guest shut down cleanly; the overlay structural check and original sealed baseline checksum matched. These are targeted results, not full system-update rollback, physical hardware or broad application qualification.
 
+### December 20–21 supplemental native R6 qualification (evidence reconciled December 22)
+
+A later, separately identified local QA snapshot retained the earlier R6 engineering files except for an expanded I/O test fixture. Offline NT 5.0 guest evidence records:
+
+- **22/22** I/O contract checks and **500** measured resource lifecycle rounds after a harness-only correction to the initial setup invocation.
+- Installed payload verification after reboot; three service and three kernel lifecycle cycles; native Notepad opened the exact synthetic text and Calculator opened and exited cleanly. An earlier Notepad test failed; the corrected diagnostic harness passed without product changes.
+- Separate exit-status, four-group simulated recovery and selected API-presence inventory passed on retest. An earlier wrapper failed; the failure is retained.
+- Six synthetic restricted-launcher assertions and native zero-exit marker were independently verified. The original wrapper exited nonzero due to marker whitespace; that wrapper failure is not relabeled as a passing run. This is limited synthetic sandbox behavior, not a security-boundary certification.
+
+On December 22, the sealed SP5 checkpoint and all seven ancestors were located; all nine recorded baseline/media digests and 115 test-media manifest entries across five preserved runs matched. The checkpoint's QCOW2 structural check was clean. The distinct older CleanQA A/B chain remains unavailable and is not substituted for the current baseline. No additional guest was booted during this audit. On December 22 the exact expanded fixture was consolidated into a separate private QA branch, retaining the earlier reviewed candidate and adding a qualification register. Hosted cross-build/package checks passed on both branches; neither hosted run executes the lab-only fixture or the native guest.
+
 ### Next qualification steps
 
-- **December 22:** Hosted build/package CI passed for the exact reviewed candidate, including the R6 cross-build, package and PE-header validation, and separate sandbox packaging. This CI workflow does not execute the guest or the lab-only tests; the December 19 guest evidence above remains separate.
+- **December 22:** Hosted build/package CI passed for the earlier reviewed candidate and the consolidated test-only successor, including the R6 cross-build, package and PE-header validation, and separate sandbox packaging. The CI workflow does not execute the guest or lab-only tests; native evidence remains separately attributed.
 - Original authored source scope has received a path-specific license review; inherited dependencies remain excluded and the approved subset alone does not reproduce a complete R6 build. Resolve remaining provenance/dependency issues before considering any source distribution.
 - Keep SP5 unchanged. Perform additional focused offline guest and representative application checks only where candidate changes warrant them, rather than repeating passing evidence.
 - Update this public status and the roadmap when evidence changes. Actual source publication still requires separate maintainer approval.
 
-No new guest tests were run for this December 22 status refresh, and SP6 remains unreleased.
+No new guest tests were run for this December 22 status refresh, and SP6 remains unreleased. The public and private engineering lineages remain separate; no raw VM media, restricted inputs or unreviewed source are published.
 
 ## SP7–SP10 — limitations
 
@@ -98,7 +109,7 @@ SP7 HTML5 results used a separate obsolete browser, not an integrated
 new HTML engine. JavaScript is for trusted terminating scripts only.
 Lua and the selected utilities have only smoke-test evidence. Python
 and Perl extraction were not independently qualified in SP7.
-SP8 and SP9 capabilities are inherited prototypes and proposed
+A separate local SP7 PE inventory prototype passed 12 host tests; this is not guest integration or a released browser. Other SP6–SP10 experimental runtime prototypes are preserved as unqualified research. SP8 and SP9 capabilities are inherited prototypes and proposed
 architecture, not completed generations. SP10 is integration planning.
 
 ## Qualification policy
