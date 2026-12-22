@@ -11,7 +11,7 @@ Project Brassyn extends 32-bit Windows 2000 while preserving compatibility with 
 | SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes and 17/17 host-tested PE inventory; no guest integration claimed |
 | SP8 | Communications, storage and cryptographic infrastructure | Prototype review identified filesystem finalization/rollback and framing test gaps; establish interfaces and failure tests before integration |
 | SP9 | Deeper kernel, scheduling, memory and isolation research | Feasibility-gated; eliminate fixed-name probe side effects and require exact NT 5.0 identity; no commitment to modifying proprietary internals |
-| SP10 | Integration of the qualified native platform and application environment | Long-term objective; strengthen isolated integration fixtures and evidence gates; depends on earlier qualifications |
+| SP10 | Integration of the qualified native platform and application environment | Long-term objective; experimental evidence-integrity checker passed 16 synthetic tests; native integration and earlier qualifications still required |
 
 See [current campaign status](STATUS.md) for the latest recorded evidence. Continue SP6 separately without changing the tested SP5 baseline.
 
