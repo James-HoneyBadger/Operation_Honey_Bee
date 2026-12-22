@@ -6,8 +6,8 @@ Project Brassyn extends 32-bit Windows 2000 while preserving compatibility with 
 
 | Milestone | Scope | Current disposition |
 | --- | --- | --- |
-| SP5 | Reproducible compatibility baseline using separately obtained updates | Complete staged guest rehearsal and checkpoint recovery passed; source release approved |
-| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | R6 developer preview; qualification and automated build checks |
+| SP5 | Reproducible compatibility baseline using separately obtained updates | Complete staged guest rehearsal and checkpoint recovery passed; [v0.1.0 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) published December 19 |
+| SP6 | Original native runtime, diagnostics, servicing, and SDK infrastructure | Active milestone: R6 developer preview; qualification and automated build checks |
 | SP7 | Hardware and driver research, language tools, and web/runtime experiments | Separate research with initial language and web prototypes |
 | SP8 | Communications, storage and cryptographic infrastructure | Planned; establish interfaces and feasibility first |
 | SP9 | Deeper kernel, scheduling, memory and isolation research | Feasibility-gated; no commitment to modifying proprietary internals |
@@ -17,8 +17,8 @@ See [current campaign status](STATUS.md) for the latest recorded evidence. Conti
 
 ## Order of work
 
-1. Preserve the tested SP5 offline baseline, selected versions, reboot and rollback evidence. The maintainer approved source-only release on December 19. See the [SP5 qualification record](sp5/QUALIFICATION.md).
-2. Qualify SP6 without adding features. Keep original installation media and previous guest checkpoints intact.
+1. Preserve the tested SP5 offline baseline, selected versions, reboot and rollback evidence. The maintainer approved and published the source-only release on December 19. See the [SP5 qualification record](sp5/QUALIFICATION.md).
+2. Qualify SP6 without adding features. Identify the precise R6 candidate, close servicing/SDK and license review issues, then perform targeted offline guest installation, reboot, application and recovery tests where warranted. Keep original installation media and previous guest checkpoints intact.
 3. Advance SP7 in separate research environments. Qualify individual tools before combining them; do not treat obsolete browser experiments as suitable for public web use.
 4. Define SP8 interface, resource, failure and compatibility requirements before implementation. Evaluate dependencies and licenses.
 5. Assess SP9 feasibility using documented interfaces and original research. Do not use leaked source or assume proprietary internals can be replaced safely.

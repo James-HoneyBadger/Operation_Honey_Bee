@@ -1,9 +1,8 @@
-# Operation Honey Bee — campaign status
+# Project Brassyn — campaign status
 
-Updated 2026-12-19. This is the canonical public milestone index.
-Operation Honey Bee is an independent Windows 2000 hobby project. SP5 through SP10 are internal milestones.
-Current operational priority: SP6 development on an isolated branch after the SP5 source release. Later workstreams are retained,
-not abandoned. Qualified media must remain immutable.
+Updated 2026-12-22. This is the canonical public milestone index for Project Brassyn (formerly Operation Honey Bee), an independent Windows 2000 hobby project. SP5 through SP10 are project research milestones, not official Microsoft service packs.
+
+SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) on December 19, 2026. SP6 is now the active engineering milestone; R6 remains a developer preview. Later workstreams are retained, not abandoned. Qualified SP5 media and evidence remain immutable.
 
 ## Repository boundaries
 
@@ -14,15 +13,15 @@ not abandoned. Qualified media must remain immutable.
   SDK, kernel experiments, security work, CI and SP7 prototypes
   pending licensing and release review. This public index is a
   milestone summary, not a publication of that private source or media.
-- The existing 0.1.0-alpha.1 tag is an historical Python compatibility
-  preview. No new service pack release is implied by consolidation.
+- The existing v0.1.0-alpha.1 tag is a historical Python compatibility
+  preview. v0.1.0 is the SP5 source-only release; no SP6 release is implied.
 - Original public lab software and research documentation have scoped licenses; see [NOTICE.md](../NOTICE.md) and THIRD-PARTY.md. Inherited material remains under review.
 
 ## Milestone register
 
 | Milestone | Recorded progress | Remaining qualification / development |
 | --- | --- | --- |
-| SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Maintainer-approved source release; broader application compatibility and hardware prompts remain documented limitations |
+| SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Released as v0.1.0; broader application compatibility and hardware prompts remain documented limitations |
 | SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 2 GiB UP guest; simulated recovery; hosted build CI | Targeted install, reboot and rollback checks as warranted; security/licensing |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests and seven GNU utilities | Bounded execution, actual HTML engine embedding, Python/Perl and other tools, drivers and integration |
 | SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
@@ -41,7 +40,7 @@ The first boot after extended kernel installation showed a missing
 
 ## SP5 — independent reconstruction, December 19
 
-The offline Debian/KVM lab completed the full staged installation from a separate archived pristine SP4 disk whose recorded SHA-256 matched. All eight inputs matched the original manifest; host tests passed 20/20 on macOS and Linux. Native probes passed 36/36 across four runs (pre-kernel, post-kernel, final and recovery); Python passed 12/12 across installation and reboot. Both guests shut down cleanly; all nine final checksum records matched. See [the reconstruction record](sp5/QUALIFICATION.md#clean-install-reconstruction-2026-12-19). This is not an all-applications or bare-metal qualification, and the maintainer approved source-only release. The older disputed reference remains distinct and unchanged.
+The offline Debian/KVM lab completed the full staged installation from a separate archived pristine SP4 disk whose recorded SHA-256 matched. All eight inputs matched the original manifest; host tests passed 20/20 on macOS and Linux. Native probes passed 36/36 across four runs (pre-kernel, post-kernel, final and recovery); Python passed 12/12 across installation and reboot. Both guests shut down cleanly; all nine final checksum records matched. See [the reconstruction record](sp5/QUALIFICATION.md#clean-install-reconstruction-2026-12-19). This is not an all-applications or bare-metal qualification. The maintainer approved and published the source-only release as v0.1.0 on December 19. The older disputed reference remains distinct and unchanged.
 
 ## Native development tools — December 14
 
@@ -79,6 +78,15 @@ it does not execute guest tests.
 Original R6 remains a developer preview, not a released service pack.
 The engineering QA changes were merged and main build checks passed
 on 2026-12-13. Source and raw engineering evidence remain private.
+
+### Next qualification steps
+
+- Establish the exact R6 candidate and its existing build, manifest and guest-test evidence before changing it.
+- Close outstanding servicing, SDK, provenance and licensing issues on an isolated branch; keep SP5 unchanged.
+- Run focused offline Windows 2000 installation, reboot, representative application and recovery checks where candidate changes warrant them. Record actual results and remaining limitations.
+- Update this public status and the roadmap when evidence changes. Publish source only after maintainer approval and licensing review.
+
+No new guest-test passes or SP6 release are claimed by this December 22 status refresh.
 
 ## SP7–SP10 — limitations
 
