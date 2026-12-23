@@ -1,0 +1,7 @@
+# Native SP6 qualification checkpoint — 2026-12-22
+
+Acer Debian x86_64; offline QEMU/KVM Windows 2000 Professional x86 guest, NT 5.0 build 2195. Original SP6 candidate revision `7233ce89e70e39859dac0bd4ae16cd7feea642a9`; original lab media SHA-256 `f0c1d8d93a78f0b3c2f7a3deaf93cde19e87bd856c8ea43aac2067377f81424f`. The QA disc was derived from that media by adding batch wrappers; original payload member digests were verified. This release does not contain the lab media, binaries or private source.
+
+The corrected native harness returned `SP6_NATIVE_SETUP_REGRESSION_PASS`, including successful installation, integrity verification, conflict and altered-payload refusal, deactivation and restoration; thirteen regression suites plus installed integrity; three service lifecycle cycles and three kernel load/unload cycles. Setup and regression exit markers were zero. QEMU exited zero; the disposable overlay passed image checks and the separately preserved SP5 backing image digest matched. The previous harness failure was a command-line argument/redirect issue, not a pass.
+
+Remaining qualification: repeat and resource endurance, reboot and recovery fixtures and any additional exact-candidate gates; SP7–SP10 native qualification; component-by-component provenance and licensing audit; final distribution inspection. This is not an installable update or an assertion of commercial readiness. The shipping allowlist remains empty. No Microsoft or BlackWingCat payloads are included.
