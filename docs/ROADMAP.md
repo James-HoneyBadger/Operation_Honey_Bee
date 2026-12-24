@@ -1,8 +1,6 @@
-# Project Brassyn — milestone roadmap
+# HB Brassyn — milestone roadmap
 
-*Formerly Operation Honey Bee; milestone continuity is unchanged.*
-
-Project Brassyn extends 32-bit Windows 2000 while preserving compatibility with existing applications. This roadmap tracks the work and the tests required at each milestone. SP5–SP7 are project milestone names, not official Microsoft service packs or the community's Unofficial SP5.1.
+HB Brassyn extends 32-bit Windows 2000 while preserving compatibility with existing applications. This roadmap tracks the work and the tests required at each milestone. SP5–SP7 are project milestone names, not official Microsoft service packs or the community's Unofficial SP5.1.
 
 | Milestone | Scope | Current disposition |
 | --- | --- | --- |

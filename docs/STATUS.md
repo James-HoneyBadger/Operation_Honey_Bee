@@ -1,6 +1,6 @@
-# Project Brassyn — campaign status
+# HB Brassyn — campaign status
 
-Updated 2026-12-24. This is the canonical public milestone index for Project Brassyn (formerly Operation Honey Bee), an independent Windows 2000 hobby project. SP5 through SP7 are project research milestones, not official Microsoft service packs.
+Updated 2026-12-24. This is the canonical public milestone index for HB Brassyn, an independent Windows 2000 hobby project. SP5 through SP7 are project research milestones, not official Microsoft service packs.
 
 SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) on December 19, 2026. SP5 remains the stable release; the [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) was published December 23 as a prerelease. SP7 is the final design milestone, with a source-only experimental toolkit and practical Acer Debian/KVM qualification. Qualified SP5 media and evidence remain immutable.
 
@@ -9,7 +9,7 @@ SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brass
 - This repository: public compatibility research, staged installation
   recipe, SP5 test source and evidence, original historical native
   prototypes, roadmap and milestone status.
-- The private Operation Honey Bee development tree holds the SP6 runtime,
+- The private HB Brassyn development tree holds the SP6 runtime,
   SDK, kernel experiments, security work, CI and SP7 prototypes
   pending licensing and release review. This public index is a
   milestone summary. Only the separately approved 67-file SP6 source subset and supporting documents have been published; private source outside this scope and media remain excluded.

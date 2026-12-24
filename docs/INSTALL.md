@@ -1,6 +1,6 @@
-# Install and qualify Operation Honey Bee 0.1.0
+# Install and qualify HB Brassyn 0.1.0
 
-Brassyn is a free, noncommercial historical computing experiment, not a commercial product. See [licensing](LICENSING.md). Use a disposable VM, not a production machine. Tested in offline Debian/KVM guests with i440fx, IDE disk/CD, Cirrus VGA, one vCPU, 1 GiB RAM, 12 GiB virtual disk, no NIC (historical Dell lab and December 19 reconstruction). Use a licensed English Windows 2000 Professional SP4 installation and create a powered-off backup. Do not combine this recipe with UURollup, USP5 or an alternate extended kernel.
+HB Brassyn is a free, noncommercial historical computing experiment, not a commercial product. See [licensing](LICENSING.md). Use a disposable VM, not a production machine. Tested in offline Debian/KVM guests with i440fx, IDE disk/CD, Cirrus VGA, one vCPU, 1 GiB RAM, 12 GiB virtual disk, no NIC (historical Dell lab and December 19 reconstruction). Use a licensed English Windows 2000 Professional SP4 installation and create a powered-off backup. Do not combine this recipe with UURollup, USP5 or an alternate extended kernel.
 
 ## Stages
 

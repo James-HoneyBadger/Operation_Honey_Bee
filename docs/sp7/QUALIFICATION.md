@@ -1,4 +1,4 @@
-# Brassyn SP7 — practical qualification
+# HB Brassyn SP7 — practical qualification
 
 December 24, 2026 · Acer Debian/KVM · Windows 2000 Professional x86 (NT 5.0)
 

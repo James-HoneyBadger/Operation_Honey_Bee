@@ -1,6 +1,6 @@
 # SP5 compatibility qualification
 
-Operation Honey Bee uses SP5 as a project milestone, not as the name of
+HB Brassyn uses SP5 as a project milestone, not as the name of
 Microsoft's official service pack or the community's Unofficial SP5.1.
 
 ## Selected path

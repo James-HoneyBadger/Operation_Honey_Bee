@@ -1,22 +1,22 @@
-# Project Brassyn
+# HB Brassyn
 
 **Forged in the millennium.**
 
-An independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**. Formerly Operation Honey Bee.
+An independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**.
 
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
-![Project Brassyn's combined SP7 test finishes successfully on a Windows 2000 desktop](docs/sp7/screenshots/combined-pass.png)
+![HB Brassyn's combined SP7 test finishes successfully on a Windows 2000 desktop](docs/sp7/screenshots/combined-pass.png)
 
 *December 24, 2026: the combined experimental SP7 toolkit smoke test on an offline Windows 2000 guest ended with `SP7_COMBINED_EXIT=0`. Microsoft Windows 2000 Professional screenshot: Used with permission from Microsoft.*
 
-## What is Brassyn?
+## What is HB Brassyn?
 
-I'm a retired application developer who still enjoys tinkering with old computers. Brassyn asks a simple question: how far can I extend Windows 2000 as a useful programming and experimentation environment without turning it into something else?
+I'm a retired application developer who still enjoys tinkering with old computers. HB Brassyn asks a simple question: how far can I extend Windows 2000 as a useful programming and experimentation environment without turning it into something else?
 
 It starts with a licensed Windows 2000 Professional SP4 installation, independently obtained community compatibility updates and BlackWingCat's extended kernel. I add my own compatibility research, small native utilities and a toolkit of separately licensed programming languages and Unix-style tools.
 
-**Brassyn is a personal hobby and historical preservation/research project. It will never be sold, monetized or commercialized by its maintainer.** There is no paid support, subscription or commercial distribution. It is not a replacement Windows distribution, an official Microsoft service pack or an attempt to make an unsupported operating system safe for modern internet use.
+**HB Brassyn is a personal hobby and historical preservation/research project. It will never be sold, monetized or commercialized by its maintainer.** There is no paid support, subscription or commercial distribution. It is not a replacement Windows distribution, an official Microsoft service pack or an attempt to make an unsupported operating system safe for modern internet use.
 
 ## What's available
 
@@ -26,7 +26,7 @@ It starts with a licensed Windows 2000 Professional SP4 installation, independen
 | SP6 | Original Phoenix runtime and compatibility research, synchronization and clock prototypes, API inventory, diagnostics and temporary telemetry driver | [R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) |
 | SP7 | A practical offline development toolkit: Python, Perl, Lua, standalone JavaScript, Unix-style utilities and hardware API research | [Licensing-corrected SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
 
-The SP numbers are Brassyn research milestones, not Microsoft service packs. SP7 completes the original experimental toolkit milestone. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
+The SP numbers are HB Brassyn research milestones, not Microsoft service packs. SP7 completes the original experimental toolkit milestone. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
 
 ## SP7: a programming toolbox for NT 5.0
 
@@ -124,9 +124,9 @@ See [NOTICE](NOTICE.md), the [file-level license and dependency inventory](docs/
 
 ## Acknowledgments
 
-Brassyn builds upon the work of the Windows 2000 preservation community. Thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/), [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/), and the maintainers of the historical software and compatibility projects.
+HB Brassyn builds upon the work of the Windows 2000 preservation community. Thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/), [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/), and the maintainers of the historical software and compatibility projects.
 
-Thanks also to the Python, Perl, Lua, Duktape, GNU, MinGW-w64, MSYS and Cygwin developers. Their work makes this experiment possible; Brassyn is independent of, and not endorsed by, Microsoft or the upstream projects.
+Thanks also to the Python, Perl, Lua, Duktape, GNU, MinGW-w64, MSYS and Cygwin developers. Their work makes this experiment possible; HB Brassyn is independent of, and not endorsed by, Microsoft or the upstream projects.
 
 ---
 

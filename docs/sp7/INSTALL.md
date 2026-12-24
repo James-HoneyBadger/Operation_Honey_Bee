@@ -1,10 +1,10 @@
-# Brassyn SP7: getting started
+# HB Brassyn SP7: getting started
 
-SP7 is a free, independent, noncommercial historical computing experiment for 32-bit Windows 2000. The maintainer will never sell, monetize or commercialize Brassyn. The source licenses remain unchanged; see the [licensing inventory](../LICENSING.md). It is not a Microsoft service pack or a modern, secure operating system. Use an **offline virtual machine** and a spare copy of your disk image, not your daily computer.
+SP7 is a free, independent, noncommercial historical computing experiment for 32-bit Windows 2000. The maintainer will never sell, monetize or commercialize HB Brassyn. The source licenses remain unchanged; see the [licensing inventory](../LICENSING.md). It is not a Microsoft service pack or a modern, secure operating system. Use an **offline virtual machine** and a spare copy of your disk image, not your daily computer.
 
 ## 1. Get your VM ready
 
-Start with your own licensed Windows 2000 Professional SP4 media. Follow [the SP5 reconstruction guide](https://github.com/James-HoneyBadger/Project_Brassyn/blob/v0.1.0/docs/INSTALL.md) to reach the Brassyn SP5 baseline; keep a clean snapshot. The combined smoke test’s temporary driver probe uses the original SP6 R6 source from the separate [SP6 developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223). Build its two files `PHXKRNL.SYS` and `KRNLTEST.EXE` with the included SP6 build instructions.
+Start with your own licensed Windows 2000 Professional SP4 media. Follow [the SP5 reconstruction guide](https://github.com/James-HoneyBadger/Project_Brassyn/blob/v0.1.0/docs/INSTALL.md) to reach the HB Brassyn SP5 baseline; keep a clean snapshot. The combined smoke test’s temporary driver probe uses the original SP6 R6 source from the separate [SP6 developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223). Build its two files `PHXKRNL.SYS` and `KRNLTEST.EXE` with the included SP6 build instructions.
 
 ## 2. Make the local SP7 CD
 

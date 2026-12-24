@@ -1,4 +1,4 @@
-# Operation Honey Bee native synchronization prototype
+# HB Brassyn native synchronization prototype
 
 Original, app-local PE32 DLL targeting NT 5.0. It has no CRT dependency and imports only KERNEL32. It is not a replacement for KERNEL32 and does not pretend to implement the complete Windows 8 WaitOnAddress contract.
 

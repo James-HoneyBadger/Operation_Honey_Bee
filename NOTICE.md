@@ -1,6 +1,6 @@
 # Licensing scope and project purpose
 
-Project Brassyn is a free, independent, noncommercial historical computing experiment maintained by James Temple. It is not a commercial product, and its maintainer will not sell, monetize or commercialize it. It is not an official Microsoft service pack or a Microsoft-endorsed project. This statement is an expression of project purpose, not a new license condition: existing MIT, GPL and CC BY rights (including their permitted commercial use by recipients) are unaffected.
+HB Brassyn is a free, independent, noncommercial historical computing experiment maintained by James Temple. It is not a commercial product, and its maintainer will not sell, monetize or commercialize it. It is not an official Microsoft service pack or a Microsoft-endorsed project. This statement is an expression of project purpose, not a new license condition: existing MIT, GPL and CC BY rights (including their permitted commercial use by recipients) are unaffected.
 
 ## Original materials and existing grants
 
