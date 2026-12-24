@@ -1,8 +1,8 @@
 # Project Brassyn — campaign status
 
-Updated 2026-12-23. This is the canonical public milestone index for Project Brassyn (formerly Operation Honey Bee), an independent Windows 2000 hobby project. SP5 through SP10 are project research milestones, not official Microsoft service packs.
+Updated 2026-12-24. This is the canonical public milestone index for Project Brassyn (formerly Operation Honey Bee), an independent Windows 2000 hobby project. SP5 through SP7 are project research milestones, not official Microsoft service packs.
 
-SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) on December 19, 2026. SP5 remains the stable release; the [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) was published December 23 as a prerelease. Active engineering advances through SP7–SP10 on Acer Debian/KVM; commercial release remains gated. Qualified SP5 media and evidence remain immutable.
+SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) on December 19, 2026. SP5 remains the stable release; the [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) was published December 23 as a prerelease. SP7 is the final design milestone and is being qualified on Acer Debian/KVM; commercial release remains gated. Qualified SP5 media and evidence remain immutable.
 
 ## Repository boundaries
 
@@ -24,9 +24,6 @@ SP5 was published as [v0.1.0](https://github.com/James-HoneyBadger/Project_Brass
 | SP5 | Seven-stage offline reconstruction; native 9/9 on four runs; Python 6/6 twice; recovery and nine final checksum records verified | Released as v0.1.0; broader application compatibility and hardware prompts remain documented limitations |
 | SP6 | R6 independent runtime deployment; repeated UP/SMP regression; 500 resource rounds, 12/12 then 22/22 I/O checks on a test-only successor; focused offline install/reboot/recovery and representative native applications | Hosted package, lab-fixture compile and isolated 67-path source-only build passed December 22; all 82 engineering paths match the native-tested snapshot, including 67 source-release paths; [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) published December 23; commercial clearance is separate |
 | SP7 | Trusted JavaScript prototype, reference HTML5 tests, Lua smoke tests, seven GNU utilities and 17/17 host tests for a separate PE inventory research prototype (including two reproduced and corrected malformed-IAT cases) | New bounded-JavaScript host fixtures 13/13 and NT 5.0 cross-build, plus separate hardware inventory cross-build; Acer native hardware 14/14, JavaScript named/limit checks and Lua extended 8/8 passed; Python runtime retest, GNU/Perl, actual HTML engine embedding, driver functionality, integration and licensing remain |
-| SP8 | Inherited early asynchronous I/O, file replacement, IPC and hash/HMAC foundations | Networking, TLS, durable transactions, storage and security interfaces |
-| SP9 | Inherited process-local dispatch, arena memory, kernel telemetry and restricted process experiments | Kernel-level feasibility, memory and scheduling changes, isolation and measured scaling |
-| SP10 | Integration roadmap | Qualified SDK, servicing, applications, desktop and recovery integration |
 
 ## SP5 — public records
 
@@ -109,14 +106,14 @@ On December 22, the sealed SP5 checkpoint and all seven ancestors were located; 
 
 ### Next engineering gates
 
-Acer native NT 5.0 hardware inventory passed 14/14, JavaScript assertions and limits passed, and Lua 5.5.1 extended assertions passed 8/8. Python 2.7.3 MSI extraction completed, but runtime start was blocked by missing MSVCR90.dll; a corrected full-MSI/CRT test harness is prepared, not yet run. GNU/Perl, actual HTML engine, driver feasibility, integration and dependency licensing remain open. After SP7, qualify SP8 communications/storage/cryptography, SP9 feasibility and isolation, and SP10 native integration, exact-candidate packaging and complete artifact-level redistribution audit. SP5 remains stable and commercial release requires separate approval.
+Acer native NT 5.0 hardware inventory passed 14/14, JavaScript assertions and limits passed, and Lua 5.5.1 extended assertions passed 8/8. Python 2.7.3 MSI extraction completed, but runtime start was blocked by missing MSVCR90.dll; a corrected full-MSI/CRT native retest is in progress. GNU/Perl, actual HTML engine, driver feasibility, integration and dependency licensing remain open. Complete SP7 native integration, exact-candidate packaging and the artifact-level redistribution audit. SP5 remains stable and commercial release requires separate approval.
 
-## SP7–SP10 — limitations
+## SP7 — limitations
 
 SP7 HTML5 results used a separate obsolete browser, not an integrated
 new HTML engine. JavaScript is for controlled offline research only. A new separate prototype introduces an allocation quota and bounded interpreter execution, with 13/13 independent Linux host fixtures passing and a successful NT 5.0 PE32 cross-build. The bounds are not a wall-clock guarantee or a security certification. Native JavaScript assertions and limits have since passed on Acer. A separate non-destructive NT 5.0 hardware inventory probe passed a strict cross-build, PE-header validation and 14 native checks; it does not yet establish driver compatibility or physical hardware support. The full SP7 scope remains required for release.
 Lua extended native assertions passed 8/8; selected GNU utilities retain historical smoke-test evidence. Python administrative extraction succeeded but its native runtime test failed; Perl remains unqualified.
-A separate SP7 PE inventory prototype passed 17 host tests following independent reproduction of two malformed import-address-table cases and a narrow file-backed bounds fix. This is not guest integration or a released browser. SP8/SP9 historical prototypes were reviewed: earlier filesystem changes would regress journal finalization/rollback, the feasibility probe used a potentially destructive fixed temporary name, and integration fixtures require isolated test directories and stronger precise-version and outcome checks. Unreviewed patches are preserved rather than merged. SP8 and SP9 capabilities remain research, not completed generations; SP10 is integration planning. A separate experimental host evidence-integrity checker passed 16/16 synthetic tests for exact-candidate, evidence-kind, missing/failed/skipped gate, path and SHA-256 validation. It checks the integrity of recorded claims; it does not execute guest tests or establish release readiness.
+A separate SP7 PE inventory prototype passed 17 host tests following independent reproduction of two malformed import-address-table cases and a narrow file-backed bounds fix. This is not guest integration or a released browser. A separate experimental host evidence-integrity checker passed 16/16 synthetic tests for exact-candidate, evidence-kind, missing/failed/skipped gate, path and SHA-256 validation. It checks the integrity of recorded claims; it does not execute guest tests or establish release readiness.
 
 ## Qualification policy
 

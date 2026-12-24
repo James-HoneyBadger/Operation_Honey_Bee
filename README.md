@@ -36,17 +36,14 @@ on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 
 [How it worked, with the C helper and Python relay](tools/hive/serial-clone/)
 
-## Road to SP10
+## Road to SP7
 
-The SP labels below are Brassyn research milestones, not official Microsoft service packs. SP5 remains the stable source-release baseline; SP6 is a published source-only developer preview. SP7–SP10 remain subject to their tests and release gates.
+The SP labels below are Brassyn research milestones, not official Microsoft service packs. SP5 remains the stable source-release baseline; SP6 is a published source-only developer preview. SP7 is the final design milestone, subject to its tests and release gates.
 
 | Milestone | Engineering objective |
 | --- | --- |
 | SP6 | Original Phoenix runtime, diagnostics, servicing and SDK infrastructure |
 | SP7 | Hardware and driver research, language tools and web/runtime experiments |
-| SP8 | Communications, storage and cryptographic infrastructure |
-| SP9 | Feasibility-gated kernel, scheduling, memory and isolation research |
-| SP10 | Integration of independently qualified native components and the application environment |
 
 The [full milestone roadmap](docs/ROADMAP.md) defines the scope, ordering and validation requirements. A working prototype or successful host compilation is not equivalent to qualification on an actual Windows 2000 guest.
 
@@ -59,9 +56,8 @@ The [full milestone roadmap](docs/ROADMAP.md) defines the scope, ordering and va
 | Desktop utilities | [Honey Bee Files, the shell launcher and HB/3090](tools/hive/) ran on the extended-kernel guest. These are optional add-ons. |
 | SP6 native runtime | Developer preview; 193/193 earlier regression suite executions across UP/SMP testing, with 800 measured resource-exercise rounds and four simulated recovery groups. Separate December 19 qualification added 500 measured resource rounds, 12/12 I/O contract checks and focused offline installation/reboot/recovery evidence. The December 22 hosted R6 build/package checks passed, including a new isolated build using only 67 maintainer-authorized source paths and compilation of lab-only fixtures. Separate December 20–21 guest qualification expanded the I/O checks to 22/22, repeated the 500-round resource test, and exercised reboot, native Notepad/Calculator, recovery and sandbox fixtures. All 82 engineering paths match the native-tested snapshot by blob and mode. An independent SP5-chain backup restoration passed checksum, disk-structure and virtual-content comparison; restored-copy guest boot is still pending. [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) was published December 23 after all source digests and archive integrity were verified. Acer native regression, endurance, reboot/resource, sandbox and exit-status checks independently passed. See the [campaign status](docs/STATUS.md) for exact scope. |
 | SP7 language and web research | Trusted JavaScript prototype, Lua smoke tests and preliminary HTML5 reference testing in a separate browser. A separate host-side PE import inventory prototype passed 17/17 synthetic tests after an import-table bounds fix. Independent bounded JavaScript host fixtures passed 13/13 and NT 5.0 cross-build passed; a separate non-destructive hardware inventory probe also passed its cross-build. Acer native NT 5.0 hardware inventory passed 14/14, JavaScript assertions and limits passed, and Lua 5.5.1 extended assertions passed 8/8. Python 2.7.3 MSI extraction completed, but runtime start was blocked by missing MSVCR90.dll; a corrected full-MSI/CRT test harness is prepared, not yet run. GNU/Perl, actual HTML engine, driver feasibility, integration and dependency licensing remain open. |
-| SP8-SP10 | Early communications, storage, cryptographic and kernel research; initial prototype review identified file-lifecycle, capability-probe and integration-test issues that must be corrected before guest qualification. Later platform integration remains planned. |
 
-**Stable source release:** [SP5 v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0). **Published prerelease:** [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223). **Active development:** SP7–SP10 on Acer Debian/KVM.
+**Stable source release:** [SP5 v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0). **Published prerelease:** [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223). **Active development:** SP7 on Acer Debian/KVM.
 
 [Dedicated SP6 source ZIP](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp6-r6-dev-preview-20261223/Project-Brassyn-SP6-R6-source.zip) and [SHA-256 checksum](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp6-r6-dev-preview-20261223/SHA256SUMS). The dedicated SP6 archive contains 67 authorized GPL-3.0-only project source files and five supporting license, manifest and documentation files. GitHub-generated source archives refer to the public repository baseline, not this payload. No generated binaries, proprietary input packages, Windows media, guest images or private engineering history are distributed.
 
@@ -75,9 +71,9 @@ The [full milestone roadmap](docs/ROADMAP.md) defines the scope, ordering and va
 
 [SP5 qualification and screenshots](docs/sp5/QUALIFICATION.md) | [Python test evidence](docs/screenshots/python-ucrt-result.png) | [Campaign status](docs/STATUS.md) | [Milestone roadmap](docs/ROADMAP.md)
 
-The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The approved SP6 source subset is available through its dedicated release archive. Remaining engineering source, later research and private evidence remain outside the publication scope.
+The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The approved SP6 source subset is available through its dedicated release archive. Remaining engineering source and private evidence remain outside the publication scope.
 
-The long-term goal is a 32-bit Honey Badger/OS environment that runs Windows and Mellivora applications side by side, with a shared Burrows desktop. Physical PC installation is a goal; current qualification is in virtual machines.
+The design goal is a qualified, practical 32-bit Windows 2000 environment with the SP7 development tools and compatible native applications. Current qualification is in offline virtual machines.
 
 ## Honey Bee desktop tools
 
@@ -174,7 +170,6 @@ must report when it cannot apply the requested change.
 - Provide Bash alongside CMD, Make and a 32-bit GCC toolchain for native
   Win32 programs. Include Python, Perl, Lua and JavaScript as each runtime
   passes its compatibility tests.
-- Eventually, add a Project Brassyn package manager.
 
 Before calling the tools built in, test a clean install and an upgrade.
 Eject the CD, reboot, check all three shells, save a file with the editor
@@ -195,7 +190,7 @@ Project Brassyn is experimental, unfinished and intended for hobbyists. Compatib
 
 Bring your own licensed copy of Windows 2000. No Windows installation media, keys, Microsoft binaries, third-party patch binaries or prebuilt guest disks are distributed. Third-party materials remain subject to their own terms.
 
-[Installation](docs/INSTALL.md) | [Qualification results](docs/python-qualification.md) | [Third-party notices](docs/THIRD-PARTY.md) | [Milestone roadmap](docs/ROADMAP.md) | [Historical research roadmap](docs/EXTREME-NT5-ROADMAP.md) | [Campaign status](docs/STATUS.md)
+[Installation](docs/INSTALL.md) | [Qualification results](docs/python-qualification.md) | [Third-party notices](docs/THIRD-PARTY.md) | [Milestone roadmap](docs/ROADMAP.md) | [Campaign status](docs/STATUS.md)
 
 ## Acknowledgments
 
