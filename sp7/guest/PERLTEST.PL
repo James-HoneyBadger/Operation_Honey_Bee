@@ -1,0 +1,10 @@
+use strict;
+use warnings;
+my @v = (10,12,20);
+my $n=0;
+$n += $_ for @v;
+die "sum" unless $n == 42;
+die "regex" unless "Phoenix42" =~ /42$/;
+my %h = (n=>42);
+die "hash" unless $h{n} == 42;
+print "Perl $] : PASS arithmetic, arrays, regex, hashes\n";

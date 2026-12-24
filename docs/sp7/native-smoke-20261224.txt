@@ -1,0 +1,89 @@
+SP7_COMBINED_START
+PYQA_START
+PYQA_MSI_BEGIN
+PYQA_MSI_RC=0
+PYQA_MSI_DONE
+PYQA_INSTALL_BEGIN
+PYQA_INSTALL_RC=0
+PYQA_INSTALLED_RUNTIME_BEGIN
+PYQA_EXTRACTED_RUNTIME_BEGIN
+PERL_MSI_BEGIN
+BRASSYN SP7 COMBINED SMOKE
+PYTHON_MSI_EXIT=0
+PYTHON_INSTALL_EXIT=0
+2.7.3 (default, Apr 10 2012, 23:31:26) [MSC v.1500 32 bit (Intel)]
+PYTHON PASS
+PYQA_INSTALLED_RUNTIME_PASS
+2.7.3 (default, Apr 10 2012, 23:31:26) [MSC v.1500 32 bit (Intel)]
+PYTHON PASS
+PYQA_EXTRACTED_RUNTIME_PASS
+GNU cat PASS
+GNU cut PASS
+GNU diff PASS
+GNU find PASS
+GNU grep PASS
+GNU head PASS
+GNU ls PASS
+GNU mkdir PASS
+GNU mv PASS
+GNU rm PASS
+GNU sed PASS
+GNU sort PASS
+GNU tail PASS
+GNU tee PASS
+GNU tr PASS
+GNU uniq PASS
+GNU wc PASS
+GNU xargs PASS
+GNU gzip PASS
+GNU tar PASS
+GNU_RESULT 20/20 PASS
+PERL_MSI_EXIT=0
+PERL_NATIVE_RUNTIME_BEGIN
+PERL_VERSION_5.12.3_OK
+Perl 5.012003 : PASS arithmetic, arrays, regex, hashes
+PERL_NATIVE_RUNTIME_PASS
+Arithmetic: PASS
+Functions and closures: PASS
+Arrays and map: PASS
+JSON: PASS
+Regular expressions: PASS
+Typed arrays: PASS
+No browser or OS bridge: PASS
+Fresh context after limits: PASS
+PHXJS PASS
+Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+Lua 5.5 : PASS arithmetic, tables, closures, patterns
+LUA EXTENDED PASS 8/8
+PASS exact NT 5.0
+PASS x86 guest
+PASS page and allocation granularity
+PASS processor count
+PASS process affinity subset
+PASS read-only memory status
+OBSERVED page=4096 granularity=65536 processors=1
+PASS disposable page allocation
+PASS disposable page readback
+PASS committed page query
+PASS disposable page protection
+PASS read-only page query
+PASS disposable page released
+PASS bounded loaded driver enumeration
+OBSERVED driver_entries=84 retrievable_names=84
+PASS at least one loaded driver name available
+PHXHWTEST 14 PASS 0 FAIL
+Guest logical processors: 0x00000001
+Kernel load snapshot PASS
+NT build 0x00000893 tick increment 0x0002625A counter frequency 0x0000000000369E99
+Kernel unload snapshot PASS
+NT build 0x00000893 tick increment 0x0002625A counter frequency 0x0000000000369E99
+Kernel load snapshot PASS
+NT build 0x00000893 tick increment 0x0002625A counter frequency 0x0000000000369E99
+Kernel unload snapshot PASS
+NT build 0x00000893 tick increment 0x0002625A counter frequency 0x0000000000369E99
+Kernel load snapshot PASS
+NT build 0x00000893 tick increment 0x0002625A counter frequency 0x0000000000369E99
+Kernel unload snapshot PASS
+NT build 0x00000893 tick increment 0x0002625A counter frequency 0x0000000000369E99
+PHXKRNL: three load/publish/unload/publish cycles PASS
+SP7_COMBINED_EXIT=0

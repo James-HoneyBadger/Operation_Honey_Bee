@@ -1,3 +1,9 @@
+# Project Brassyn SP7 — experimental source release (December 24, 2026)
+
+A practical offline development toolkit for Windows 2000 with Python 2.7.3, Perl 5.12.3, Lua 5.5.1, bounded standalone JavaScript, and twenty GNU utilities. The combined native NT 5.0 smoke test returned exit 0, including the selected hardware inventory and three telemetry driver lifecycle cycles. Results are documented in [qualification](docs/sp7/QUALIFICATION.md). Follow the [plain-language installation guide](docs/sp7/INSTALL.md). This is a source-only hobby project release; no Windows binaries, third-party installers or generated media are included. A modern HTML engine and broad driver replacement are out of scope.
+
+---
+
 # HoneyBadger Windows 2000 SP5 — source release (v0.1.0)
 
 The December 19 reconstruction completed all seven staged installation steps from a checksum-verified archived pristine Windows 2000 SP4 guest. Offline builder preflight matched all eight pinned inputs; synthetic host tests passed 20/20 on each of macOS and Linux. Native compatibility probes passed 36/36 across four runs, and Python 3.7.9 functional checks passed 12/12 across installation and reboot. Pre-kernel checkpoint recovery succeeded; the original baseline, local disc and seven sealed stage checkpoints matched their recorded hashes.
