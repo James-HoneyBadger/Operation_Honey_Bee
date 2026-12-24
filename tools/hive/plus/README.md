@@ -1,6 +1,6 @@
 # Git on Windows 2000
 
-[December 15, 2026 test on the Dell](../../../docs/screenshots/HoneyBee-Git-Windows2000.png)
+December 15, 2026 test on the Dell (historical evidence retained locally)
 
 Git 1.7.9 created a repository and committed a file with a space in
 its name. Both a local clone and a clone from a Git bundle matched the

@@ -9,3 +9,5 @@ Evidence: screenshots/python-attempt1.png and screenshots/python-ucrt-result.png
 Scope: initial smoke qualification, not exhaustive. Reboot repeat, extended SQLite rollback/durability, Tkinter, pip, TLS and XP comparison remain pending. Python 3.7 is end of life; use offline only. Existing BWC boot checkpoint retained.
 
 Release media builder passed all eight input hash checks and all 41 UCRT hash checks. ISO built successfully; consolidated INSTALL.BAT test repeated 6/6 on existing guest (screenshots/release-test-result.png). Full staged installation from a clean SP4 VM remains pending. The IE6 screenshot has its product ID redacted.
+
+Historical screenshot filenames above refer to locally preserved evidence, not images distributed with this revision.

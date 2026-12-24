@@ -27,7 +27,7 @@ Local smoke ISO SHA-256: `3cce6fcd6d6a139455e09d7ab9c17e71da43a27a64bf213183b945
 
 Actual isolated guest desktop and installer start:
 
-![Windows 2000 desktop](screenshots/desktop.png)
+Windows 2000 hardware-wizard opening screen omitted; the original is retained locally.
 
 ![Combined installation starting](screenshots/install-start.png)
 
@@ -40,3 +40,7 @@ Earlier component execution evidence (from separate guests):
 ![Perl runtime results](screenshots/perl.png)
 
 This is hobbyist offline research on an unsupported OS. See [installation and limitations](INSTALL.md).
+
+### Screenshot attribution
+
+Screenshots of Microsoft Windows 2000 Professional are retained as unmodified laboratory documentation only, under Microsoft's published [copyrighted-content guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions). The maintainer confirmed that the original captures are unaltered and from his licensed installation. Used with permission from Microsoft. No sponsorship or endorsement is implied. They are excluded from the project source and documentation license grants.

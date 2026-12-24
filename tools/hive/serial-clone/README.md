@@ -5,7 +5,7 @@ serial port. On December 15, 2026, I used it to clone
 [Time Warp 2000](https://github.com/HoneyBadgerUniverseLLC/Time_Warp_2000)
 from GitHub with Cygwin Git 1.7.9.
 
-![Windows 2000 receiving 36 objects over COM1](../../../docs/screenshots/Time_Warp_2000-live.png)
+Windows 2000 receiving 36 objects over COM1 (historical evidence retained locally)
 
 ## How it worked
 

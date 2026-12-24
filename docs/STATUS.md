@@ -47,8 +47,8 @@ GNU Make was tested separately; GNU nano 2.5.3 was demonstrated in an
 extended-kernel guest. These are separate tool installations, not a
 qualified bundled SP5 or SP7 toolset.
 
-Evidence: [Bash and GCC](screenshots/HoneyBee-Bash-GCC-Windows2000-SP4.png),
-[nano](screenshots/HoneyBee-Nano-Windows2000-SP4.png).
+Evidence: Bash and GCC (historical evidence retained locally),
+nano (historical evidence retained locally).
 
 The [desktop tools and test record](../tools/hive/) cover the separate
 Cygwin 1.7.17 installation, CMD/MSYS/Cygwin checks, verified file copies

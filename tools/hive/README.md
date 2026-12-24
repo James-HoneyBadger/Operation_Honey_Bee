@@ -58,7 +58,7 @@ you added. The MSYS and Cygwin installations are separate.
 
 ## Dell KVM results, December 14, 2026
 
-- [Three shells passed](../../docs/screenshots/HoneyBee-panel-test.png).
+- Three shells passed (historical evidence retained locally).
   The Cygwin test passed with a filename containing a space and checked
   the expected exit status of grep and diff on nonmatching input.
   The published script was also rerun from CD with a temporary working
@@ -67,10 +67,10 @@ you added. The MSYS and Cygwin installations are separate.
 - `HBFILES.EXE /test` returned zero. It checked a match across a 32 KiB
   buffer boundary, verified a copy, detected a one-byte change, refused
   an overwrite, and ranked a nonempty file ahead of an empty file.
-  [Search](../../docs/screenshots/HoneyBee-desk-search.png) found one
-  match among eight files. [Size ranking](../../docs/screenshots/HoneyBee-desk-largest.png)
+  Search (historical evidence retained locally) found one
+  match among eight files. Size ranking (historical evidence retained locally)
   showed all eight. Notepad opened source and Calculator accepted input.
-- [Job 3092](../../docs/screenshots/HoneyBee-job3092.png) completed
+- Job 3092 (historical evidence retained locally) completed
   with simulated condition code 0000.
 - One cmd.exe memory error appeared during the initial installation
   batch. Its cause remains unknown. Subsequent shell checks passed.
@@ -93,7 +93,7 @@ The expanded script passed twice. It creates a directory with a space
 in its name, checks an empty file, copies and renames a file, and checks
 the SHA-256 of abc before and after appending a byte. It also extracts,
 uppercases, sorts and deduplicates names and checks the final line.
-The second run [reported Bash exit 0](../../docs/screenshots/HoneyBee-coreutils.png).
+The second run reported Bash exit 0 (historical evidence retained locally).
 
 The dialog in that screenshot appeared on the first attempt to run
 D:\run.cmd in an existing console. CMD reported a write to address zero
@@ -114,6 +114,6 @@ to return Bash's status. All ten repeat trials completed with zero.
 For a regression check, put check.cmd, fail.sh and test.sh at the root
 of drive D. Run D:\check.cmd three times from the same console.
 Expect both exit lines to show 37 and the check itself to return zero.
-[Installed launcher results](../../docs/screenshots/HoneyBee-cmd-retest.png).
+Installed launcher results (historical evidence retained locally).
 The original D:\run.cmd also passed in that console. This test did
 not repeat the original installation.

@@ -53,8 +53,8 @@ KB842773 wizard then reported successful completion; restart requested.
 BITS service/version and post-reboot behavior remain to be verified.
 The guest still has no network interface. No changes to other guests.
 
-Evidence: [MSI version](evidence/sp5-msi-version.png),
-[BITS completion](evidence/sp5-bits-complete.png).
+Evidence: MSI version (historical evidence retained locally),
+BITS completion (historical evidence retained locally).
 
 ## BITS and DNS follow-up
 
@@ -64,8 +64,8 @@ verifies local service startup, not a network transfer or exact file
 version. The KB951748 v2 DNS hotfix then reported successful wizard
 completion. Restart requested; installed-version verification pending.
 
-Evidence: [BITS service](evidence/sp5-bits-service.png),
-[DNS completion](evidence/sp5-dns-complete.png).
+Evidence: BITS service (historical evidence retained locally),
+DNS completion (historical evidence retained locally).
 
 ## IE6 and native prerequisite smoke test
 
@@ -100,9 +100,9 @@ authenticity verification, power-loss test or extended kernel test
 performed. BITS was stopped at the time of the read-only service query,
 which is not a failure. Full SP5 qualification remains open.
 
-Evidence: [registered updates](evidence/sp5-prereqs-registered.png),
-[IE6 setup completion](evidence/sp5-ie6-complete.png),
-[native smoke test](evidence/sp5-smoke-result.png).
+Evidence: registered updates (historical evidence retained locally),
+IE6 setup completion (historical evidence retained locally),
+native smoke test (historical evidence retained locally).
 
 ## Extended kernel prerequisite recovery, 2026-12-13
 
@@ -124,8 +124,8 @@ prompts. Retained displayed default options. Exact installed file
 versions remain to be recorded; no third-party files were changed
 on the host or committed to the repository.
 
-Evidence: [extracted file inspection](evidence/sp5-qfe-path.png),
-[corrected execution](evidence/sp5-qfe-corrected.png).
+Evidence: extracted file inspection (historical evidence retained locally),
+corrected execution (historical evidence retained locally).
 
 ## Extended kernel installation and first reboot
 
@@ -136,9 +136,9 @@ Dismissed the dialog without installing .NET. The desktop loaded.
 Add/Remove Programs then listed Extended Kernel Project v3.0e,
 KB2817183, KB842773, KB951748-V2, MSI 3.1 and Rollup 1.
 
-Evidence: [completed wizard](evidence/sp5-kernel-install-complete.png),
-[first boot issue](evidence/sp5-kernel-firstboot-issue.png),
-[registered updates](evidence/sp5-kernel-registered.png).
+Evidence: completed wizard (historical evidence retained locally),
+first boot issue (historical evidence retained locally),
+registered updates (historical evidence retained locally).
 
 A second clean boot, exact installed-version checks, independent Python
 tests, rollback and pristine reference reconstruction remain required
@@ -152,7 +152,7 @@ successfully. CPython reported 3.7.9, MSC v.1900, 32-bit Intel.
 All six tests passed: SQLite, hashlib, zlib, threading, Unicode files,
 and subprocesses. RESULT 6/6; exit 0.
 
-Evidence: [independent Python result](evidence/sp5-python-independent.png).
+Evidence: independent Python result (historical evidence retained locally).
 A second boot and repeat test remain required, along with the remaining
 SP5 release gates. No network exposure or production use.
 
@@ -164,8 +164,8 @@ again reported Python 3.7.9, RESULT 6/6 and exit 0. The guest remains
 offline. Exact version inventory, full rollback rehearsal and pristine
 reference reconstruction are still open.
 
-Evidence: [second clean boot](evidence/sp5-second-clean-boot.png),
-[repeat Python results](evidence/sp5-python-repeat.png).
+Evidence: second clean boot (historical evidence retained locally),
+repeat Python results (historical evidence retained locally).
 
 ## Post-kernel native regression and recovery checkpoint
 
@@ -188,7 +188,7 @@ The preserved pre-kernel qcow2 matched its historical SHA-256
 and passed qemu-img check. This checkpoint is distinct from the earlier
 SP4 reference with an unresolved historical hash mismatch.
 
-Evidence: [post-kernel regression](evidence/sp5-postkernel-smoke.png).
+Evidence: post-kernel regression (historical evidence retained locally).
 
 ## Checkpoint recovery rehearsal
 
@@ -207,8 +207,8 @@ working extended-kernel guest. It is not a vendor uninstaller test or
 a complete rollback from every failure mode. The original SP4 reference
 hash discrepancy and clean-media reconstruction remain open.
 
-Evidence: [recovered desktop](evidence/sp5-recovery-boot.png),
-[recovered native probes](evidence/sp5-recovery-result.png).
+Evidence: recovered desktop (historical evidence retained locally),
+recovered native probes (historical evidence retained locally).
 
 ## Supplemental MacBook Pro QA-010 test — 2026-12-17
 

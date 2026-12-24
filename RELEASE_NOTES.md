@@ -1,6 +1,14 @@
+# Project Brassyn SP7 — licensing correction (December 24, 2026)
+
+The maintainer approved the explicit historical GPL-3.0-only scope correction, existing MIT and CC BY grants, and five unaltered screenshots from his licensed installation. The source-only archive is narrowed to SP7 code, applicable licenses, documentation and those five historical computing test screenshots. Earlier artwork and historical screenshot files are excluded; original evidence remains locally preserved. No executable source or build recipes changed; the original December 24 smoke results remain the evidence. No Windows, external installers, compiled third-party utilities or generated media are distributed.
+
+Brassyn is a free personal, noncommercial historical computing experiment; it will never be sold, monetized or commercialized by its maintainer. This is not a new restriction on existing open-source grants.
+
+---
+
 # Project Brassyn SP7 — experimental source release (December 24, 2026)
 
-A practical offline development toolkit for Windows 2000 with Python 2.7.3, Perl 5.12.3, Lua 5.5.1, bounded standalone JavaScript, and twenty GNU utilities. The combined native NT 5.0 smoke test returned exit 0, including the selected hardware inventory and three telemetry driver lifecycle cycles. Results are documented in [qualification](docs/sp7/QUALIFICATION.md). Follow the [plain-language installation guide](docs/sp7/INSTALL.md). This is a source-only hobby project release; no Windows binaries, third-party installers or generated media are included. A modern HTML engine and broad driver replacement are out of scope.
+A practical offline development toolkit for Windows 2000 with Python 2.7.3, Perl 5.12.3, Lua 5.5.1, bounded standalone JavaScript, and twenty GNU utilities. The combined native NT 5.0 smoke test returned exit 0, including the selected hardware inventory and three telemetry driver lifecycle cycles. Results are documented in [qualification](docs/sp7/QUALIFICATION.md). Follow the [plain-language installation guide](docs/sp7/INSTALL.md). This is a free, noncommercial historical computing experiment, not a commercial product or official Microsoft service pack. The maintainer will not sell, monetize or commercialize Brassyn. No Windows binaries, third-party installers or generated media are included. Existing open-source rights remain unchanged; see [licensing](NOTICE.md). A modern HTML engine and broad driver replacement are out of scope.
 
 ---
 

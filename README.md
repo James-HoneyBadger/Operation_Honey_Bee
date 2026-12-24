@@ -2,7 +2,11 @@
 
 **Forged in the millennium.**
 
-*An independent Y2K-inspired Windows 2000 modernization experiment, formerly Operation Honey Bee.*
+*An independent, noncommercial historical computing experiment for Windows 2000, formerly Operation Honey Bee.*
+
+**Project Brassyn is a personal hobby and preservation/research project. It is not a commercial product and will never be sold, monetized, or commercialized by its maintainer.** No payment, subscription, paid support, or commercial distribution is offered. It is not an official Microsoft service pack, a replacement Windows distribution, or a supported operating system. Use it for offline experimentation with your own legally obtained Windows 2000 media and prerequisites.
+
+This statement describes the maintainer's project intentions; it does not add a noncommercial restriction to MIT, GPL-3.0-only or CC BY 4.0 grants, or change any third-party rights. See [licensing and provenance](NOTICE.md) and the [file and dependency inventory](docs/LICENSING.md).
 
 What if the 32-bit Windows 2000 Professional platform had continued evolving long after 2000? Project Brassyn explores that alternative history through original compatibility libraries, native tools and carefully qualified extensions. Its identity takes inspiration from millennial computing and steampunk craftsmanship: solid machinery, familiar interfaces and practical engineering.
 
@@ -10,7 +14,7 @@ What if the 32-bit Windows 2000 Professional platform had continued evolving lon
 
 The rename is a continuation of the same project, not a fresh start. Historical source, release tags, screenshots, utility names and qualification records retain their original identifiers where needed for reproducibility.
 
-![Bash compiles hello.c with GCC and runs honey.exe beside the Windows 2000 SP4 About dialog](docs/screenshots/HoneyBee-Bash-GCC-Windows2000-SP4.png)
+Bash compiles hello.c with GCC and runs honey.exe beside the Windows 2000 SP4 About dialog (historical evidence retained locally)
 
 **GNU Bash 3.1.23 and GCC 4.6.3 (prerelease) on Windows 2000 Professional SP4.** I compiled a 32-bit Win32 program from Bash and ran it on the Dell’s KVM guest. The program queried Windows for its version. You can see the same build number in the About dialog.
 
@@ -21,10 +25,10 @@ I started with Windows 2000 Professional SP4, community updates and BlackWingCat
 This is the operating system research project, not the application portfolio. [HB Windows 2000](https://github.com/HoneyBadgerUniverseLLC/HB_Windows_2000) is the companion project for developing and porting native Windows 2000 applications, including Time Warp 2000 and TesseraGrid Classic. Project Brassyn works on the environment those applications run in: compatibility, runtime extensions, system utilities and development tools. The application portfolio retains its Windows 2000 SP4 baseline; Project Brassyn is a separate experimental environment.
 
 > **Because it works.**<br>
-> <img src="docs/complaints-comic-sans.png" width="348" alt="Complaints will be mapped to /dev/null.">
+> Complaints will be mapped to /dev/null.
 >
 > — James Temple, Chief Heretic<br>
-> Honey Badger Universe LLC 🦡
+> Personal historical computing project 🦡
 
 ## GitHub over COM1
 
@@ -32,7 +36,7 @@ I cloned [Time Warp 2000](https://github.com/HoneyBadgerUniverseLLC/Time_Warp_20
 from GitHub on a Windows 2000 VM with no network card. Git 1.7.9 ran
 on Windows 2000. The Dell running Debian handled HTTPS over a serial relay.
 
-![Git cloning Time Warp 2000 through COM1 on Windows 2000](docs/screenshots/Time_Warp_2000-live.png)
+Git cloning Time Warp 2000 through COM1 on Windows 2000 (historical evidence retained locally)
 
 [How it worked, with the C helper and Python relay](tools/hive/serial-clone/)
 
@@ -57,7 +61,7 @@ The [full milestone roadmap](docs/ROADMAP.md) defines the scope, ordering and va
 | SP6 native runtime | Developer preview; 193/193 earlier regression suite executions across UP/SMP testing, with 800 measured resource-exercise rounds and four simulated recovery groups. Separate December 19 qualification added 500 measured resource rounds, 12/12 I/O contract checks and focused offline installation/reboot/recovery evidence. The December 22 hosted R6 build/package checks passed, including a new isolated build using only 67 maintainer-authorized source paths and compilation of lab-only fixtures. Separate December 20–21 guest qualification expanded the I/O checks to 22/22, repeated the 500-round resource test, and exercised reboot, native Notepad/Calculator, recovery and sandbox fixtures. All 82 engineering paths match the native-tested snapshot by blob and mode. An independent SP5-chain backup restoration passed checksum, disk-structure and virtual-content comparison; restored-copy guest boot is still pending. [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) was published December 23 after all source digests and archive integrity were verified. Acer native regression, endurance, reboot/resource, sandbox and exit-status checks independently passed. See the [campaign status](docs/STATUS.md) for exact scope. |
 | SP7 experimental toolkit | Python 2.7.3 and Perl 5.12.3 installation/extraction and runtime tests, 20/20 GNU utility checks, bounded JavaScript, Lua 5.5.1 extended 8/8, and 14/14 selected hardware API checks passed in actual offline Windows 2000 guests. See [installation](docs/sp7/INSTALL.md) and [qualification and screenshots](docs/sp7/QUALIFICATION.md). The combined smoke run returned exit 0, including three driver lifecycle cycles. No modern HTML engine or broad driver replacement is included. |
 
-**Stable source release:** [SP5 v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0). **Published prerelease:** [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223). **SP7:** [source-only experimental toolkit](docs/sp7/INSTALL.md).
+**Stable source release:** [SP5 v0.1.0](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0). **Published prerelease:** [SP6 R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223). **SP7:** [corrected source-only experimental toolkit](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Installation](docs/sp7/INSTALL.md).
 
 [Dedicated SP6 source ZIP](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp6-r6-dev-preview-20261223/Project-Brassyn-SP6-R6-source.zip) and [SHA-256 checksum](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp6-r6-dev-preview-20261223/SHA256SUMS). The dedicated SP6 archive contains 67 authorized GPL-3.0-only project source files and five supporting license, manifest and documentation files. GitHub-generated source archives refer to the public repository baseline, not this payload. No generated binaries, proprietary input packages, Windows media, guest images or private engineering history are distributed.
 
@@ -69,7 +73,7 @@ The [full milestone roadmap](docs/ROADMAP.md) defines the scope, ordering and va
 
 **Hobby-project QA:** targeted smoke tests and representative application checks; optional future endurance testing is capped at two hours. Prior passing results are reused rather than repeating extensive test campaigns.
 
-[SP5 qualification and screenshots](docs/sp5/QUALIFICATION.md) | [Python test evidence](docs/screenshots/python-ucrt-result.png) | [Campaign status](docs/STATUS.md) | [Milestone roadmap](docs/ROADMAP.md)
+[SP5 qualification and screenshots](docs/sp5/QUALIFICATION.md) | Python test evidence (historical evidence retained locally) | [Campaign status](docs/STATUS.md) | [Milestone roadmap](docs/ROADMAP.md)
 
 The [historical native synchronization and clock prototypes](extensions/README.md) are preserved here for research. The approved SP6 source subset is available through its dedicated release archive. Remaining engineering source and private evidence remain outside the publication scope.
 
@@ -82,17 +86,17 @@ that a copied file really matched the original. **Honey Bee Files**
 ranks the largest files, searches file contents, compares two files
 and verifies a new copy without overwriting an existing destination.
 
-![Honey Bee Files ranking eight files by size on Windows 2000](docs/screenshots/HoneyBee-desk-largest.png)
+Honey Bee Files ranking eight files by size on Windows 2000 (historical evidence retained locally)
 
-The [Honey Bee Console](docs/screenshots/HoneyBee-panel.png) opens CMD,
+The Honey Bee Console (historical evidence retained locally) opens CMD,
 MSYS or Cygwin with a separate search path for each shell. HBVER reports
 the Windows build and runtime versions.
 
-For old times' sake, [HB/3090](docs/screenshots/HoneyBee-job3092.png)
+For old times' sake, HB/3090 (historical evidence retained locally)
 runs a simulated JES job alongside a real clock and memory display.
 The Complaint Department accepts input. F4 discards it.
 
-[Source, build instructions and test results](tools/hive/) · [File search screenshot](docs/screenshots/HoneyBee-desk-search.png)
+[Source, build instructions and test results](tools/hive/) · File search screenshot (historical evidence retained locally)
 
 ## The Unholy Union of Windows and Unix(ish)
 
@@ -100,7 +104,7 @@ The Complaint Department accepts input. F4 discards it.
 
 Here’s the build shown above. I used MSYS Bash and a 32-bit MinGW-w64 toolchain.
 The resulting executable also runs from CMD. I tested GNU Make separately.
-[GNU nano 2.5.3 also runs on Windows 2000 SP4 with the extended kernel](docs/screenshots/HoneyBee-Nano-Windows2000-SP4.png).
+GNU nano 2.5.3 also runs on Windows 2000 SP4 with the extended kernel (historical evidence retained locally).
 
 ```bash
 cd /c/HBDev/demo
@@ -120,7 +124,7 @@ In the demo, MSYS gives Bash its Unix-like environment. MinGW-w64 builds
 
 I installed 32-bit Cygwin 1.7.17-1 with Bash 4.1.10 in its own directory
 on the Dell's Windows 2000 SP4 guest. The same machine still runs MSYS
-Bash and native CMD. [All three passed the launcher check](docs/screenshots/HoneyBee-panel-test.png).
+Bash and native CMD. All three passed the launcher check (historical evidence retained locally).
 
 The Cygwin script tested `cat`, `ls`, `grep`, `sed`, `sort`, `diff` and
 `wc`, including a Windows path containing a space. One cmd.exe memory
@@ -129,7 +133,7 @@ index lacked a verified signature. [Test details and limitations](tools/hive/REA
 
 Git 1.7.9 now runs on the Windows 2000 guest. I committed a file, cloned the repository and restored it from a Git bundle. [Test and build notes](tools/hive/plus/)
 
-![Git on Windows 2000](docs/screenshots/HoneyBee-Git-Windows2000.png)
+Git on Windows 2000 (historical evidence retained locally)
 
 ### DOS and Unix commands, side by side
 
@@ -204,7 +208,7 @@ The [required inputs](inputs/README.md) identify the third-party packages used i
 
 ## Complaint Department
 
-![The Operation Honey Bee complaint department in action](docs/images/complaint-department.png)
+Historical discussion image omitted; the project exists for fun, not commercial purposes.
 
 ## Licensing
 
