@@ -107,8 +107,6 @@ Windows 2000 is long unsupported. Use a disposable offline VM, keep snapshots, a
 - No claim that the historical tools meet current security standards.
 - Keep the original Windows installation and application environment intact; test on copies.
 
-The project is separate from [HB Windows 2000](https://github.com/HoneyBadgerUniverseLLC/HB_Windows_2000), the companion native-application development portfolio.
-
 ## Licensing and distribution
 
 This is a **source-only project**. Its maintainer's noncommercial commitment is not an added restriction on existing open-source grants.
