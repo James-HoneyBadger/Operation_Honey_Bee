@@ -8,7 +8,7 @@ An independent, noncommercial historical computing experiment for **Microsoft Wi
 
 ![HB Brassyn's combined SP7 test finishes successfully on a Windows 2000 desktop](docs/sp7/screenshots/combined-pass.png)
 
-*December 24, 2026: the combined experimental SP7 toolkit smoke test on an offline Windows 2000 guest ended with `SP7_COMBINED_EXIT=0`. Microsoft Windows 2000 Professional screenshot: Used with permission from Microsoft.*
+*December 24, 2026: the combined experimental SP7 toolkit smoke test on an offline Windows 2000 guest ended with `SP7_COMBINED_EXIT=0`. Screenshot from the maintainer’s own licensed Windows 2000 installation.*
 
 ## What is HB Brassyn?
 
@@ -92,7 +92,7 @@ The combined SP7 smoke test ran on actual 32-bit Windows 2000 Professional in an
 
 ![GNU utility checks on Windows 2000](docs/sp7/screenshots/gnu.png)
 
-*Microsoft Windows 2000 Professional screenshot: Used with permission from Microsoft.*
+*Screenshot from the maintainer’s own licensed Windows 2000 installation.*
 
 The source build recipe was also exercised successfully. Compiler-dependent binaries may differ from the original lab payload; reproducibility and bit-identical output are not claimed. The rebuilt media was not given a second guest test. No new functional testing was needed for the documentation-only update.
 

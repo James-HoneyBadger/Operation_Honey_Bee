@@ -43,4 +43,4 @@ This is hobbyist offline research on an unsupported OS. See [installation and li
 
 ### Screenshot attribution
 
-Screenshots of Microsoft Windows 2000 Professional are retained as unmodified laboratory documentation only, under Microsoft's published [copyrighted-content guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions). The maintainer confirmed that the original captures are unaltered and from his licensed installation. Used with permission from Microsoft. No sponsorship or endorsement is implied. They are excluded from the project source and documentation license grants.
+These unaltered screenshots are laboratory documentation from the maintainer’s licensed Windows 2000 installation. Microsoft retains rights in its products and marks. No individual permission, affiliation, sponsorship or endorsement is claimed. They are excluded from the project source and documentation license grants.
