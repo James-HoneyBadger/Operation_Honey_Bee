@@ -124,6 +124,10 @@ See [NOTICE](NOTICE.md), the [file-level license and dependency inventory](docs/
 
 **No Microsoft Windows media, product keys, Microsoft binaries, BlackWingCat patch payloads, third-party installers, generated binary media or VM disk images are distributed.** Obtain authorized copies separately under the relevant terms. The SP7 ZIP is deliberately curated to actual SP7 source and documentation; the original release tag is retained as historical reference.
 
+## Community
+
+For informal discussion of this independent personal project, join the [Honey Badger Universe Discord](https://discord.gg/Vu2sq8WYbN) and visit `#project-brassyn`. GitHub remains the source of record for issues, code and releases; the community server does not change project ownership or licensing.
+
 ## Acknowledgments
 
 HB Brassyn builds upon the work of the Windows 2000 preservation community. Thanks to [BlackWingCat](https://win2k.org/blog/category/english-version/), [Tomasz W. (tomasz86)](https://twilczynski.com/windows/updates/), and the maintainers of the historical software and compatibility projects.
