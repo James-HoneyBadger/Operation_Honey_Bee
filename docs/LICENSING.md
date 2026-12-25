@@ -97,9 +97,9 @@ The user obtains these separately; they are not bundled in the source archive. T
 | Component | Upstream licensing and handling |
 | --- | --- |
 | Windows 2000, Microsoft updates, IE6 and VC++ runtime | Proprietary; obtain licensed media and authorized inputs; no redistribution rights claimed. Follow the version-specific terms. |
-| BlackWingCat extended kernel / community patches | Separate author and underlying Microsoft rights; binary redistribution permission not verified. No payload shipped. |
-| [Duktape 2.7.0](https://duktape.org/) | MIT; retain upstream copyright and full permission notice for substantial copies, including local builds. Build recipe copies upstream LICENSE.txt. |
-| [Lua 5.5.1](https://www.lua.org/license.html) | MIT; retain upstream copyright and permission notice. Local recipe copies upstream license documentation. |
+| BlackWingCat extended kernel / community patches | Separate author and underlying Microsoft rights; binary redistribution rights not established. No payload shipped. |
+| [Duktape 2.7.0](https://duktape.org/) | MIT; retain upstream copyright and full license text for substantial copies, including local builds. Build recipe copies upstream LICENSE.txt. |
+| [Lua 5.5.1](https://www.lua.org/license.html) | MIT; retain upstream copyright and license text. Local recipe copies upstream license documentation. |
 | Python 2.7.3 and historical SP5 Python 3.7.9 | PSF and bundled component licenses; preserve the applicable version's notices and terms, including any derivative-work requirements. Obtain from Python.org. |
 | [Strawberry Perl 5.12.3.0](https://dev.perl.org/licenses/) | Perl core Artistic License or GPL; the installer contains separately licensed components. Preserve installer-specific notices and verify bundled terms before any redistribution. |
 | UnxUtils | Historical mixed utility distribution; verify each tool's actual version, license, copyright notice and corresponding-source obligations before redistributing binaries. The local recipe copies archive HTML notices; that alone is not clearance. |
@@ -107,11 +107,11 @@ The user obtains these separately; they are not bundled in the source archive. T
 | Python 3, xorriso, 7-Zip | External host build tools. Their own license terms apply; no copies included. |
 | SP6 PHXKRNL.SYS / KRNLTEST.EXE | Built locally from the separately published GPL-3.0-only SP6 source; not shipped in SP7. Preserve GPL terms if conveying covered binaries. |
 
-No generated SP7 ISO or guest image is approved for redistribution. A standalone user-built local research environment is distinct from a public binary distribution. Never treat the age of Windows or the hobby nature of the project as permission to copy protected third-party material.
+No generated SP7 ISO or guest image is approved for redistribution. A standalone user-built local research environment is distinct from a public binary distribution. Third-party material remains subject to its own terms.
 
 ## Screenshots and artwork
 
-The five retained SP7 screenshots are full 640x480 laboratory captures of Microsoft Windows 2000 Professional showing project tests and status; their released bytes are unchanged. They are documentation evidence only, not product UI, and are excluded from the MIT and CC BY grants. Microsoft's [copyrighted content guidance](https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions) permits certain documentation screenshots subject to conditions, including no modification or partial images, no third-party content, no identifiable persons and no boot, opening or splash screens. Windows and Microsoft marks remain Microsoft property; no affiliation or endorsement is implied. The maintainer confirmed on December 24, 2026 that the five retained captures are unaltered and from his legitimately licensed installation. They are presented as historical laboratory documentation; no individual Microsoft permission is claimed. See [image disposition inventory](MEDIA-PROVENANCE.md).
+The five SP7 screenshots are unaltered captures from the maintainer's licensed Microsoft Windows 2000 Professional installation. They document the project in operation and are excluded from the MIT and CC BY grants. Microsoft retains its rights in Windows and its marks. HB Brassyn is an independent project. See [image inventory](MEDIA-PROVENANCE.md).
 
 The two artwork images are omitted, including the Reddit exchange with third-party comments and avatars; the plain-text complaint slogan remains. All 41 historical screenshots and the SP7 hardware-wizard opening screen are omitted from the proposed current tree and new curated distribution. The original files are preserved locally with SHA-256 hashes. Screenshots already contained in earlier tags or releases are historical facts, not newly licensed or cleared by this revision; no history rewriting is proposed.
 

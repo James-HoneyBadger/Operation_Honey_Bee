@@ -41,6 +41,6 @@ Earlier component execution evidence (from separate guests):
 
 This is hobbyist offline research on an unsupported OS. See [installation and limitations](INSTALL.md).
 
-### Screenshot attribution
+### Screenshots
 
-These unaltered screenshots are laboratory documentation from the maintainer’s licensed Windows 2000 installation. Microsoft retains rights in its products and marks. No individual permission, affiliation, sponsorship or endorsement is claimed. They are excluded from the project source and documentation license grants.
+These unaltered screenshots are laboratory documentation from the maintainer’s licensed Windows 2000 installation. They are excluded from the project source and documentation license grants.

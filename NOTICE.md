@@ -16,6 +16,6 @@ All earlier grants and file-specific notices are retained. No license is asserte
 
 ## External dependencies and local media
 
-The source-only release does not distribute Windows, Microsoft runtime binaries, BlackWingCat patch payloads, third-party installers, GNU utility binaries, or generated disk images. Use your own licensed Windows media and independently obtained prerequisites, subject to their own terms. A local build recipe is not permission to redistribute the result. See [dependency inventory](docs/LICENSING.md#external-dependencies) for conditions and unresolved items.
+The source-only release does not distribute Windows, Microsoft runtime binaries, BlackWingCat patch payloads, third-party installers, GNU utility binaries, or generated disk images. Use your own licensed Windows media and independently obtained prerequisites, subject to their own terms. Generated media is for local use. See [dependency inventory](docs/LICENSING.md#external-dependencies) for conditions and unresolved items.
 
 Offline historical experimentation is the intended use; no warranty, official support or contemporary security is claimed. This recommendation does not restrict any license grant. See the applicable licenses for their actual terms.
