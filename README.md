@@ -6,9 +6,9 @@ An independent, noncommercial historical computing experiment for **Microsoft Wi
 
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
-![HB Brassyn's combined SP7 test finishes successfully on a Windows 2000 desktop](docs/sp7/screenshots/combined-pass.png)
+![HB Brassyn desktop with the HB/3090 operator station, native Win32 Mandelbrot Explorer, file utility and system panel](docs/sp7/screenshots/desktop-applications.png)
 
-*December 24, 2026: the combined experimental SP7 toolkit smoke test on an offline Windows 2000 guest ended with `SP7_COMBINED_EXIT=0`. Screenshot from the maintainer’s own licensed Windows 2000 installation.*
+*HB Brassyn in action on December 24, 2026: live HB utilities and a native Win32 graphics demo running on Windows 2000.*
 
 ## What is HB Brassyn?
 
@@ -90,9 +90,13 @@ The combined SP7 smoke test ran on actual 32-bit Windows 2000 Professional in an
 - Three temporary telemetry-driver lifecycle cycles: **PASS**
 - Combined exit status: **0**
 
-![GNU utility checks on Windows 2000](docs/sp7/screenshots/gnu.png)
+[Combined smoke-test screenshot](docs/sp7/screenshots/combined-pass.png) · [GNU utility checks](docs/sp7/screenshots/gnu.png)
 
-*Screenshot from the maintainer’s own licensed Windows 2000 installation.*
+## A little life on the desktop
+
+![Windows 2000 WordPad alongside a zoomed native Win32 Mandelbrot rendering](docs/sp7/screenshots/wordpad-fractal.png)
+
+*WordPad alongside the native Mandelbrot Explorer demonstration. The graphics demo was built separately to illustrate live Win32 applications; it is not part of the SP7 source package.*
 
 The source build recipe was also exercised successfully. Compiler-dependent binaries may differ from the original lab payload; reproducibility and bit-identical output are not claimed. The rebuilt media was not given a second guest test. No new functional testing was needed for the documentation-only update.
 
