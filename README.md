@@ -24,7 +24,7 @@ It starts with a licensed Windows 2000 Professional SP4 installation, independen
 | --- | --- | --- |
 | SP5 | Reconstructs the experimental compatibility baseline on a licensed SP4 guest, including the separately obtained extended kernel and a Python 3.7.9 compatibility probe | [v0.1.0 source recipe](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/v0.1.0) |
 | SP6 | Original Phoenix runtime and compatibility research, synchronization and clock prototypes, API inventory, diagnostics and temporary telemetry driver | [R6 source-only developer preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) |
-| SP7 | A practical offline development toolkit: Python, Perl, Lua, standalone JavaScript, Unix-style utilities and hardware API research | [Licensing-corrected SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
+| SP7 | A practical offline development toolkit: Python, Perl, Lua, standalone JavaScript, Unix-style utilities and hardware API research | [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
 
 The SP numbers are HB Brassyn research milestones, not Microsoft service packs. SP7 completes the original experimental toolkit milestone. SP6 remains a developer preview; neither is a production-grade operating system or a complete kernel replacement.
 
@@ -61,7 +61,7 @@ You need a **licensed English Windows 2000 Professional SP4 installation**, an o
 
 1. Obtain the SP5 source recipe and its separately supplied [prerequisites](inputs/README.md). Follow the [SP5 installation guide](docs/INSTALL.md) to establish the compatibility baseline.
 2. Download the [SP6 R6 source preview](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp6-r6-dev-preview-20261223) and build its temporary telemetry driver and test utility using the included instructions.
-3. Download the [corrected SP7 source ZIP](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-source.zip) and [SHA256SUMS](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/SHA256SUMS). Verify the archive, then extract it.
+3. Download the [SP7 source ZIP](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-source.zip) and [SHA256SUMS](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/SHA256SUMS). Verify the archive, then extract it.
 4. Obtain the five external SP7 inputs listed in the [SP7 installation guide](docs/sp7/INSTALL.md). Install the documented host build tools.
 5. Build your local toolkit ISO, attach it to the offline guest, and run the provided batch file. The guide explains each step, where the tools are installed and how to use them.
 
@@ -94,7 +94,7 @@ The combined SP7 smoke test ran on actual 32-bit Windows 2000 Professional in an
 
 *Microsoft Windows 2000 Professional screenshot: Used with permission from Microsoft.*
 
-The source build recipe was also exercised successfully. Compiler-dependent binaries may differ from the original lab payload; reproducibility and bit-identical output are not claimed. The rebuilt media was not given a second guest test. No new functional testing was needed for the licensing-only release correction.
+The source build recipe was also exercised successfully. Compiler-dependent binaries may differ from the original lab payload; reproducibility and bit-identical output are not claimed. The rebuilt media was not given a second guest test. No new functional testing was needed for the documentation-only update.
 
 [Full SP7 qualification and serial log](docs/sp7/QUALIFICATION.md) · [SP5 reconstruction and results](docs/sp5/QUALIFICATION.md) · [Detailed research status](docs/STATUS.md) · [Research roadmap](docs/ROADMAP.md)
 
@@ -120,7 +120,7 @@ This is a **source-only project**. Its maintainer's noncommercial commitment is 
 
 See [NOTICE](NOTICE.md), the [file-level license and dependency inventory](docs/LICENSING.md), and [image provenance](docs/MEDIA-PROVENANCE.md).
 
-**No Microsoft Windows media, product keys, Microsoft binaries, BlackWingCat patch payloads, third-party installers, generated binary media or VM disk images are distributed.** Obtain authorized copies separately under the relevant terms. The corrected SP7 ZIP is deliberately curated to actual SP7 source and documentation; the original release tag is retained as historical reference.
+**No Microsoft Windows media, product keys, Microsoft binaries, BlackWingCat patch payloads, third-party installers, generated binary media or VM disk images are distributed.** Obtain authorized copies separately under the relevant terms. The SP7 ZIP is deliberately curated to actual SP7 source and documentation; the original release tag is retained as historical reference.
 
 ## Acknowledgments
 
