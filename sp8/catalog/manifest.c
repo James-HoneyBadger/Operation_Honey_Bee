@@ -11,7 +11,7 @@
 #include <string.h>
 #include <stddef.h>
 int brassyn_sha256_file(const char *path,char out[65]);
-typedef struct { char id[33], version[25], payload[65], sha[65]; } Package;
+#include "manifest.h"
 static int alnum_ascii(char c){return (c>='A'&&c<='Z')||(c>='a'&&c<='z')||(c>='0'&&c<='9');}
 static char lower_ascii(char c){return c>='A'&&c<='Z'?(char)(c+'a'-'A'):c;}
 static int same_ascii(const char *a,const char *b){
@@ -52,7 +52,7 @@ static int parse(const char *p,Package *pkg){
     for(i=0;i<64;i++)if(!strchr("0123456789abcdef",pkg->sha[i]))return 0;
     return 1;
 }
-static int read_manifest(const char *path,Package *pkg){
+int brassyn_read_manifest(const char *path,Package *pkg){
     char buf[513];FILE *f=fopen(path,"rb");size_t n,i;int ok;
     if(!f)return 0;
     n=fread(buf,1,sizeof buf,f);ok=!ferror(f);if(fclose(f))ok=0;
@@ -60,6 +60,7 @@ static int read_manifest(const char *path,Package *pkg){
     for(i=0;i<n;i++)if((unsigned char)buf[i]<32&&buf[i]!='\n'&&buf[i]!='\r')return 0;
     buf[n]=0;return parse(buf,pkg);
 }
+#ifndef BRASSYN_MANIFEST_LIBRARY
 static const char *file_base(const char *p){
     const char *base=p;while(*p){if(*p=='/'||*p=='\\')base=p+1;p++;}return base;
 }
@@ -98,10 +99,11 @@ int main(int argc,char **argv){
     if((argc!=3||strcmp(argv[1],"check"))&&(argc!=4||strcmp(argv[1],"verify"))){
         fputs("Usage: manifest --selftest | check MANIFEST | verify MANIFEST PAYLOAD\n",stderr);return 2;
     }
-    if(!read_manifest(argv[2],&pkg)){fputs("Invalid manifest\n",stderr);return 2;}
+    if(!brassyn_read_manifest(argv[2],&pkg)){fputs("Invalid manifest\n",stderr);return 2;}
     if(argc==3){printf("%s %s %s %s\n",pkg.id,pkg.version,pkg.payload,pkg.sha);return 0;}
     if(!same_ascii(file_base(argv[3]),pkg.payload)||!brassyn_sha256_file(argv[3],digest)){
         fputs("Payload name mismatch or read error\n",stderr);return 2;
     }
     ok=!strcmp(digest,pkg.sha);puts(ok?"MANIFEST PAYLOAD MATCH":"MANIFEST PAYLOAD MISMATCH");return ok?0:1;
 }
+#endif
