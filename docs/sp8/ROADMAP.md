@@ -18,7 +18,7 @@ Assessment: 2026-12-26. Proposed next milestone, not a release or claim of guest
 | [Chromium 160.0.8166.0](https://github.com/mjd7989/Chromium-for-windows-2000/releases/tag/160.0.8166.0) | Upstream now points to this newer build, reports stock SP0–SP4, extended kernel v3.1l and UURollup v11 | Optional newer comparison; not a security or stability endorsement |
 | [Supermium 144 R5 W2K RC1](https://github.com/Somehowfreename/windows-2000-supermium/releases/tag/v144-r5-w2k-rc1) | Native SP4 with all applicable post-SP4 updates and roots; upstream reports sandbox, TLS 1.3, local web features, PDFs, audio/video, WebGL; hardware dependent | First portable browser candidate; test ZIP and separate certificate fixture, no global root changes by default |
 
-Pinned upstream SHA-256 values (recorded, not locally downloaded or verified):
+Pinned upstream SHA-256 values (all four downloads subsequently verified on the host; see qualification log):
 - Chromium 150.0.7871.256 mini_installer.exe: `8dec3f325bdb53c47b55971f8e48a226bc3ec93083ead977368b37f9cef50e39`
 - Chromium 160.0.8166.0 chrome.packed.7z: `f413c6fbcb253f528cfc9c80aefbab9706114fa62c97fb2e45a4b90f4ed10a21`
 - Supermium RC1 browser ZIP: `8a2dd0cb44711210a458e2f1d4b04038f98091845d8e491001fbc70bc7b42cda`
@@ -41,6 +41,40 @@ Licensing: preserve existing scoped MIT, GPL-3.0-only and CC BY 4.0 inventories.
 - Browser: native launch without disabling sandbox, local page rendering and JS, controlled TLS valid/invalid handling, local downloads, profiles/restart, and local media/WebGL where supported. Test two tabs and focused 30-minute stability only if useful; cap soak at two hours per existing project practice. Record failures honestly and quarantine unresolved candidates.
 - Recheck clean base hashes and overlay structural status; store actual logs, version matrix and source-only release digest. No publication or tag until maintainership sign-off; optional failed browser remains excluded rather than holding unrelated package manager improvements indefinitely.
 
-## Assessment disposition
+## Current development status
 
-Repository and host inspected; disk structural check passed. Prior SP7 qualification evidence reviewed, not rerun. No SP8 browser downloaded, executed or qualified; no package manager implemented; no guest modified. All SP8 functional gates remain pending. Keep personal project separate from LLC commercial products.
+See [dated qualification evidence](QUALIFICATION-20261226.md) for actual results and outstanding gates. Native catalog and single-payload transaction prototypes passed; standalone SHA-256 and manifest validation passed native smoke tests. Chromium 150 portable payload rendered a local HTML/JS fixture; installer failed to establish an installation and exact runtime version/sandbox status are still unverified. Supermium first-run startup passed; further tests incomplete. Chromium 160 is staged. No SP8 release or general package-manager qualification. Keep personal project separate from LLC commercial products.
+
+
+## Expanded multi-milestone roadmap (approved direction, not fixed dates)
+
+Preserve native Windows 2000 conventions: system fonts/colors, menus, standard controls, keyboard access, classic appearance; no shell replacement, telemetry, ads or mandatory online services. All milestones are incremental research on licensed Windows 2000, not a promise of hardware compatibility or modern security.
+
+| Milestone | Focus and proposed deliverables |
+| --- | --- |
+| SP8 — immediate priority | Native Package Manager and Software Compatibility Center: strict manifests, pinned SHA-256, safe install/remove/reinstall, ownership records, dependency checks, interruption/recovery tests, curated catalog and browser qualification. |
+| SP9 | System Inspector: CPU/memory/storage, hardware and driver inventory, API probes; isolated AHCI, SATA/USB and driver experiments, with opt-in drivers only after native evidence. |
+| SP10 | Integrated developer workstation: native tabbed Brassyn Terminal (DOS/GNU/Python/Perl/Lua); Developer Studio (lightweight editor, syntax highlighting, build/run output); Workbench (SQLite/SQL, CSV import/export); offline Documentation Center and example projects; Pico/ESP32 developer track below. |
+| SP11 | Network Tools (optional SSH/SFTP, FTP only for isolated legacy use, DNS diagnostics, LAN tools); controlled Guest Agent for explicit host/guest transfers, with local-only transport, least privilege, no always-on remote control or telemetry. |
+| SP12 | Recovery Center: package rollback, verified configuration backups, restoration and recovery documentation, repeatable installation recipes and long-term preservation. |
+
+### SP8 priority and sequencing
+
+P0: establish exact SP7 guest baseline; finish browser runtime version/sandbox/TLS/media/restart evidence; integrate strict manifest and checksum verification into a bounded package transaction, add ownership and dependency metadata, GUI actions and explicit confirmation. Test invalid input, tamper, interrupted writes, collision, dependency failure, rollback and preservation of files outside the package root. Qualify a small set of original or legally obtainable packages. Keep other browser candidates experimental if they fail gates; report exclusions. SP8 release remains blocked until every included component passes applicable tests and the maintainer explicitly approves.
+
+P1: establish the Software Compatibility Center schema and evidence workflow (version, OS/kernel, prerequisites, package hash, source/license, test assertions and outcome). A lightweight hardware/API diagnostic and offline documentation index may help SP8 qualification only if they do not delay P0.
+
+P2: future features above are tracked, not SP8 requirements. Embedded development is a preferred SP10 workstream; allow bounded feasibility research after P0 evidence is in hand, without making SP8 dependent on native cross-compilers or flashing.
+
+### Embedded development track — Pico and ESP32 (preferred future workstream)
+
+Objective: edit, build and inspect original small firmware projects from the classic Windows 2000 workstation. Support the user's existing RP2040/RP2350 and ESP32/ESP32-S3 hobby targets through individually qualified toolchain profiles, not by assuming modern SDKs run on NT 5.0. This is a personal research environment; keep LLC firmware projects and licenses separately owned, and use independent synthetic examples first.
+
+1. Inventory upstream SDKs, compiler/assembler/linker executables, CMake/Make, Python dependencies, flashing and serial utilities; identify licenses, redistribution grants, minimum host OS and PE imports. Use pinned authorized downloads and reproducible host builds.
+2. Start with offline editor, sample project and compiler output integration; use modern host-side builds as a clearly labeled fallback with explicit, user-approved transfer of source and artifacts. Host-assisted builds are useful but not native compiler compatibility.
+3. Evaluate candidate native Win32 toolchain versions for ARM Cortex-M (RP2040/RP2350 as appropriate), RISC-V (where target/profile requires it), and Xtensa or RISC-V for the selected ESP32 variants. Build and check simple original programs; record toolchain version, linker map and output hashes, exact guest/CPU/SDK profile, and failures. Cross-compilation on Windows 2000 is distinct from native execution of target firmware.
+4. Exercise Pico UF2 generation and staged file transfer; verify device identification, USB mass-storage/serial compatibility and a harmless LED or serial hello-world on spare hardware. Keep direct flashing optional, with explicit confirmation and backup/recovery instructions; no unattended flashing of existing devices.
+5. ESP32: test SDK/build profiles and compiler availability, then serial communication and firmware image validation; qualify a supported flashing method separately. Modern-host flashing is an acceptable fallback until safe native USB/serial/flasher support passes. Do not promise Wi-Fi, USB/driver support or any specific board until tested.
+6. Later: package manager toolchain profiles, terminal build commands, SDK examples, documentation, serial monitor and board-specific developer templates. Consider optional host-side AI assistance only with user-controlled file exchange and no mandatory external service.
+
+Release acceptance for embedded tools: repeatable clean builds of original minimal fixtures, correct target binary/UF2 or ESP32 image, verified toolchain provenance, native guest or explicitly identified host execution, safe transfer, on-device test and recovery path. Record limitations rather than silently falling back or redistributing unapproved proprietary files.
