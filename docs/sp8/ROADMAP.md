@@ -1,0 +1,46 @@
+# HB Brassyn SP8 — application compatibility research (draft)
+
+Assessment: 2026-12-26. Proposed next milestone, not a release or claim of guest qualification. SP7 remains unchanged. Personal, free, noncommercial historical computing research for licensed Windows 2000 Professional x86; no paid edition/support, no modern security claim. Existing license grants remain intact.
+
+## Baseline and lab
+
+- Public main at assessment: `123706e84490d273e80d0ef09ef2e207281c14e5`. Current [SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction). December 24 recorded native combined exit 0: Python 2.7.3, Perl 5.12.3, GNU 20/20, PHXJS, Lua 8/8, hardware 14/14, three temporary driver cycles. Rebuilt media not guest-tested again; no web engine claim.
+- Existing roadmap calls SP7 the final design milestone; this draft proposes SP8 as a distinct follow-on, not a change to the published milestone history.
+- Acer Debian/KVM host inspected: SSE2, four cores, 15 GiB RAM, KVM device access, 807 GiB external SSD free, i686 MinGW cross compiler. Restored read-only standalone SP5 qcow2 (12 GiB virtual) passed a fresh structural check; no guest boot claimed from that check. Existing offline showcase is a live 512 MiB/one-vCPU guest; do not modify or stop it.
+- Establish two separate disposable overlays: stock licensed SP4 (+ documented applicable updates) and reconstructed Brassyn SP5–SP7 extended-kernel environment. Record exact kernel version, base hashes, CPU and guest configuration. Start browser testing at 2 GiB and two vCPUs with SSE2 exposed; verify guest memory and CPU. Reuse existing offline build and serial evidence patterns. No direct public-network exposure; use host-side acquisitions and an isolated local fixture network only where necessary.
+
+## Candidate browser research — not locally qualified
+
+| Candidate | Reported upstream compatibility | Decision |
+| --- | --- | --- |
+| [Chromium 150.0.7871.253](https://github.com/mjd7989/Chromium-for-windows-2000/releases/tag/150.0.7871.253) | Stock RTM–SP4; release notes explicitly warn of crashes under extended kernel | Do not use on Brassyn; optional historical stock comparison |
+| [Chromium 150.0.7871.256](https://github.com/mjd7989/Chromium-for-windows-2000/releases/tag/150.0.7871.256) | Reports extended-kernel v3.1l support, SSE2, sandbox and WebGL software rendering; known audio/stutter issues | First 150-series comparison; independently verify |
+| [Chromium 160.0.8166.0](https://github.com/mjd7989/Chromium-for-windows-2000/releases/tag/160.0.8166.0) | Upstream now points to this newer build, reports stock SP0–SP4, extended kernel v3.1l and UURollup v11 | Optional newer comparison; not a security or stability endorsement |
+| [Supermium 144 R5 W2K RC1](https://github.com/Somehowfreename/windows-2000-supermium/releases/tag/v144-r5-w2k-rc1) | Native SP4 with all applicable post-SP4 updates and roots; upstream reports sandbox, TLS 1.3, local web features, PDFs, audio/video, WebGL; hardware dependent | First portable browser candidate; test ZIP and separate certificate fixture, no global root changes by default |
+
+Pinned upstream SHA-256 values (recorded, not locally downloaded or verified):
+- Chromium 150.0.7871.256 mini_installer.exe: `8dec3f325bdb53c47b55971f8e48a226bc3ec93083ead977368b37f9cef50e39`
+- Chromium 160.0.8166.0 chrome.packed.7z: `f413c6fbcb253f528cfc9c80aefbab9706114fa62c97fb2e45a4b90f4ed10a21`
+- Supermium RC1 browser ZIP: `8a2dd0cb44711210a458e2f1d4b04038f98091845d8e491001fbc70bc7b42cda`
+- Supermium RC1 certificate ZIP: `ba6c68e4ff3915f722b32474d1b5f028e89dbd3b928cc1e62eeb6aaa132bccab`
+
+Licensing: preserve existing scoped MIT, GPL-3.0-only and CC BY 4.0 inventories. Supermium backport repository declares BSD-3-Clause and identifies MPL-2.0 certificate data; review exact upstream revision and full third-party notices. Chromium-for-windows-2000 root has no detected repository license or LICENSE file; build instructions refer to upstream patches, compatibility code, D3D and DirectWrite DLLs, and proprietary codec configuration. Audit each component's provenance/rights, including those patches and DLLs; do not infer blanket permission from Chromium's upstream BSD license. Hashes establish integrity against pinned values, not publisher trust or security. No browser or certificate binaries redistributed even if individual permission exists, unless separate maintainer policy and artifact review explicitly clear it. No Microsoft media/keys/binaries, BWC patches, third-party installers, generated ISOs or guest images distributed. Use source-only recipes and links to authorized upstream downloads.
+
+## SP8 priorities
+
+1. **Foundation:** separate research branch, exact clean baseline, host PE import/version inventory, install and run simple original x86 Win32 test app. Use existing tools/api-probe.c, extensions API inventory, SP5 host tests and SP7 serial smoke patterns. Bring-your-own licensed inputs.
+2. **Browser lab:** acquire exact upstream packages on modern host, verify hash and review archive contents and provenance before execution; scan and stage read-only local media. Test each version in fresh stock and Brassyn overlays where prerequisites are satisfied. Never disable sandbox or certificate verification to make a test pass. Use local HTML/JS/CSS/media/PDF/WebGL/download fixtures and local TLS endpoints with valid, expired and untrusted cert cases; verify chrome://version and sandbox status, missing imports, exit/crash behavior, profile persistence and resource use. No accounts, real credentials, personal data or public web access. Restore overlay and any temporary test trust changes. Support claims only for tested conditions.
+3. **Brassyn Package Manager (proposed):** small original C/Win32 x86 NT 5.0 utility using native common controls, system colors/fonts, resizable list view, readable text; no web UI, telemetry, service, or background updater. Tabs/list filters for Available, Installed, and Experimental; package details, license, provenance, SHA-256, dependencies, installation scope and test status. CLI list/info/install/remove/verify for automation. Curated offline manifest; modern host retrieves external packages, no automatic guest web fetch. Install portable files under an app-local directory, stage and validate paths/hashes, atomic local manifest commit, file ownership journal, explicit confirmation for changes, preserve user files and rollback from a backup on failure. Reject traversal, device paths, duplicate/conflicting paths, unapproved executables, missing dependencies, hash mismatch and unsafe symlink/reparse traversal; do not overwrite system DLLs or global PATH. No automatic MSI/driver/untrusted scripts in v1. Start with a separately authored or synthetic package, then already-qualified SP7 tools; browsers remain experimental until passed. Proposed MIT for new independent code, subject to maintainer confirmation and file-level notice.
+4. **Compatibility catalog:** version-specific JSON/CSV manifest and readable report with package ID, pinned source URL/hash, exact guest/kernel/build, OS/CPU prerequisites, licenses, install mode, assertions, logs and verdict PASS/FAIL/BLOCKED/NOT RUN. Separate upstream claims from actual guest checks. Host-run deterministic fixtures and guest batch/native probe emitting a serial result; preserve evidence. First test Notepad, Calculator, WordPad, native Honey Bee utility; SP7 Python, Perl, Lua, GNU, PHXJS smoke; then candidate browsers, Git/MSYS/nano as separate historical candidates. No claim of general hardware support.
+5. **SP8 RC**: source-only archive, installer/rollback docs and known limitations, per-file provenance and checksums, exact artifact guest smoke test. Release only after qualification and explicit maintainer approval.
+
+## Focused qualification gates
+
+- Host: build with strict warnings, inspect PE32 NT5.0 imports, check manifest schema, hashes, licenses, no excluded files. Cross-build is not native execution.
+- Native: one normal boot and boot after installing candidate if appropriate; run representative baseline apps; test package add/list/verify/remove/reinstall and rollback on bad hash, path escape, disk full/interrupted staging; ensure files outside package directory unchanged.
+- Browser: native launch without disabling sandbox, local page rendering and JS, controlled TLS valid/invalid handling, local downloads, profiles/restart, and local media/WebGL where supported. Test two tabs and focused 30-minute stability only if useful; cap soak at two hours per existing project practice. Record failures honestly and quarantine unresolved candidates.
+- Recheck clean base hashes and overlay structural status; store actual logs, version matrix and source-only release digest. No publication or tag until maintainership sign-off; optional failed browser remains excluded rather than holding unrelated package manager improvements indefinitely.
+
+## Assessment disposition
+
+Repository and host inspected; disk structural check passed. Prior SP7 qualification evidence reviewed, not rerun. No SP8 browser downloaded, executed or qualified; no package manager implemented; no guest modified. All SP8 functional gates remain pending. Keep personal project separate from LLC commercial products.
