@@ -1,5 +1,9 @@
 # HB Brassyn
 
+<!-- hbu-portfolio-badges -->
+[![Release](https://img.shields.io/github/v/release/James-HoneyBadger/Project_Brassyn?include_prereleases)](https://github.com/James-HoneyBadger/Project_Brassyn/releases) [![License](https://img.shields.io/github/license/James-HoneyBadger/Project_Brassyn)](https://github.com/James-HoneyBadger/Project_Brassyn/blob/main/LICENSE-CC-BY-4.0)
+<!-- /hbu-portfolio-badges -->
+
 [Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki)
 
 **Forged in the millennium.**
