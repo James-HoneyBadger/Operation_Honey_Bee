@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>Brassyn SP8 strict media soak</title>
+<style>body{font:16px Arial,sans-serif;margin:12px}video{width:144px;height:96px;background:#222}td,th{padding:4px;border:1px solid #aaa;text-align:left}table{border-collapse:collapse}h1{font-size:20px}p{margin:6px}</style>
+<h1>Brassyn SP8 strict local media soak</h1>
+<video id="webm" src="TEST.WEBM" muted loop playsinline></video>
+<video id="mp4" src="TEST.MP4" muted loop playsinline></video>
+<audio id="wav" src="TONE.WAV" muted loop></audio>
+<p><button id="go">Start all media</button></p>
+<table><tr><th>Stream</th><th>State / changes / maximum stall</th></tr>
+<tr><td>VP8</td><td id="w">Not started</td></tr><tr><td>H.264</td><td id="m">Not started</td></tr><tr><td>PCM WAV</td><td id="a">Not started</td></tr>
+<tr><td>JS heartbeat</td><td id="beat">Not started</td></tr><tr><td>30-minute soak</td><td id="soak">Not started</td></tr></table>
+<p>Muted local fixtures. A pass requires 30 minutes after all streams move, with no sustained stall. Screenshot evidence and audible-output test remain separate.</p>
+<script>
+"use strict";
+const ids=[["webm","w"],["mp4","m"],["wav","a"]], S=ids.map(()=>({prev:0,changes:0,last:null,max:0,low:0,err:0}));
+const STARTUP=120000, STALL=10000, JS_GAP=30000, DURATION=1800000;
+let clicked=null, last=null, active=null, ticks=0, activeTicks=0, maxJS=0, fault="";
+const el=id=>document.getElementById(id);
+const fail=why=>{if(!fault)fault=why;};
+el("go").onclick=()=>{
+  if(clicked!==null)return;
+  clicked=performance.now(); last=clicked; el("go").disabled=true;
+  ids.forEach(([id])=>el(id).play().catch(e=>fail(id+" play: "+e)));
+};
+function tick(){
+  if(clicked===null)return;
+  const now=performance.now();maxJS=Math.max(maxJS,now-last);last=now;ticks++;
+  if(maxJS>JS_GAP)fail("JS heartbeat gap");
+  ids.forEach(([id,cell],i)=>{
+    const m=el(id),s=S[i];
+    if(m.error){s.err=m.error.code;fail(id+" media error "+s.err);}
+    if(m.currentTime!==s.prev){s.prev=m.currentTime;s.changes++;if(s.last!==null)s.max=Math.max(s.max,now-s.last);s.last=now;}
+    if(m.readyState<2)s.low++;
+    const gap=s.last===null?0:now-s.last;
+    if(active!==null){s.max=Math.max(s.max,gap);if(s.max>STALL)fail(id+" stalled");}
+    el(cell).textContent=(s.err?"ERROR":s.last===null?"WAIT":gap>STALL?"STALL":m.readyState<2?"BUFFER":"MOVING")+" / "+s.changes+" / "+Math.round(s.max/100)/10+"s; buffer ticks "+s.low;
+  });
+  if(active===null){
+    if(S.every((s,i)=>s.changes>=2&&now-s.last<=STALL&&(i===2||el(ids[i][0]).videoWidth>0))){
+      active=now;activeTicks=0;S.forEach(s=>{s.max=0;});
+    }else if(now-clicked>STARTUP)fail("startup deadline");
+  }
+  if(active!==null)activeTicks++;
+  const elapsed=active===null?0:now-active;
+  el("beat").textContent=ticks+" ticks; max gap "+Math.round(maxJS)+" ms";
+  if(fault)el("soak").textContent="FAIL: "+fault;
+  else if(active===null)el("soak").textContent="Waiting for all three streams";
+  else if(elapsed>=DURATION){
+    if(activeTicks<1600)fail("insufficient active heartbeat ticks");
+    el("soak").textContent=fault?"FAIL: "+fault:"PASS: "+Math.floor(elapsed/1000)+" s active";
+  }else el("soak").textContent="RUNNING "+Math.floor(elapsed/1000)+" / 1800 s active";
+}
+setInterval(tick,1000);
+</script>
