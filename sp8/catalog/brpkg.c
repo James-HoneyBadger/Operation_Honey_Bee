@@ -193,6 +193,7 @@ done:
        DeleteFileA("A.MFT");DeleteFileA("B.MFT");DeleteFileA("BAD.MFT");DeleteFileA(ROOT "\\LOCK.LCK");RemoveDirectoryA(ROOT);SetCurrentDirectoryA(tmp);RemoveDirectoryA(work);}
     return ok;
 }
+#ifndef BRASSYN_PM_NO_MAIN
 int main(int argc,char **argv){
     HANDLE h;const Package *p=NULL;int ok=0;
     if(argc==2&&!strcmp(argv[1],"--selftest")){ok=selftest();serial(ok);return ok?0:1;}
@@ -206,3 +207,4 @@ int main(int argc,char **argv){
     else puts("Usage: brpkg list | install MANIFEST PAYLOAD --confirm | verify ID | remove ID --confirm | recover ID --confirm");
     CloseHandle(h);puts(ok?"OK":"REFUSED OR FAILED");return ok?0:1;
 }
+#endif
