@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT — original Windows 2000 native package UI. */
-#define BRASSYN_PM_NO_MAIN
-#include "brpkg.c"
+#define BRASSYN_BUNDLE_NO_MAIN
+#include "brbundle.c"
 #include <commdlg.h>
 static HWND list, status, buttons[4];
 static int testing;
@@ -13,8 +13,10 @@ static void refresh(void){
         sprintf(row,"%s   %s   %s",approved[i].id,approved[i].version,s);
         SendMessageA(list,LB_ADDSTRING,0,(LPARAM)row);
     }
+    sprintf(row,"bundle   1.0   %s",h==INVALID_HANDLE_VALUE?"store unavailable":bundle_state(DEST,0)?"Installed":free_bundle()?"Available":"Needs inspection");
+    SendMessageA(list,LB_ADDSTRING,0,(LPARAM)row);
     if(h!=INVALID_HANDLE_VALUE)CloseHandle(h);
-    SendMessageA(list,LB_SETCURSEL,sel>=0&&sel<2?sel:0,0);
+    SendMessageA(list,LB_SETCURSEL,sel>=0&&sel<3?sel:0,0);
 }
 static int choose(HWND owner,char out[MAX_PATH],const char *title,const char *filter){
     OPENFILENAMEA o;ZeroMemory(&o,sizeof o);out[0]=0;
@@ -24,10 +26,20 @@ static int choose(HWND owner,char out[MAX_PATH],const char *title,const char *fi
 }
 static void operation(HWND hwnd,int id){
     int i=(int)SendMessageA(list,LB_GETCURSEL,0,0),ok=0;
-    const Package *p;HANDLE h;char m[MAX_PATH],f[MAX_PATH],msg[128];Package selected;
-    if(i<0||i>1)return;
-    p=&approved[i];
-    if(id==10){
+    const Package *p=NULL;HANDLE h;DWORD n;char m[MAX_PATH],f[MAX_PATH],msg[128],*tail=NULL;Package selected;
+    if(i<0||i>2||id<10||id>13)return;
+    if(i<2)p=&approved[i];
+    if(id==10&&i==2){
+        if(!choose(hwnd,m,"Select PARTA.MFT in the approved two-file bundle","Bundle manifest (PARTA.MFT)\0PARTA.MFT\0\0"))return;
+        if(!local_path(m,0,1)||(n=GetFullPathNameA(m,sizeof f,f,&tail))==0||n>=sizeof f||!tail||lstrcmpiA(tail,"PARTA.MFT")||
+           tail<=f+3){
+            MessageBoxA(hwnd,"Select PARTA.MFT in a local bundle directory.","Brassyn",MB_OK|MB_ICONWARNING);return;
+        }
+        tail[-1]=0;
+        if(!local_path(f,1,1)||!bundle_state(f,0)){
+            MessageBoxA(hwnd,"The two-file bundle is missing, changed, or contains unexpected files.","Brassyn",MB_OK|MB_ICONWARNING);return;
+        }
+    }else if(id==10){
         if(!choose(hwnd,m,"Select pinned package manifest","Manifest (*.mft)\0*.mft\0All files\0*.*\0\0")||
            !choose(hwnd,f,"Select original package payload","All files\0*.*\0\0"))return;
         if(!local_path(m,0,1)||!brassyn_read_manifest(m,&selected)||!same(&selected,p)){
@@ -35,12 +47,17 @@ static void operation(HWND hwnd,int id){
         }
     }
     if(id!=11){
-        sprintf(msg,"%s %s %s in the displayed private workspace?",id==10?"Install":id==12?"Remove":"Recover",p->id,p->version);
+        sprintf(msg,"%s %s %s in the displayed private workspace?",id==10?"Install":id==12?"Remove":"Recover",p?p->id:"bundle",p?p->version:"1.0");
         if(MessageBoxA(hwnd,msg,"Confirm package operation",MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2)!=IDYES)return;
     }
     h=lock_root();
     if(h!=INVALID_HANDLE_VALUE){
-        if(id==10)ok=install_manifest(m,f);
+        if(i==2){
+            if(id==10)ok=bundle_install(f);
+            else if(id==11)ok=bundle_state(DEST,0);
+            else if(id==12)ok=bundle_remove();
+            else if(id==13)ok=bundle_recover();
+        }else if(id==10)ok=install_manifest(m,f);
         else if(id==11)ok=verify(p);
         else if(id==12)ok=remove_pkg(p);
         else if(id==13)ok=recover(p);
@@ -60,9 +77,9 @@ static LRESULT CALLBACK proc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         label=CreateWindowA("STATIC",cwd,WS_CHILD|WS_VISIBLE|SS_LEFTNOWORDWRAP,12,28,490,18,hwnd,NULL,NULL,NULL);font(label);
         list=CreateWindowExA(WS_EX_CLIENTEDGE,"LISTBOX","",WS_CHILD|WS_VISIBLE|LBS_NOTIFY|LBS_NOINTEGRALHEIGHT|WS_TABSTOP,12,54,490,94,hwnd,(HMENU)1,NULL,NULL);font(list);
         for(i=0;i<4;i++){buttons[i]=CreateWindowA("BUTTON",names[i],WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_PUSHBUTTON,12+122*i,158,112,28,hwnd,(HMENU)(INT_PTR)(10+i),NULL,NULL);font(buttons[i]);}
-        status=CreateWindowA("STATIC","Only two original test packages are approved.",WS_CHILD|WS_VISIBLE,12,198,490,30,hwnd,NULL,NULL,NULL);font(status);
+        status=CreateWindowA("STATIC","Two single-file fixtures and one two-file bundle are approved.",WS_CHILD|WS_VISIBLE,12,198,490,30,hwnd,NULL,NULL,NULL);font(status);
         if(!list||!status||!buttons[0]||!buttons[1]||!buttons[2]||!buttons[3])return -1;
-        if(testing){SendMessageA(list,LB_ADDSTRING,0,(LPARAM)"fixture");SendMessageA(list,LB_ADDSTRING,0,(LPARAM)"empty");}
+        if(testing){SendMessageA(list,LB_ADDSTRING,0,(LPARAM)"fixture");SendMessageA(list,LB_ADDSTRING,0,(LPARAM)"empty");SendMessageA(list,LB_ADDSTRING,0,(LPARAM)"bundle");}
         else refresh();
         return 0;}
     case WM_COMMAND:if(LOWORD(w)>=10&&LOWORD(w)<=13&&HIWORD(w)==BN_CLICKED)operation(hwnd,LOWORD(w));return 0;
@@ -79,7 +96,7 @@ int WINAPI WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR cmd,int show){
     hwnd=CreateWindowA(wc.lpszClassName,"Brassyn Package Manager - SP8 research",WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX,
         CW_USEDEFAULT,CW_USEDEFAULT,530,278,NULL,NULL,inst,NULL);
     if(!hwnd)return 1;
-    if(testing){ok=SendMessageA(list,LB_GETCOUNT,0,0)==2&&selftest();serial(ok);DestroyWindow(hwnd);return ok?0:1;}
+    if(testing){ok=SendMessageA(list,LB_GETCOUNT,0,0)==3&&selftest();serial(ok);ok=ok&&bundle_selftest();bundle_report(ok);DestroyWindow(hwnd);return ok?0:1;}
     ShowWindow(hwnd,show);UpdateWindow(hwnd);
     while(GetMessageA(&msg,NULL,0,0)>0){if(!IsDialogMessageA(hwnd,&msg)){TranslateMessage(&msg);DispatchMessageA(&msg);}}
     return 0;
