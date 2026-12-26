@@ -13,7 +13,7 @@ An independent, noncommercial historical computing experiment for **Microsoft Wi
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
 
-**[Download the SP7 video showcase (MP4, 8:30, 1080p)](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-Showcase.mp4)** — ad-free, actual offline Windows 2000 screen recordings featuring Lua terrain, standalone JavaScript, Python ray tracing, numerical models, fractals, image processing and GNU tools. The original demonstration programs were built separately for the showcase and are not bundled SP7 features. No account required.
+**[Watch the SP7 showcase on YouTube](https://youtu.be/sG0MQ_wI6y8)** · **[Download the SP7 video showcase (MP4, 8:30, 1080p)](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-Showcase.mp4)** — ad-free, actual offline Windows 2000 screen recordings featuring Lua terrain, standalone JavaScript, Python ray tracing, numerical models, fractals, image processing and GNU tools. The original demonstration programs were built separately for the showcase and are not bundled SP7 features. No account required.
 ![HB Brassyn desktop with the HB/3090 operator station, native Win32 Mandelbrot Explorer, file utility and system panel](docs/sp7/screenshots/desktop-applications.png)
 
 *HB Brassyn in action on December 24, 2026: live HB utilities and a native Win32 graphics demo running on Windows 2000.*
