@@ -59,7 +59,7 @@ static void final(SHA *s,char out[65]){
     for(i=0;i<64;i++)out[i]=hex[(s->h[i/8]>>(28-4*(i%8)))&15];
     out[64]=0;
 }
-static int hash_file(const char *path,char out[65]){
+int brassyn_sha256_file(const char *path,char out[65]){
     SHA s;unsigned char buf[4096];size_t n;FILE *f=fopen(path,"rb");int ok;
     if(!f)return 0;
     init(&s);while((n=fread(buf,1,sizeof buf,f))!=0)update(&s,buf,n);
@@ -67,6 +67,7 @@ static int hash_file(const char *path,char out[65]){
     if(ok)final(&s,out);
     return ok;
 }
+#ifndef BRASSYN_DIGEST_LIBRARY
 static int valid(const char *s){
     size_t i;if(strlen(s)!=64)return 0;
     for(i=0;i<64;i++)if(!strchr("0123456789abcdef",s[i]))return 0;
@@ -97,12 +98,13 @@ int main(int argc,char **argv){
     char out[65];int ok;
     if(argc==2&&!strcmp(argv[1],"--selftest")){ok=selftest();report(ok);return ok?0:1;}
     if(argc==3&&!strcmp(argv[1],"hash")){
-        if(!hash_file(argv[2],out)){fputs("Read error\n",stderr);return 1;}
+        if(!brassyn_sha256_file(argv[2],out)){fputs("Read error\n",stderr);return 1;}
         puts(out);return 0;
     }
     if(argc==4&&!strcmp(argv[1],"verify")){
-        if(!valid(argv[2])||!hash_file(argv[3],out)){fputs("Invalid hash or read error\n",stderr);return 2;}
+        if(!valid(argv[2])||!brassyn_sha256_file(argv[3],out)){fputs("Invalid hash or read error\n",stderr);return 2;}
         ok=!strcmp(out,argv[2]);puts(ok?"SHA256 MATCH":"SHA256 MISMATCH");return ok?0:1;
     }
     fputs("Usage: digest --selftest | hash FILE | verify LOWERCASE_SHA256 FILE\n",stderr);return 2;
 }
+#endif
