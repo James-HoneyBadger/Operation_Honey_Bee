@@ -131,11 +131,28 @@ static int install(const Package *p,const char *source){
     char newp[CAP],dest[CAP];if(!stage(p,source))return 0;
     path(newp,p,".NEW");path(dest,p,"");return MoveFileA(newp,dest)!=0;
 }
+/* Resume a removal interrupted after its owned payload was deleted.
+ * Only a verified pinned receipt may remain; unknown files prevent recovery. */
+static int receipt_only(const char *d,const Package *p){
+    char m[CAP],f[CAP];Package actual;WIN32_FIND_DATAA fd;HANDLE h;int n=0,ok=1;
+    if(!dir(d))return 0;
+    child(m,d,RECEIPT);child(f,d,p->payload);
+    if(!absent(f)||!regular(m)||!brassyn_read_manifest(m,&actual)||!same(&actual,p))return 0;
+    child(m,d,"*");h=FindFirstFileA(m,&fd);if(h==INVALID_HANDLE_VALUE)return 0;
+    do{
+        if(!strcmp(fd.cFileName,".")||!strcmp(fd.cFileName,".."))continue;
+        if(strcmp(fd.cFileName,RECEIPT)||(fd.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)))ok=0;
+        n++;
+    }while(FindNextFileA(h,&fd));
+    if(GetLastError()!=ERROR_NO_MORE_FILES)ok=0;
+    FindClose(h);return ok&&n==1;
+}
 static int cleanup(const char *d,const Package *p){
     char f[CAP],m[CAP];
-    if(!owned(d,p))return 0;
+    int full=owned(d,p);
+    if(!full&&!receipt_only(d,p))return 0;
     child(f,d,p->payload);child(m,d,RECEIPT);
-    if(!DeleteFileA(f)||!DeleteFileA(m))return 0;
+    if((full&&!DeleteFileA(f))||!DeleteFileA(m))return 0;
     return RemoveDirectoryA(d)!=0;
 }
 static int remove_pkg(const Package *p){
@@ -147,7 +164,7 @@ static int recover(const Package *p){
     char d[CAP],n[CAP],t[CAP];path(d,p,"");path(n,p,".NEW");path(t,p,".DEL");
     if(!absent(d))return 0;
     if(absent(t)&&owned(n,p)&&dependency(p))return MoveFileA(n,d)!=0;
-    if(absent(n)&&removable(p)&&owned(t,p))return cleanup(t,p);
+    if(absent(n)&&removable(p)&&(owned(t,p)||receipt_only(t,p)))return cleanup(t,p);
     return 0; /* incomplete/ambiguous stages are quarantined, never recursively deleted */
 }
 static int install_manifest(const char *manifest,const char *source){
@@ -170,6 +187,7 @@ static int selftest(void){
     if(!GetVersionExA(&os)||os.dwMajorVersion!=5||os.dwMinorVersion!=0)return 0;
     n=GetTempPathA(sizeof tmp,tmp);if(!n||n>=sizeof tmp||!GetTempFileNameA(tmp,"bpm",0,work)||!DeleteFileA(work)||!CreateDirectoryA(work,NULL)||!SetCurrentDirectoryA(work))return 0;
     lock=lock_root();if(lock==INVALID_HANDLE_VALUE)return 0;
+    {HANDLE contender=lock_root();if(contender!=INVALID_HANDLE_VALUE){CloseHandle(contender);goto done;}}
     if(!write_new("GOOD.TXT","abc")||!write_new("EMPTY.TXT","")||!CreateDirectoryA("BAD",NULL)||!write_new("BAD\\GOOD.TXT","wrong")||
        !write_receipt("A.MFT",&approved[0])||!write_receipt("B.MFT",&approved[1])||!write_new("BAD.MFT","invalid"))goto done;
     if(install_manifest("BAD.MFT","GOOD.TXT")||install_manifest("A.MFT","BAD\\GOOD.TXT")||any(&approved[0])||
@@ -184,6 +202,15 @@ static int selftest(void){
     path(p,&approved[1],"");child(f,ROOT,"empty.DEL");
     if(!MoveFileA(p,f)||!recover(&approved[1])||any(&approved[1])||!remove_pkg(&approved[0])||any(&approved[0]))goto done;
     if(!install_manifest("A.MFT","GOOD.TXT")||!verify(&approved[0])||!remove_pkg(&approved[0]))goto done;
+    /* Simulate interrupted removal with a pinned receipt but no payload. */
+    if(!install_manifest("A.MFT","GOOD.TXT"))goto done;
+    path(p,&approved[0],"");path(f,&approved[0],".DEL");
+    if(!MoveFileA(p,f))goto done;
+    path(p,&approved[0],".DEL");child(f,p,approved[0].payload);
+    if(!DeleteFileA(f))goto done;
+    child(f,p,"USER.TXT");
+    if(!write_new(f,"keep")||recover(&approved[0])||!regular(f)||!DeleteFileA(f)||
+       !recover(&approved[0])||any(&approved[0]))goto done;
     /* Incomplete stage refused, left intact. */
     path(p,&approved[0],".NEW");if(!CreateDirectoryA(p,NULL)||recover(&approved[0])||!dir(p)||!RemoveDirectoryA(p))goto done;
     ok=1;
