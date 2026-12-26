@@ -34,3 +34,7 @@ Evidence maintained privately on the Acer under the dated SP8 QA workspace; no g
 - Supplemental certificate archive was not installed. License/provenance review remains open for Chromium; no browser binaries committed or approved for distribution.
 
 Release gate stays CLOSED. Keep all browser candidates experimental until the applicable native, security-awareness, license, and stability checks are complete.
+
+### Chromium 150 installation attempt
+
+The fresh offline guest accepted the launch request for E:\CH150.EXE. No installer success UI or browser launch was observed after 30 seconds. Program Files showed no Chromium directory; a recursive drive C: search for chrome.exe returned "File Not Found." Mark installation/launch **BLOCKED** (cause and exit code unverified). Next: inspect installer logs and exact prerequisites, or test a reviewed native portable extraction separately. Do not infer a Chromium compatibility failure solely from this installer attempt.
