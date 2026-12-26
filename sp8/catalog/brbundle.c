@@ -130,6 +130,7 @@ static void bundle_report(int ok){
         WriteFile(h,s,(DWORD)strlen(s),&n,NULL);CloseHandle(h);}
     fputs(s,stdout);
 }
+#ifndef BRASSYN_BUNDLE_NO_MAIN
 int main(int argc,char **argv){
     HANDLE h;int ok=0;
     if(argc==2&&!strcmp(argv[1],"--selftest")){ok=bundle_selftest();bundle_report(ok);return ok?0:1;}
@@ -143,3 +144,5 @@ int main(int argc,char **argv){
     }else puts("Usage: brbundle list | install SOURCE_DIR --confirm | verify | remove --confirm | recover --confirm");
     CloseHandle(h);puts(ok?"OK":"REFUSED OR FAILED");return ok?0:1;
 }
+
+#endif
