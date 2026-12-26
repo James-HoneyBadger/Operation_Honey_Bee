@@ -1,5 +1,7 @@
 # HB Brassyn
 
+[Project Wiki](https://github.com/James-HoneyBadger/Project_Brassyn/wiki)
+
 **Forged in the millennium.**
 
 An independent, noncommercial historical computing experiment for **Microsoft Windows 2000 Professional (32-bit, NT 5.0)**.
