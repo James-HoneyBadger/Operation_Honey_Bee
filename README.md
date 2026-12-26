@@ -13,7 +13,7 @@ An independent, noncommercial historical computing experiment for **Microsoft Wi
 [Latest SP7 source release](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) · [Get started](docs/sp7/INSTALL.md) · [Test results](docs/sp7/QUALIFICATION.md) · [Licensing](docs/LICENSING.md)
 
 
-**[Watch the SP7 showcase on YouTube](https://youtu.be/sG0MQ_wI6y8)** · **[Download the SP7 video showcase (MP4, 8:30, 1080p)](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-Showcase.mp4)** — ad-free, actual offline Windows 2000 screen recordings featuring Lua terrain, standalone JavaScript, Python ray tracing, numerical models, fractals, image processing and GNU tools. The original demonstration programs were built separately for the showcase and are not bundled SP7 features. No account required.
+**[Watch the SP7 showcase on YouTube](https://youtu.be/sG0MQ_wI6y8)** · **[Download the SP7 video showcase (MP4, 8:30, 1080p)](https://github.com/James-HoneyBadger/Project_Brassyn/releases/download/sp7-20261224-licensing-correction/Project-Brassyn-SP7-Showcase.mp4)** — the direct MP4 download is ad-free; the showcase features actual offline Windows 2000 screen recordings featuring Lua terrain, standalone JavaScript, Python ray tracing, numerical models, fractals, image processing and GNU tools. The original demonstration programs were built separately for the showcase and are not bundled SP7 features. No account required.
 ![HB Brassyn desktop with the HB/3090 operator station, native Win32 Mandelbrot Explorer, file utility and system panel](docs/sp7/screenshots/desktop-applications.png)
 
 *HB Brassyn in action on December 24, 2026: live HB utilities and a native Win32 graphics demo running on Windows 2000.*
@@ -24,7 +24,11 @@ I'm a retired application developer who still enjoys tinkering with old computer
 
 It starts with a licensed Windows 2000 Professional SP4 installation, independently obtained community compatibility updates and BlackWingCat's extended kernel. I add my own compatibility research, small native utilities and a toolkit of separately licensed programming languages and Unix-style tools.
 
-**HB Brassyn is a personal hobby and historical preservation/research project. It will never be sold, monetized or commercialized by its maintainer.** There is no paid support, subscription or commercial distribution. It is not a replacement Windows distribution, an official Microsoft service pack or an attempt to make an unsupported operating system safe for modern internet use.
+**HB Brassyn is a personal hobby and historical preservation/research project. Brassyn itself will always remain free and noncommercial.** As its maintainer, I will never sell the project, charge for its source releases or documentation, offer paid editions or subscriptions, or provide paid support.
+
+Videos and other educational material about Brassyn are separate from the software project. They may earn YouTube advertising revenue or other platform-provided creator revenue. That does not commercialize Brassyn itself, change its licensing, or place any of the project's source, documentation or releases behind a paywall.
+
+Brassyn is not a replacement Windows distribution, an official Microsoft service pack or an attempt to make an unsupported operating system safe for modern internet use.
 
 ## What's available
 
