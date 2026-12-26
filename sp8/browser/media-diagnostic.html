@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Brassyn isolated media diagnostic</title>
+<style>body{font:16px Arial,sans-serif;margin:12px}button{margin:4px;padding:4px}video{width:240px;height:160px;background:#222}pre{white-space:pre-wrap}</style>
+<h2>Brassyn single-stream media diagnostic</h2>
+<p>Start with no media. Choose one stream manually; reload between tests.</p>
+<button id="vp8">WebM VP8</button><button id="h264">MP4 H.264</button><button id="pcm">WAV PCM</button>
+<div id="player"></div><pre id="status">JS starting</pre>
+<script>
+"use strict";
+let n=0,media=null,playResult="not requested",last=performance.now(),start=last,maxGap=0,changes=0,prev=0;
+function select(tag,src){if(media)return;media=document.createElement(tag);media.muted=true;media.loop=true;media.controls=true;media.src=src;document.getElementById("player").appendChild(media);
+  playResult="pending";media.play().then(()=>playResult="resolved").catch(e=>playResult=String(e));}
+document.getElementById("vp8").onclick=()=>select("video","TEST.WEBM");
+document.getElementById("h264").onclick=()=>select("video","TEST.MP4");
+document.getElementById("pcm").onclick=()=>select("audio","TONE.WAV");
+setInterval(()=>{const t=performance.now();maxGap=Math.max(maxGap,t-last);last=t;n++;
+  let s="JS heartbeat: "+n+" / "+Math.floor((t-start)/1000)+" s; max gap "+Math.round(maxGap)+" ms";
+  if(media){if(media.currentTime!==prev){changes++;prev=media.currentTime;}
+    s+="\nplay(): "+playResult+"\nreadyState "+media.readyState+" networkState "+media.networkState+" paused "+media.paused+
+      "\ncurrentTime "+media.currentTime.toFixed(2)+" s; changes "+changes+"\nerror "+(media.error?media.error.code:"none");}
+  document.getElementById("status").textContent=s;},1000);
+</script>
