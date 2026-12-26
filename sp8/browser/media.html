@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Brassyn SP8 Media &amp; Soak</title>
+<style>body{font:16px Arial,sans-serif;margin:12px}h1{font-size:20px;margin:5px}video{width:144px;height:96px;background:#222}table{border-collapse:collapse}td{padding:4px 8px;border:1px solid #aaa}p{margin:6px}</style>
+<h1>Brassyn SP8 local media and endurance</h1>
+<video id="webm" src="TEST.WEBM" muted autoplay loop playsinline></video>
+<video id="mp4" src="TEST.MP4" muted autoplay loop playsinline></video>
+<audio id="wav" src="TONE.WAV" muted autoplay loop></audio>
+<table><tr><td>WebM VP8</td><td id="w">WAIT</td></tr><tr><td>MP4 H.264</td><td id="m">WAIT</td></tr><tr><td>WAV PCM (muted)</td><td id="a">WAIT</td></tr><tr><td>JS heartbeat</td><td id="beat">WAIT</td></tr><tr><td>30-minute soak</td><td id="soak">WAIT</td></tr></table>
+<p><button id="go">Start media manually if needed</button> <a href="TONE.WAV" download="TONE.WAV">Download fixture</a></p>
+<p>Playback is muted, no audio-output claim. Local file only.</p>
+<script>
+"use strict";
+const media=[["webm","w"],["mp4","m"],["wav","a"]], state=[{max:0,changes:0,prev:0,err:0},{max:0,changes:0,prev:0,err:0},{max:0,changes:0,prev:0,err:0}];
+const start=performance.now();let ticks=0,jsfail=false,last=start,maxGap=0;
+document.getElementById("go").onclick=()=>media.forEach(([name])=>document.getElementById(name).play().catch(()=>{}));
+function tick(){let now=performance.now(),elapsed=(now-start)/1000;maxGap=Math.max(maxGap,now-last);last=now;
+ticks++;if([1,2,3].map(x=>x*x).join(",")!=="1,4,9")jsfail=true;
+let all=true;for(let i=0;i<media.length;i++){let [name,cell]=media[i],e=document.getElementById(name),s=state[i];
+if(e.error)s.err=e.error.code;if(e.currentTime!==s.prev){s.changes++;s.prev=e.currentTime;}s.max=Math.max(s.max,e.currentTime);
+let ok=!s.err&&s.max>=.6&&s.changes>=2&&e.readyState>=2&&(i===2||e.videoWidth>0);
+document.getElementById(cell).textContent=s.err?"ERROR "+s.err:ok?"PASS ("+s.changes+" changes)":"WAIT ("+s.max.toFixed(1)+" s)";all=all&&ok;}
+document.getElementById("beat").textContent=(jsfail?"FAIL":"PASS")+" "+ticks+" ticks / "+Math.floor(elapsed)+" s";
+document.getElementById("soak").textContent=elapsed>=1800?(all&&!jsfail&&ticks>=1600&&maxGap<30000?"PASS":"FAIL"):"RUNNING "+Math.floor(elapsed)+" / 1800 s";
+}setInterval(tick,1000);tick();
+</script>
