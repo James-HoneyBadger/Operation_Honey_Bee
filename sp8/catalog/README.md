@@ -45,3 +45,16 @@ sha256=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
 ```
 
 `MANIFEST.EXE --selftest`, `MANIFEST.EXE check TEST.MFT`, `MANIFEST.EXE verify TEST.MFT GOOD.TXT`. The verifier rejects malformed/extra/duplicate fields, traversal, device basenames and malformed SHA-256; compares the explicit payload basename and digest. This is a read-only single-file prototype, not an authenticity or path ownership guarantee. It does not install or execute anything. General transactions, dependencies, atomic staging and recovery remain to be implemented.
+
+## Integrated package transaction prototype
+
+BRPKG.EXE and BRPKGUI.EXE share the same transaction code, manifest parser and SHA-256 library; the original fixture/catalog programs remain as smoke-test baselines.
+
+```sh
+i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror -Os -Wl,--major-subsystem-version,5,--minor-subsystem-version,0 -DBRASSYN_DIGEST_LIBRARY -DBRASSYN_MANIFEST_LIBRARY brpkg.c manifest.c digest.c -o BRPKG.EXE
+i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror -Os -mwindows -Wl,--major-subsystem-version,5,--minor-subsystem-version,0 -DBRASSYN_DIGEST_LIBRARY -DBRASSYN_MANIFEST_LIBRARY brpkgui.c manifest.c digest.c -o BRPKGUI.EXE -lcomdlg32
+```
+
+Run only from a dedicated private working directory on local fixed storage; the store is BSP8PKG beneath the current directory. GUI uses classic native controls, selection, file dialogs and explicit confirmations. CLI: `brpkg list`, `brpkg install MANIFEST PAYLOAD --confirm`, `brpkg verify ID`, `brpkg remove ID --confirm`, `brpkg recover ID --confirm`. Both accept `--selftest`: a fresh temp directory tests the two synthetic packages, dependency ordering, bad manifest/hash, duplicate installation, staged recovery, user-file and tamper preservation, removal/reinstallation, incomplete-stage refusal. GUI selftest initializes controls then runs the same backend selftest; this does not prove all dialog actions.
+
+Only two pinned original synthetic payloads are permitted: fixture 1.0 (GOOD.TXT, bytes abc) and empty 1.0 (EMPTY.TXT, zero bytes), with empty dependent on fixture. The trusted built-in pins must match the external manifest; a self-asserted hash is insufficient. Each package is staged under a .NEW directory, verified, given a manifest receipt and renamed into place; removal uses .DEL then deletes only exact owned contents. A complete, verified interrupted stage/tombstone can be resumed explicitly; incomplete/ambiguous states require manual inspection, never recursive cleanup. A local exclusive lock disallows concurrent manager operations. The private directory and local source must be trusted and not writable by hostile processes; no general adversarial race protection, multi-file packages, upgrades, arbitrary install scripts, or full disk-full/power-cut qualification. No binaries redistributed.
