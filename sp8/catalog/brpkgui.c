@@ -46,14 +46,15 @@ static void operation(HWND hwnd,int id){
         else if(id==13)ok=recover(p);
         CloseHandle(h);
     }
-    SetWindowTextA(status,ok?"Operation completed.":"Refused or failed. Check package state and prerequisites.");
+    SetWindowTextA(status,ok?(id==10?"Install completed.":id==11?"Integrity verified.":id==12?"Removal completed.":"Recovery completed."):"Refused or failed. Check package state and prerequisites.");
     refresh();
+    SetFocus(buttons[id-10]);
 }
 static LRESULT CALLBACK proc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
     (void)l;
     switch(msg){
     case WM_CREATE:{
-        char cwd[MAX_PATH];HWND label;unsigned i;const char *names[]={"Install...","Verify","Remove...","Recover..."};
+        char cwd[MAX_PATH];HWND label;unsigned i;const char *names[]={"&Install...","&Verify","Re&move...","&Recover..."};
         GetCurrentDirectoryA(sizeof cwd,cwd);
         label=CreateWindowA("STATIC","Private package workspace:",WS_CHILD|WS_VISIBLE,12,10,470,15,hwnd,NULL,NULL,NULL);font(label);
         label=CreateWindowA("STATIC",cwd,WS_CHILD|WS_VISIBLE|SS_LEFTNOWORDWRAP,12,28,490,18,hwnd,NULL,NULL,NULL);font(label);
